@@ -141,6 +141,8 @@ ruhige Einspaltenfolge, der Abschnittskopf steht über dem Inhalt.
 
 - Zweistufiges **Horizont-Dock**: tiefblaue Nutzleiste (Adresse,
   Schnellzugriffe, Stilwahl, Farbmodus) über heller Navigationszeile.
+- Das Logo steht ohne Platte, Rahmen und Polster direkt auf dem Dock;
+  nur der Tastaturfokus legt einen Ring darum.
 - Mobil: eine Zeile mit Logo, Krankmelden, Farbmodus und Menü; die
   Nutzleiste verschwindet unter 900 px, das Menü übernimmt ihre
   Schnellzugriffe.

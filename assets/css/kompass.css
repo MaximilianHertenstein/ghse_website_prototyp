@@ -827,16 +827,13 @@ html:root[data-design="kompass"] {
   display: inline-flex;
   align-items: center;
   flex: 0 0 auto;
-  padding: var(--kp-s1) var(--kp-s2);
-  background-color: var(--kp-logo-bg);
-  border: 1px solid var(--kp-border);
-  border-radius: var(--radius-control);
+  min-height: 2.75rem;
+  padding: var(--space-0);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
   box-shadow: none;
   text-decoration: none;
-}
-
-:root[data-design="kompass"] .marke-link:hover {
-  border-color: var(--kp-ghse-blue);
 }
 
 :root[data-design="kompass"] .marke-link img {
