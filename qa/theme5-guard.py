@@ -10,8 +10,8 @@ Theme-Registrierung in `hugo.toml`.
 Varianten brauchen dort je einen zusätzlichen `[[params.designs]]`-Block.
 Geprüft wird deshalb semantisch – alle Einträge außer `params.designs`
 müssen gleich bleiben, die ersten vier Designs müssen unverändert und in
-derselben Reihenfolge stehen, und danach dürfen nur `lesebuch`, `design-06`
-und `neo-ruhig` folgen.
+derselben Reihenfolge stehen, und danach dürfen nur `lesebuch`, `design-06`,
+`neo-ruhig` und `kompass` folgen.
 
 Aufruf:
     python3 qa/theme5-guard.py            # prüfen
@@ -31,6 +31,7 @@ ORDNER = ("assets", "layouts", "content", "static")
 THEME_ID = "lesebuch"
 ZUSATZ_NACH_THEME5 = "design-06"
 ZUSATZ_NACH_DESIGN6 = "neo-ruhig"
+KOMPASS = "kompass"
 
 # Vom Auftraggeber freigegeben: deutscher 404-Titel in baseof.html und
 # der echte Zielpfad für die Menügruppe „Schüler“. Nur diese neuen Werte
@@ -114,10 +115,11 @@ def pruefen():
         [THEME_ID],
         [THEME_ID, ZUSATZ_NACH_THEME5],
         [THEME_ID, ZUSATZ_NACH_THEME5, ZUSATZ_NACH_DESIGN6],
+        [THEME_ID, ZUSATZ_NACH_THEME5, ZUSATZ_NACH_DESIGN6, KOMPASS],
     )
     if zusatz not in erlaubt:
         fehler.append("hugo.toml: zusätzliche Designs sind nicht lesebuch, "
-                      "design-06 und neo-ruhig")
+                      "design-06, neo-ruhig und kompass")
 
     print(f"Schutzstand {daten['base']}: {len(daten['files'])} Dateien geprüft, "
           f"{len(alt_designs)} bestehende Designs")

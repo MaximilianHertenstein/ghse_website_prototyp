@@ -34,6 +34,9 @@ __pycache__/
 /.taste-skill/
 /shots/
 
+# Hallmark: Preflight, Renderaufnahmen und Vergleichsstände (lokal)
+/.hallmark/
+
 # Impeccable: lokale Hook-/Tool-Konfiguration (Consent, Projektstatus).
 /.impeccable/
 

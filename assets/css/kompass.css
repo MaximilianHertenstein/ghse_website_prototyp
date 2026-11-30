@@ -1,0 +1,3094 @@
+/* Hallmark · theme: custom · idea: "Die Schule als zweispaltiger Bildungs-Kompass: stehende Orientierungsspalte links, strukturierte Inhaltsbühne rechts, tiefblauer Horizont-Kopf" · vibe: "präzise, orientierend, zugänglich, strukturiert" · paper: light #f3f6fa · ink: #10192b · accent: #006ab4 (Signalblau) und #f6dc56 (Leitgelb) · display: Sora · body: Figtree · hero: Horizon Split Ledger · nav: zweistufiges Horizont-Dock · footer: vierspaltiges Register-Kolophon · posture: committed · axes: light/geometric-sans/cool · copy: verbatim */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R4 V5 · weakest: R — die zweispaltige Orientierungsarchitektur braucht ruhige Flächen ohne überflüssige Kästchen; innere Rahmen zugunsten klarer Haarlinien reduziert */
+/* Hallmark · waive 44c · Kopf der Innenseite bleibt Masthead · der Hero des Bildungs-Kompass ist die Startseite; Schule und Inhalt beginnen hier direkt */
+/* Hallmark · waive 79 · Kopf endet nach dem Titel · die Lücke gehört zum Inhalt der Innenseite, nicht zum Hero des Bildungs-Kompass */
+/* Hallmark · waive 77 · Innenseite ist kein Hero · die Masse des Bildungs-Kompass liegt im Artikel und in der Schule, nicht in sechs Bändern */
+
+/* ==========================================================================
+   GHSE – Gestaltungsvariante „Kompass“ (achte Variante)
+   ==========================================================================
+   Eigenständiges Orientierungs- und Leitsystem für die GHSE Emmendingen:
+   - Zweistufiges Horizont-Dock im Kopf (tiefblaue Nutzleiste + Alabaster-Dock)
+   - Horizon Split Ledger im Hero mit nummerierter 5-Wege-Abschlussmatrix (01–05)
+   - Zweispaltige Sektionsarchitektur ab 1080 px: stehende Orientierungsspalte
+     links (Spalten 1–4) und strukturierte Inhaltsbühne rechts (Spalten 5–12)
+   - Schriften: Sora (Überschriften/Display) + Figtree (Fließtext/Bedienung),
+     beide lokal eingebunden unter assets/fonts/kompass/ (DSGVO-konform).
+   - Alle Selektoren sind auf :root[data-design="kompass"] isoliert.
+   ========================================================================== */
+
+:root {
+  /* Schriften */
+  --font-display: "Sora", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --kp-font-display: var(--font-display);
+  --kp-font-body: var(--font-body);
+
+  /* Verbindliche GHSE-Originalfarben */
+  --kp-ghse-navy: #222d71;
+  --kp-ghse-blue: #006ab4;
+  --kp-ghse-orange: #ee7330;
+  --kp-ghse-yellow: #f6dc56;
+
+  /* Abgeleitetes GHSE-Blauspektrum */
+  --kp-navy-950: #0a1029;
+  --kp-navy-900: #111942;
+  --kp-navy-850: #172154;
+  --kp-navy-800: #1d2863;
+  --kp-navy-700: #222d71;
+  --kp-blue-650: #174387;
+  --kp-blue-600: #0c569e;
+  --kp-blue-500: #006ab4;
+  --kp-blue-400: #2b84c7;
+  --kp-blue-300: #66aadf;
+  --kp-blue-200: #9ec5eb;
+  --kp-blue-100: #d5e6f7;
+  --kp-blue-50: #eaf2fa;
+
+  /* Getönte Mineral-Oberflächen (keine reinen #fff/#000-Absolutwerte) */
+  --kp-paper: #f3f6fa;
+  --kp-paper-2: #e7edf6;
+  --kp-paper-3: #dae3f0;
+  --kp-surface: #fbfcfe;
+  --kp-surface-2: #eef3f9;
+  --kp-ink: #10192b;
+  --kp-ink-soft: #3b4a63;
+  --kp-ink-muted: #52627a;
+  --kp-heading: #152046;
+  --kp-border: #c6d2e3;
+  --kp-border-strong: #586982;
+  --kp-rule: #d3ddeb;
+
+  /* Text und Konturen auf dunklem Blau */
+  --kp-on-blue: #f4f7fc;
+  --kp-on-blue-soft: #d5e2f4;
+  --kp-on-blue-muted: #b6caec;
+  --kp-on-yellow: #10192b;
+  --kp-on-orange: #10192b;
+  --kp-bar-rule: rgba(213, 226, 244, 0.24);
+  --kp-hero-card: rgba(17, 25, 66, 0.72);
+  --kp-hero-tile: rgba(17, 25, 66, 0.84);
+  --kp-hero-border: rgba(158, 197, 235, 0.42);
+  --kp-hero-tile-hover: #f6dc56;
+
+  /* Akzent-, Status- und Fokus-Tokens */
+  --kp-link: #0b4f8c;
+  --kp-link-hover: #152046;
+  --kp-focus: #0b4f8c;
+  --kp-focus-on-dark: #f6dc56;
+  --kp-yellow-soft: #fbf1be;
+  --kp-yellow-border: #b89708;
+  --kp-orange-deep: #a63d0b;
+  --kp-orange-soft: #fde8dc;
+  --kp-success: #16653e;
+  --kp-warning: #8c4800;
+  --kp-danger: #9e2419;
+  --kp-magenta: #982656;
+
+  /* Navigation, Chips und Karten */
+  --kp-header-bg: #f8fafd;
+  --kp-header-border: #b8c7dc;
+  --kp-logo-bg: #fbfcfe;
+  --kp-nav-hover-bg: #e7edf6;
+  --kp-nav-active-bg: #dce7f5;
+  --kp-nav-active-ink: #111942;
+  --kp-chip-bg: #e7edf6;
+  --kp-chip-border: #8294ad;
+  --kp-marker: rgba(246, 220, 86, 0.42);
+  --kp-bildrand: rgba(16, 25, 43, 0.14);
+
+  /* Verläufe im GHSE-Blauspektrum (reine Blautöne H 248–256°, kein Violett-Sprung) */
+  --kp-grad-bar: linear-gradient(96deg, #091a38 0%, #0e2d5c 54%, #114c92 100%);
+  --kp-grad-horizon: linear-gradient(128deg, #091a38 0%, #0d2852 42%, #113c75 74%, #0f498a 100%);
+  --kp-grad-band: linear-gradient(120deg, #091a38 0%, #0e2d5c 56%, #114c92 100%);
+  --kp-grad-seitenkopf: linear-gradient(118deg, #091a38 0%, #0e2d5c 62%, #114c92 100%);
+  --kp-grad-fusskante: linear-gradient(90deg, #f6dc56 0%, #f6dc56 38%, #ee7330 38%, #ee7330 68%, #006ab4 68%, #006ab4 100%);
+  --kp-grad-vielfalt: linear-gradient(180deg, #114c92 0 25%, #006ab4 25% 50%, #16653e 50% 75%, #ee7330 75% 100%);
+
+  /* Schatten (ein dezenter Tiefenschatten, kein harter Neo-Versatz) */
+  --kp-shadow-card: 0 2px 6px rgba(16, 25, 43, 0.06);
+  --kp-shadow-dropdown: 0 8px 18px -4px rgba(16, 25, 43, 0.18);
+
+  /* Hallmark-Standardtokens */
+  --color-paper: var(--kp-paper);
+  --color-paper-2: var(--kp-paper-2);
+  --color-paper-3: var(--kp-paper-3);
+  --color-field: var(--kp-navy-700);
+  --color-ink: var(--kp-ink);
+  --color-muted: var(--kp-ink-soft);
+  --color-rule: var(--kp-border);
+  --color-accent: var(--kp-ghse-blue);
+  --color-accent-ink: var(--kp-on-blue);
+  --color-focus: var(--kp-focus);
+
+  /* Abstandsskala (Hallmark 24a/24b) */
+  --space-0: 0rem;
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+  --space-4xl: 9rem;
+
+  --kp-s0: 0rem;
+  --kp-s1: 0.25rem;
+  --kp-s2: 0.5rem;
+  --kp-s3: 0.75rem;
+  --kp-s4: 1rem;
+  --kp-s5: 1.25rem;
+  --kp-s6: 1.5rem;
+  --kp-s7: 2rem;
+  --kp-s8: 2.5rem;
+  --kp-s9: 3.75rem;
+  --kp-s10: 5rem;
+  --kp-nudge-1: 0.1875rem;
+  --kp-nudge-2: 0.375rem;
+  --kp-nudge-3: 0.625rem;
+  --kp-nudge-4: 0.875rem;
+  --kp-nudge-5: 1.125rem;
+  --kp-nudge-6: 1.75rem;
+  --kp-nudge-7: 2.25rem;
+  --kp-nudge-8: 3rem;
+
+  /* Typografische Skala */
+  --text-display: clamp(2.35rem, 3.9vw, 3.45rem);
+  --text-section: clamp(2.1rem, 3.1vw, 2.75rem);
+  --text-title: clamp(1.2rem, 1.55vw, 1.45rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.9375rem;
+  --text-caption: 0.875rem;
+
+  /* Radien und Bewegung */
+  --radius-card: 10px;
+  --radius-inner: 6px;
+  --radius-control: 6px;
+  --radius-badge: 4px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 380ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Dunkelmodus-Tokens (Systempräferenz & Umschalter) ---------- */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --kp-paper: #0b1120;
+    --kp-paper-2: #10192e;
+    --kp-paper-3: #16223d;
+    --kp-surface: #131d33;
+    --kp-surface-2: #192642;
+    --kp-ink: #edf2fa;
+    --kp-ink-soft: #c2d0e6;
+    --kp-ink-muted: #a8bbd8;
+    --kp-heading: #f2f6fc;
+    --kp-border: #263654;
+    --kp-border-strong: #768eb3;
+    --kp-rule: #21304b;
+
+    --kp-on-blue: #f4f7fc;
+    --kp-on-blue-soft: #d5e2f4;
+    --kp-on-blue-muted: #b6caec;
+    --kp-on-yellow: #10192b;
+    --kp-on-orange: #10192b;
+    --kp-bar-rule: rgba(194, 208, 230, 0.22);
+    --kp-hero-card: rgba(11, 17, 32, 0.76);
+    --kp-hero-tile: rgba(11, 17, 32, 0.88);
+    --kp-hero-border: rgba(158, 197, 235, 0.45);
+
+    --kp-link: #85bff2;
+    --kp-link-hover: #f6dc56;
+    --kp-focus: #f6dc56;
+    --kp-focus-on-dark: #f6dc56;
+    --kp-yellow-soft: #2b2712;
+    --kp-yellow-border: #f6dc56;
+    --kp-orange-deep: #f4935e;
+    --kp-orange-soft: #2e1b14;
+
+    --kp-header-bg: #0e1629;
+    --kp-header-border: #263654;
+    --kp-logo-bg: #f3f6fa;
+    --kp-nav-hover-bg: #182540;
+    --kp-nav-active-bg: #1e2f52;
+    --kp-nav-active-ink: #f4f7fc;
+    --kp-chip-bg: #192642;
+    --kp-chip-border: #768eb3;
+    --kp-marker: rgba(246, 220, 86, 0.25);
+    --kp-bildrand: rgba(237, 242, 250, 0.16);
+
+    --kp-grad-bar: linear-gradient(96deg, #071329 0%, #0b2247 54%, #0d3b73 100%);
+    --kp-grad-horizon: linear-gradient(128deg, #071329 0%, #0b2144 44%, #0e2f5e 74%, #0d3e78 100%);
+    --kp-grad-band: linear-gradient(120deg, #071329 0%, #0b2247 58%, #0d3b73 100%);
+    --kp-grad-seitenkopf: linear-gradient(118deg, #071329 0%, #0b2247 62%, #0d3b73 100%);
+
+    --kp-shadow-card: 0 2px 8px rgba(4, 8, 18, 0.36);
+    --kp-shadow-dropdown: 0 8px 18px -4px rgba(4, 8, 18, 0.55);
+  }
+}
+
+:root[data-theme="dark"] {
+  --kp-paper: #0b1120;
+  --kp-paper-2: #10192e;
+  --kp-paper-3: #16223d;
+  --kp-surface: #131d33;
+  --kp-surface-2: #192642;
+  --kp-ink: #edf2fa;
+  --kp-ink-soft: #c2d0e6;
+  --kp-ink-muted: #a8bbd8;
+  --kp-heading: #f2f6fc;
+  --kp-border: #263654;
+  --kp-border-strong: #768eb3;
+  --kp-rule: #21304b;
+
+  --kp-on-blue: #f4f7fc;
+  --kp-on-blue-soft: #d5e2f4;
+  --kp-on-blue-muted: #b6caec;
+  --kp-on-yellow: #10192b;
+  --kp-on-orange: #10192b;
+  --kp-bar-rule: rgba(194, 208, 230, 0.22);
+  --kp-hero-card: rgba(11, 17, 32, 0.76);
+  --kp-hero-tile: rgba(11, 17, 32, 0.88);
+  --kp-hero-border: rgba(158, 197, 235, 0.45);
+
+  --kp-link: #85bff2;
+  --kp-link-hover: #f6dc56;
+  --kp-focus: #f6dc56;
+  --kp-focus-on-dark: #f6dc56;
+  --kp-yellow-soft: #2b2712;
+  --kp-yellow-border: #f6dc56;
+  --kp-orange-deep: #f4935e;
+  --kp-orange-soft: #2e1b14;
+
+  --kp-header-bg: #0e1629;
+  --kp-header-border: #263654;
+  --kp-logo-bg: #f3f6fa;
+  --kp-nav-hover-bg: #182540;
+  --kp-nav-active-bg: #1e2f52;
+  --kp-nav-active-ink: #f4f7fc;
+  --kp-chip-bg: #192642;
+  --kp-chip-border: #768eb3;
+  --kp-marker: rgba(246, 220, 86, 0.25);
+  --kp-bildrand: rgba(237, 242, 250, 0.16);
+
+  --kp-grad-bar: linear-gradient(96deg, #071329 0%, #0b2247 54%, #0d3b73 100%);
+  --kp-grad-horizon: linear-gradient(128deg, #071329 0%, #0b2144 44%, #0e2f5e 74%, #0d3e78 100%);
+  --kp-grad-band: linear-gradient(120deg, #071329 0%, #0b2247 58%, #0d3b73 100%);
+  --kp-grad-seitenkopf: linear-gradient(118deg, #071329 0%, #0b2247 62%, #0d3b73 100%);
+
+  --kp-shadow-card: 0 2px 8px rgba(4, 8, 18, 0.36);
+  --kp-shadow-dropdown: 0 8px 18px -4px rgba(4, 8, 18, 0.55);
+}
+
+/* ---------- Brücke zu den gemeinsamen Hugo-Variablen ---------- */
+
+:root[data-design="kompass"] {
+  color-scheme: light;
+  --schriftstapel: var(--kp-font-body);
+  --papier: var(--kp-paper);
+  --papier2: var(--kp-paper-2);
+  --nacht: var(--kp-paper);
+  --flaeche: var(--kp-surface);
+  --schrift: var(--kp-ink);
+  --grau: var(--kp-ink-soft);
+  --rand: var(--kp-border);
+  --haarlinie: var(--kp-rule);
+  --tinte: var(--kp-ink);
+  --weiss: var(--kp-surface);
+  --gelb: var(--kp-ghse-yellow);
+  --orange: var(--kp-ghse-orange);
+  --blau: var(--kp-ghse-navy);
+  --orange-tief: var(--kp-orange-deep);
+  --link: var(--kp-link);
+  --fokus: var(--kp-focus);
+  --schatten: none;
+  --schatten-klein: none;
+  --schatten-farbe: transparent;
+  --rahmen: 1px solid var(--kp-border);
+  --marker-hintergrund: var(--kp-marker);
+
+  --fuss-flaeche: var(--kp-navy-900);
+  --fuss-schrift: var(--kp-on-blue);
+  --fuss-titel: var(--kp-ghse-yellow);
+  --fuss-linie: var(--kp-ghse-yellow);
+  --fuss-link: var(--kp-on-blue);
+  --fuss-haarlinie: var(--kp-bar-rule);
+  --fuss-leiste-flaeche: var(--kp-navy-950);
+  --fuss-leiste-schrift: var(--kp-on-blue-soft);
+
+  --hinweis-flaeche: var(--kp-surface-2);
+  --hinweis-rand: var(--kp-border-strong);
+  --warn-flaeche: var(--kp-orange-soft);
+  --warn-rand: var(--kp-orange-deep);
+
+  --kategorie-teilzeit: var(--kp-ghse-orange);
+  --wert-blau: var(--kp-ghse-navy);
+  --wert-gelb: var(--kp-ghse-yellow);
+  --wert-orange: var(--kp-ghse-orange);
+  --wert-gruen: var(--kp-success);
+  --wert-magenta: var(--kp-magenta);
+
+  --t-display: var(--text-display);
+  --t-h1: var(--text-display);
+  --t-h2: var(--text-section);
+  --t-h3: var(--text-title);
+  --t-xs: var(--text-caption);
+  --t-s: var(--text-small);
+  --t-m: var(--text-body);
+
+  --container: 1360px;
+  --schmal: 52rem;
+  --kopfhoehe: 7.8125rem;
+  --kp-sticky-offset: calc(var(--kopfhoehe) + var(--kp-s6));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-design="kompass"]:not([data-theme="light"]) {
+    color-scheme: dark;
+    --papier: var(--kp-paper);
+    --papier2: var(--kp-paper-2);
+    --nacht: var(--kp-paper);
+    --flaeche: var(--kp-surface);
+    --schrift: var(--kp-ink);
+    --grau: var(--kp-ink-soft);
+    --rand: var(--kp-border);
+    --haarlinie: var(--kp-rule);
+    --tinte: var(--kp-ink);
+    --weiss: var(--kp-surface);
+    --link: var(--kp-link);
+    --fokus: var(--kp-focus);
+    --schatten: none;
+    --schatten-klein: none;
+    --schatten-farbe: transparent;
+    --rahmen: 1px solid var(--kp-border);
+  }
+}
+
+:root[data-design="kompass"][data-theme="dark"] {
+  color-scheme: dark;
+  --papier: var(--kp-paper);
+  --papier2: var(--kp-paper-2);
+  --nacht: var(--kp-paper);
+  --flaeche: var(--kp-surface);
+  --schrift: var(--kp-ink);
+  --grau: var(--kp-ink-soft);
+  --rand: var(--kp-border);
+  --haarlinie: var(--kp-rule);
+  --tinte: var(--kp-ink);
+  --weiss: var(--kp-surface);
+  --link: var(--kp-link);
+  --fokus: var(--kp-focus);
+  --schatten: none;
+  --schatten-klein: none;
+  --schatten-farbe: transparent;
+  --rahmen: 1px solid var(--kp-border);
+}
+
+/* ---------- Dokument, Browserflächen & Grundtypografie ---------- */
+
+html:root[data-design="kompass"] {
+  overflow-x: clip;
+  scroll-padding-block-start: calc(var(--kopfhoehe) + var(--kp-s4));
+  background-color: var(--kp-paper);
+  color: var(--kp-ink);
+  caret-color: var(--kp-ghse-blue);
+  scrollbar-color: var(--kp-border-strong) var(--kp-paper-2);
+}
+
+:root[data-design="kompass"] body {
+  overflow-x: clip;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: var(--space-0);
+  background-color: var(--kp-paper);
+  color: var(--kp-ink);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: 1.65;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+:root[data-design="kompass"] main {
+  flex: 1 0 auto;
+  display: block;
+}
+
+:root[data-design="kompass"] ::selection {
+  background-color: var(--kp-ghse-yellow);
+  color: var(--kp-on-yellow);
+}
+
+:root[data-design="kompass"] .container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(var(--kp-s4), 3.5vw, var(--kp-s8));
+}
+
+:root[data-design="kompass"] .container.schmal {
+  max-width: var(--schmal);
+}
+
+:root[data-design="kompass"] h1,
+:root[data-design="kompass"] h2,
+:root[data-design="kompass"] h3,
+:root[data-design="kompass"] h4 {
+  font-family: var(--kp-font-display);
+  font-weight: 700;
+  font-style: normal;
+  font-synthesis: none;
+  color: var(--kp-heading);
+  letter-spacing: -0.025em;
+  text-transform: none;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  min-width: 0;
+  margin-top: var(--space-0);
+}
+
+:root[data-design="kompass"] h1 {
+  font-size: var(--text-display);
+  line-height: 1.06;
+  max-width: 20ch;
+}
+
+:root[data-design="kompass"] h2 {
+  font-size: var(--text-section);
+  line-height: 1.12;
+  max-width: 26ch;
+}
+
+:root[data-design="kompass"] h3 {
+  font-size: var(--text-title);
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  max-width: 38ch;
+}
+
+:root[data-design="kompass"] h4 {
+  font-size: var(--text-body);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+:root[data-design="kompass"] h2[id],
+:root[data-design="kompass"] h3[id],
+:root[data-design="kompass"] section[id] {
+  scroll-margin-top: calc(var(--kopfhoehe) + var(--kp-s10));
+}
+
+:root[data-design="kompass"] p,
+:root[data-design="kompass"] li,
+:root[data-design="kompass"] dd {
+  text-wrap: pretty;
+}
+
+:root[data-design="kompass"] p {
+  max-width: 66ch;
+}
+
+:root[data-design="kompass"] strong,
+:root[data-design="kompass"] b {
+  font-weight: 700;
+}
+
+:root[data-design="kompass"] a {
+  color: var(--kp-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color var(--dur-micro) var(--ease-out),
+              background-color var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out);
+}
+
+:root[data-design="kompass"] a:hover {
+  color: var(--kp-link-hover);
+}
+
+/* Sofort sichtbarer Fokusring auf allen interaktiven Elementen (Gate 15, 26a) */
+:root[data-design="kompass"] a:focus-visible,
+:root[data-design="kompass"] button:focus-visible,
+:root[data-design="kompass"] select:focus-visible,
+:root[data-design="kompass"] input:focus-visible,
+:root[data-design="kompass"] textarea:focus-visible,
+:root[data-design="kompass"] summary:focus-visible,
+:root[data-design="kompass"] [tabindex]:focus-visible {
+  outline: 2px solid var(--kp-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+:root[data-design="kompass"] .leiste a:focus-visible,
+:root[data-design="kompass"] .leiste button:focus-visible,
+:root[data-design="kompass"] .leiste select:focus-visible,
+:root[data-design="kompass"] .hero a:focus-visible,
+:root[data-design="kompass"] .hero button:focus-visible,
+:root[data-design="kompass"] .band--blau a:focus-visible,
+:root[data-design="kompass"] .band--blau button:focus-visible,
+:root[data-design="kompass"] .seitenkopf a:focus-visible,
+:root[data-design="kompass"] .seitenkopf button:focus-visible,
+:root[data-design="kompass"] .fuss a:focus-visible,
+:root[data-design="kompass"] .fuss button:focus-visible {
+  outline: 2px solid var(--kp-focus-on-dark);
+  outline-offset: 2px;
+}
+
+/* Sprungmarke (nur bei Fokus sichtbar) */
+:root[data-design="kompass"] .sprungmarke {
+  position: fixed;
+  top: calc(-1 * var(--kp-s10));
+  left: var(--kp-s3);
+  z-index: 600;
+  padding: var(--kp-s2) var(--kp-s4);
+  min-height: 2.75rem;
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--kp-ghse-yellow);
+  color: var(--kp-on-yellow);
+  border: 2px solid var(--kp-navy-950);
+  border-radius: var(--radius-control);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .sprungmarke:focus,
+:root[data-design="kompass"] .sprungmarke:focus-visible {
+  top: var(--kp-s3);
+  outline: 3px solid var(--kp-ghse-yellow);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   KOPF: Zweistufiges Horizont-Dock
+   ========================================================================== */
+
+:root[data-design="kompass"] .kopf {
+  position: sticky;
+  top: 0;
+  z-index: 300;
+  background-color: var(--kp-header-bg);
+  border-bottom: 2px solid var(--kp-header-border);
+  box-shadow: none;
+}
+
+/* Obere Horizont-Nutzleiste */
+:root[data-design="kompass"] .leiste {
+  background: var(--kp-grad-bar);
+  color: var(--kp-on-blue);
+  border-bottom: 1px solid var(--kp-bar-rule);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 400;
+}
+
+:root[data-design="kompass"] .leiste__innen {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kp-s2) var(--kp-s4);
+  padding-block: var(--kp-s1);
+  min-height: 2.875rem;
+}
+
+:root[data-design="kompass"] .leiste__adresse {
+  margin: var(--space-0);
+  min-height: 2.75rem;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--kp-s2);
+  color: var(--kp-on-blue-soft);
+  font-size: var(--text-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-design="kompass"] .leiste__adresse a {
+  color: var(--kp-on-blue);
+  font-weight: 500;
+  text-decoration: none;
+  padding-block: var(--kp-s1);
+}
+
+:root[data-design="kompass"] .leiste__adresse a:hover {
+  color: var(--kp-ghse-yellow);
+  text-decoration: underline;
+}
+
+:root[data-design="kompass"] .leiste__trenn {
+  color: var(--kp-on-blue-muted);
+}
+
+:root[data-design="kompass"] .leiste__schnell {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-s1);
+  margin-left: auto;
+}
+
+:root[data-design="kompass"] .leiste__schnell a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--kp-s1) var(--kp-s3);
+  color: var(--kp-on-blue);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  border: 0;
+  border-radius: var(--radius-control);
+}
+
+:root[data-design="kompass"] .leiste__schnell a:hover {
+  background-color: var(--kp-hero-card);
+  color: var(--kp-ghse-yellow);
+}
+
+/* Stilwahl & Farbmodus-Umschalter */
+:root[data-design="kompass"] .stilwahl {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-s2);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .stilwahl--menue {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  :root[data-design="kompass"] .leiste__innen {
+    padding-inline: var(--kp-s5);
+  }
+
+  :root[data-design="kompass"] .stilwahl--leiste {
+    display: none;
+  }
+
+  :root[data-design="kompass"] .stilwahl--menue {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    padding-bottom: var(--kp-s3);
+    border-bottom: 1px solid var(--kp-border);
+  }
+}
+
+:root[data-design="kompass"] .stilwahl__label {
+  color: var(--kp-on-blue-soft);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .stilwahl--menue .stilwahl__label {
+  color: var(--kp-ink-soft);
+}
+
+:root[data-design="kompass"] .stilwahl__auswahl {
+  min-height: 2.75rem;
+  padding: var(--kp-s1) var(--kp-s6) var(--kp-s1) var(--kp-s3);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  background-color: var(--kp-navy-900);
+  color: var(--kp-on-blue);
+  border: 1.5px solid var(--kp-blue-200);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+:root[data-design="kompass"] .stilwahl__auswahl:hover {
+  border-color: var(--kp-ghse-yellow);
+}
+
+:root[data-design="kompass"] .stilwahl__auswahl:focus-visible {
+  outline: 2px solid var(--kp-focus-on-dark);
+  outline-offset: 2px;
+}
+
+:root[data-design="kompass"] .stilwahl__auswahl:disabled,
+:root[data-design="kompass"] .stilwahl__auswahl[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink-muted);
+}
+
+:root[data-design="kompass"] .stilwahl--menue .stilwahl__auswahl {
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border: 1.5px solid var(--kp-border-strong);
+}
+
+:root[data-design="kompass"] .stilwahl--menue .stilwahl__auswahl:focus-visible {
+  outline: 2px solid var(--kp-focus);
+  outline-offset: 2px;
+}
+
+:root[data-design="kompass"] .modusknopf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-s2);
+  min-height: 2.75rem;
+  padding: var(--kp-s1) var(--kp-s3);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  background-color: var(--kp-navy-900);
+  color: var(--kp-on-blue);
+  border: 1.5px solid var(--kp-blue-200);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  cursor: pointer;
+  transform: none;
+}
+
+:root[data-design="kompass"] .modusknopf:hover {
+  border-color: var(--kp-ghse-yellow);
+  color: var(--kp-ghse-yellow);
+  background-color: var(--kp-navy-950);
+}
+
+:root[data-design="kompass"] .modusknopf:active {
+  transform: translateY(1px);
+}
+
+:root[data-design="kompass"] .modusknopf:disabled,
+:root[data-design="kompass"] .modusknopf[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+:root[data-design="kompass"] .modusknopf--leiste {
+  display: inline-flex;
+}
+
+:root[data-design="kompass"] .modusknopf--kopf {
+  display: none;
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border-color: var(--kp-border-strong);
+}
+
+@media (max-width: 900px) {
+  :root[data-design="kompass"] .modusknopf--leiste {
+    display: none;
+  }
+
+  :root[data-design="kompass"] .modusknopf--kopf {
+    display: inline-flex;
+  }
+}
+
+:root[data-design="kompass"] .modusknopf--kopf:hover {
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink);
+  border-color: var(--kp-ghse-blue);
+}
+
+/* Untere Hauptnavigationszeile */
+:root[data-design="kompass"] .kopf__innen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kp-s4);
+  padding-block: var(--kp-s2);
+  min-height: 4.375rem;
+}
+
+:root[data-design="kompass"] .marke-link {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  padding: var(--kp-s1) var(--kp-s2);
+  background-color: var(--kp-logo-bg);
+  border: 1px solid var(--kp-border);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  text-decoration: none;
+}
+
+:root[data-design="kompass"] .marke-link:hover {
+  border-color: var(--kp-ghse-blue);
+}
+
+:root[data-design="kompass"] .marke-link img {
+  display: block;
+  height: 2.65rem;
+  width: auto;
+}
+
+:root[data-design="kompass"] .kopf__ende {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-s3);
+}
+
+:root[data-design="kompass"] .menue {
+  display: flex;
+  align-items: center;
+}
+
+:root[data-design="kompass"] .menue > ul {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-s1);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .menue > ul > li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+:root[data-design="kompass"] .menue > ul > li > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--kp-s2) var(--kp-s3);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--kp-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .menue > ul > li > a:hover,
+:root[data-design="kompass"] .menue > ul > li:hover > a,
+:root[data-design="kompass"] .menue > ul > li:focus-within > a {
+  background-color: var(--kp-nav-hover-bg);
+  color: var(--kp-ink);
+}
+
+:root[data-design="kompass"] .menue > ul > li > a[aria-current="page"] {
+  background-color: var(--kp-nav-active-bg);
+  color: var(--kp-nav-active-ink);
+  font-weight: 500;
+  box-shadow: inset 0 -3px 0 var(--kp-ghse-blue);
+}
+
+:root[data-design="kompass"] .menue__auf {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  min-width: 2.5rem;
+  padding: var(--kp-s1);
+  background: transparent;
+  color: var(--kp-ink-soft);
+  border: 0;
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+:root[data-design="kompass"] .menue__schnell {
+  display: none;
+}
+
+/* Untermenü-Tafeln (Desktop ab 1200 px) */
+@media (min-width: 1200px) {
+  :root[data-design="kompass"] .kopf__ende .krankmelden-knopf {
+    display: none;
+  }
+
+  :root[data-design="kompass"] .menue ul.menue__tafel {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 350;
+    min-width: 16.5rem;
+    max-width: 21rem;
+    padding: var(--kp-s2);
+    margin: var(--space-0);
+    list-style: none;
+    background-color: var(--kp-surface);
+    color: var(--kp-ink);
+    border: 1px solid var(--kp-border-strong);
+    border-top: 3px solid var(--kp-ghse-blue);
+    border-radius: var(--radius-card);
+    box-shadow: var(--kp-shadow-dropdown);
+  }
+
+  :root[data-design="kompass"] .menue__gruppe:hover > ul.menue__tafel,
+  :root[data-design="kompass"] .menue__gruppe:focus-within > ul.menue__tafel {
+    display: block;
+  }
+}
+
+:root[data-design="kompass"] .menue ul.menue__tafel li {
+  display: block;
+  margin: var(--space-0);
+}
+
+:root[data-design="kompass"] .menue ul.menue__tafel a {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: var(--kp-s2) var(--kp-s3);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--kp-ink);
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: normal;
+  border: 0;
+  border-radius: var(--radius-inner);
+  background: transparent;
+}
+
+:root[data-design="kompass"] .menue ul.menue__tafel a:hover,
+:root[data-design="kompass"] .menue ul.menue__tafel a[aria-current="page"] {
+  background-color: var(--kp-nav-active-bg);
+  color: var(--kp-nav-active-ink);
+  font-weight: 500;
+}
+
+:root[data-design="kompass"] .menue ul.menue__tafel a:focus-visible {
+  outline: 2px solid var(--kp-focus);
+  outline-offset: -2px;
+}
+
+:root[data-design="kompass"] .menue ul.menue__tafel ul {
+  list-style: none;
+  margin: var(--kp-s1) var(--space-0) var(--kp-s1) var(--kp-s3);
+  padding: var(--space-0) var(--space-0) var(--space-0) var(--kp-s2);
+  border-left: 1px solid var(--kp-border);
+}
+
+/* Mobilmenü-Schaltfläche */
+:root[data-design="kompass"] .menueknopf {
+  display: none;
+  min-height: 2.75rem;
+  padding: var(--kp-s2) var(--kp-s3);
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border: 1.5px solid var(--kp-border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  transform: none;
+}
+
+:root[data-design="kompass"] .menueknopf:hover {
+  background-color: var(--kp-paper-2);
+  border-color: var(--kp-ghse-blue);
+  color: var(--kp-ink);
+}
+
+:root[data-design="kompass"] .menueknopf__balken {
+  background-color: var(--kp-ink);
+  height: 2px;
+  border-radius: 1px;
+}
+
+/* ==========================================================================
+   BUTTONS, CHIPS & STEUERELEMENTE (Alle 8 Zustände, keine Versalien)
+   ========================================================================== */
+
+:root[data-design="kompass"] .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--kp-s2);
+  min-height: 2.875rem;
+  padding: var(--kp-s2) var(--kp-s5);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border: 1.5px solid var(--kp-border-strong);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  cursor: pointer;
+  transform: none;
+  transition: background-color var(--dur-micro) var(--ease-out),
+              color var(--dur-micro) var(--ease-out),
+              border-color var(--dur-micro) var(--ease-out),
+              transform var(--dur-micro) var(--ease-out);
+}
+
+:root[data-design="kompass"] .btn:hover {
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink);
+  border-color: var(--kp-ghse-blue);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .btn:disabled,
+:root[data-design="kompass"] .btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink-muted);
+  border-color: var(--kp-border);
+  transform: none;
+}
+
+/* Primärer Signal-Button (Gelb mit dunkler Tinte: > 12:1 Kontrast) */
+:root[data-design="kompass"] .btn--akzent,
+:root[data-design="kompass"] .krankmelden-knopf {
+  background-color: var(--kp-ghse-yellow);
+  color: var(--kp-on-yellow);
+  border-color: var(--kp-yellow-border);
+  font-weight: 500;
+}
+
+:root[data-design="kompass"] .btn--akzent:hover,
+:root[data-design="kompass"] .krankmelden-knopf:hover {
+  background-color: var(--kp-ghse-orange);
+  color: var(--kp-on-orange);
+  border-color: var(--kp-orange-deep);
+}
+
+/* Sekundäre Umriss-Buttons */
+:root[data-design="kompass"] .btn--geist,
+:root[data-design="kompass"] .btn--geist-blau {
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border: 1.5px solid var(--kp-border-strong);
+}
+
+:root[data-design="kompass"] .btn--geist:hover,
+:root[data-design="kompass"] .btn--geist-blau:hover {
+  background-color: var(--kp-ghse-blue);
+  color: var(--kp-on-blue);
+  border-color: var(--kp-ghse-blue);
+}
+
+:root[data-design="kompass"] .btn--klein {
+  min-height: 2.75rem;
+  padding: var(--kp-s2) var(--kp-s4);
+  font-size: var(--text-caption);
+}
+
+/* Text-Aktionslinks (.linkpfeil) */
+:root[data-design="kompass"] .linkpfeil {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-s2);
+  min-height: 2.75rem;
+  padding: var(--kp-s1) var(--space-0);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--kp-link);
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] .linkpfeil:hover {
+  color: var(--kp-link-hover);
+  background: transparent;
+  transform: none;
+}
+
+/* Chips & Marken-Etiketten (gerade, Satzschreibweise, kein Sticker-Kippen) */
+:root[data-design="kompass"] .chip,
+:root[data-design="kompass"] .marke {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-s2);
+  min-height: 2rem;
+  padding: var(--kp-s1) var(--kp-s3);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.3;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  background-color: var(--kp-chip-bg);
+  color: var(--kp-ink);
+  border: 1px solid var(--kp-chip-border);
+  border-radius: var(--radius-badge);
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] a.chip {
+  min-height: 2.75rem;
+  padding: var(--kp-s2) var(--kp-s3);
+}
+
+:root[data-design="kompass"] a.chip:hover {
+  background-color: var(--kp-surface);
+  border-color: var(--kp-ghse-blue);
+  color: var(--kp-ink);
+  transform: none;
+}
+
+:root[data-design="kompass"] a.chip span {
+  color: var(--kp-ink-soft);
+  font-weight: 400;
+}
+
+:root[data-design="kompass"] a.chip:hover span {
+  color: var(--kp-ink);
+}
+
+:root[data-design="kompass"] .chip--akzent {
+  background-color: var(--kp-yellow-soft);
+  color: var(--kp-ink);
+  border-color: var(--kp-yellow-border);
+  transform: none;
+}
+
+:root[data-design="kompass"] .marke {
+  align-self: flex-start;
+  background-color: var(--kp-yellow-soft);
+  color: var(--kp-ink);
+  border-color: var(--kp-yellow-border);
+}
+
+:root[data-design="kompass"] .marke[data-kategorie="teilzeitschularten"],
+:root[data-design="kompass"] .chip[data-kategorie="teilzeitschularten"] {
+  background-color: var(--kp-orange-soft);
+  color: var(--kp-ink);
+  border-color: var(--kp-orange-deep);
+}
+
+/* ==========================================================================
+   HERO: Horizon Split Ledger & 5-Wege-Abschlussmatrix
+   ========================================================================== */
+
+:root[data-design="kompass"] .hero {
+  background: var(--kp-grad-horizon);
+  color: var(--kp-on-blue);
+  border-bottom: 4px solid var(--kp-ghse-yellow);
+  padding-block: clamp(var(--kp-s7), 4.5vw, var(--kp-s9));
+  position: relative;
+}
+
+@media (min-width: 1080px) {
+  :root[data-design="kompass"] .hero {
+    min-height: 41.5rem;
+    max-height: 48rem;
+    display: flex;
+    align-items: center;
+  }
+}
+
+:root[data-design="kompass"] .hero__innen {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--kp-s7);
+  align-items: center;
+}
+
+:root[data-design="kompass"] .hero__text {
+  grid-column: 1 / 7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+:root[data-design="kompass"] .hero__marke {
+  display: block;
+  width: 100%;
+  margin: var(--space-0) var(--space-0) var(--kp-s3);
+  padding: var(--space-0) var(--space-0) var(--kp-s3);
+  background: transparent;
+  color: var(--kp-on-blue-soft);
+  border: 0;
+  border-bottom: 1px solid var(--kp-bar-rule);
+  box-shadow: none;
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.4;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .hero__titel {
+  font-family: var(--kp-font-display);
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--kp-on-blue);
+  text-transform: none;
+  margin: var(--space-0) var(--space-0) var(--kp-s3);
+  max-width: 18ch;
+}
+
+:root[data-design="kompass"] .hero__titel::after {
+  content: none;
+  display: none;
+}
+
+:root[data-design="kompass"] .hero__unter {
+  font-family: var(--kp-font-body);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--kp-on-blue-soft);
+  margin: var(--space-0) var(--space-0) var(--kp-s5);
+  max-width: 58ch;
+}
+
+/* Termin-Dock im Hero */
+:root[data-design="kompass"] .hero__ticket {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-s3);
+  width: 100%;
+  max-width: 38rem;
+  margin: var(--space-0) var(--space-0) var(--kp-s5);
+  padding: var(--kp-s3) var(--kp-s4);
+  background-color: var(--kp-hero-card);
+  color: var(--kp-on-blue);
+  border: 1px solid var(--kp-hero-border);
+  border-top: 2px solid var(--kp-ghse-orange);
+  border-radius: var(--radius-inner);
+  box-shadow: none;
+  text-decoration: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] .hero__ticket:hover {
+  border-color: var(--kp-ghse-yellow);
+  background-color: var(--kp-hero-tile);
+  color: var(--kp-on-blue);
+  transform: none;
+}
+
+:root[data-design="kompass"] .hero__ticket-datum {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--kp-s1) var(--kp-s3);
+  background-color: var(--kp-ghse-yellow);
+  color: var(--kp-on-yellow);
+  border: 0;
+  border-radius: var(--radius-badge);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .hero__ticket-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3xs);
+  min-width: 0;
+}
+
+:root[data-design="kompass"] .hero__ticket-label {
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--kp-ghse-yellow);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .hero__ticket-titel {
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--kp-on-blue);
+  line-height: 1.35;
+}
+
+/* Signatur: 5-Wege-Abschlussmatrix im 6er-Bento-Raster (2 + 3 ohne Waisenkind) */
+:root[data-design="kompass"] .hero__punkte {
+  counter-reset: kp-weg;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--kp-s3);
+  width: 100%;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  list-style: none;
+}
+
+:root[data-design="kompass"] .hero__punkte li,
+:root[data-design="kompass"] .hero__punkte li:nth-child(odd),
+:root[data-design="kompass"] .hero__punkte li:nth-child(even) {
+  counter-increment: kp-weg;
+  grid-column: span 2;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] .hero__punkte li:nth-child(1),
+:root[data-design="kompass"] .hero__punkte li:nth-child(2) {
+  grid-column: span 3;
+}
+
+:root[data-design="kompass"] .hero__punkte a {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-s2);
+  min-height: 3.125rem;
+  padding: var(--kp-s2) var(--kp-s3);
+  background-color: var(--kp-hero-tile);
+  color: var(--kp-on-blue);
+  border: 1px solid var(--kp-hero-border);
+  border-radius: var(--radius-control);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] .hero__punkte a::before {
+  content: "0" counter(kp-weg);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--kp-ghse-yellow);
+  flex: 0 0 auto;
+}
+
+:root[data-design="kompass"] .hero__punkte a::after {
+  content: "→";
+  margin-left: auto;
+  color: var(--kp-ghse-yellow);
+  font-weight: 500;
+  flex: 0 0 auto;
+}
+
+:root[data-design="kompass"] .hero__punkte a:hover {
+  background-color: var(--kp-hero-tile-hover);
+  color: var(--kp-on-yellow);
+  border-color: var(--kp-hero-tile-hover);
+}
+
+:root[data-design="kompass"] .hero__punkte a:hover::before,
+:root[data-design="kompass"] .hero__punkte a:hover::after {
+  color: var(--kp-on-yellow);
+}
+
+/* Rechtes Sichtfenster: Schulgebäude */
+:root[data-design="kompass"] .hero__bild {
+  grid-column: 7 / 13;
+  margin: var(--space-0);
+  padding: var(--kp-s2);
+  background-color: var(--kp-hero-card);
+  border: 1px solid var(--kp-hero-border);
+  border-bottom: 4px solid var(--kp-ghse-yellow);
+  border-radius: var(--radius-card);
+  box-shadow: var(--kp-shadow-dropdown);
+}
+
+:root[data-design="kompass"] .hero__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 0;
+  border-radius: var(--radius-inner);
+  box-shadow: none;
+  transform: none;
+}
+
+/* ==========================================================================
+   SEKTIONEN: Zweispaltige Orientierungsarchitektur (Spalten 1–4 | 5–12)
+   ========================================================================== */
+
+:root[data-design="kompass"] .band {
+  padding-block: var(--kp-s8);
+  background-color: var(--kp-paper);
+  color: var(--kp-ink);
+  border-top: 0;
+  border-bottom: 1px solid var(--kp-border);
+}
+
+:root[data-design="kompass"] .band--gelb {
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink);
+}
+
+:root[data-design="kompass"] .band--papier:nth-of-type(even) {
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink);
+}
+
+:root[data-design="kompass"] .band--blau {
+  background: var(--kp-grad-band);
+  color: var(--kp-on-blue);
+  border-top: 3px solid var(--kp-ghse-yellow);
+  border-bottom: 3px solid var(--kp-ghse-orange);
+}
+
+/* Desktop-Zweispaltengitter: Orientierungsspalte links (1–4), Bühne rechts (5–12) */
+@media (min-width: 1080px) {
+  :root[data-design="kompass"] .band > .container {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--kp-s6);
+    row-gap: var(--kp-s5);
+    align-items: start;
+  }
+
+  :root[data-design="kompass"] .band > .container > .kopfzeile,
+  :root[data-design="kompass"] .band > .container > .zeitgruppe__titel {
+    grid-column: 1 / 5;
+    grid-row: 1;
+    position: sticky;
+    top: var(--kp-sticky-offset);
+  }
+
+  :root[data-design="kompass"] .band > .container:has(> :nth-child(3)) > .kopfzeile {
+    grid-row: 1 / span 2;
+  }
+
+  :root[data-design="kompass"] .band > .container:has(> :nth-child(6)) > .kopfzeile {
+    grid-row: 1 / span 5;
+  }
+
+  :root[data-design="kompass"] .band > .container > :nth-child(2) {
+    grid-column: 5 / 13;
+    grid-row: 1;
+  }
+
+  :root[data-design="kompass"] .band > .container > :nth-child(n + 3) {
+    grid-column: 5 / 13;
+  }
+}
+
+:root[data-design="kompass"] .kopfzeile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--kp-s4);
+  margin: var(--space-0) var(--space-0) var(--kp-s5);
+  padding-top: var(--kp-s4);
+  border-top: 3px solid var(--kp-ghse-blue);
+}
+
+@media (min-width: 1080px) {
+  :root[data-design="kompass"] .kopfzeile {
+    margin-bottom: var(--space-0);
+  }
+}
+
+:root[data-design="kompass"] .band--gelb .kopfzeile {
+  border-top-color: var(--kp-ghse-orange);
+}
+
+:root[data-design="kompass"] .band--blau .kopfzeile {
+  border-top-color: var(--kp-ghse-yellow);
+}
+
+:root[data-design="kompass"] .kopfzeile h2,
+:root[data-design="kompass"] .zeitgruppe__titel {
+  display: block;
+  margin: var(--space-0);
+  padding-bottom: var(--space-0);
+  border-bottom: 0;
+  font-family: var(--kp-font-display);
+  font-size: var(--text-section);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--kp-heading);
+  text-transform: none;
+}
+
+:root[data-design="kompass"] .zeitgruppe__titel {
+  padding-top: var(--kp-s4);
+  border-top: 3px solid var(--kp-ghse-blue);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-design="kompass"] .band--blau .kopfzeile h2 {
+  color: var(--kp-on-blue);
+  border-bottom: 0;
+}
+
+:root[data-design="kompass"] .anzahl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.85rem;
+  padding: var(--space-3xs) var(--kp-s2);
+  margin-left: var(--kp-s2);
+  background-color: var(--kp-chip-bg);
+  color: var(--kp-ink);
+  border: 1px solid var(--kp-chip-border);
+  border-radius: var(--radius-badge);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+:root[data-design="kompass"] .band__einleitung {
+  margin: var(--space-0) var(--space-0) var(--kp-s4);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--kp-ink-soft);
+  max-width: 65ch;
+}
+
+:root[data-design="kompass"] .band--blau .band__einleitung {
+  color: var(--kp-on-blue-soft);
+}
+
+/* ==========================================================================
+   KARTEN & MODULRASTER (Schularten & Aktuelles)
+   ========================================================================== */
+
+:root[data-design="kompass"] .raster {
+  display: grid;
+  gap: var(--kp-s6);
+}
+
+:root[data-design="kompass"] .raster--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Drei Karten zu zweit hießen eine Waise; zu dritt tragen sie die Zeile. */
+:root[data-design="kompass"] .raster--2:has(> :nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:root[data-design="kompass"] .raster--2:has(> :nth-child(3):last-child) > .karte:last-child:nth-child(odd) {
+  grid-column: auto;
+  width: auto;
+  justify-self: stretch;
+}
+
+:root[data-design="kompass"] .raster--3 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+:root[data-design="kompass"] .raster--3 > .karte--news:first-child {
+  grid-column: 1 / -1;
+}
+
+:root[data-design="kompass"] .raster--news {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+:root[data-design="kompass"] .karte {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border: 1px solid var(--kp-border);
+  border-top: 3px solid var(--kp-ghse-blue);
+  border-radius: var(--radius-card);
+  box-shadow: var(--kp-shadow-card);
+  overflow: hidden;
+  transform: none;
+  transition: border-color var(--dur-short) var(--ease-out);
+}
+
+:root[data-design="kompass"] .karte:hover {
+  border-color: var(--kp-ghse-blue);
+  transform: none;
+  box-shadow: var(--kp-shadow-card);
+}
+
+:root[data-design="kompass"] .karte__link {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  color: inherit;
+  text-decoration: none;
+}
+
+:root[data-design="kompass"] .karte__bild {
+  margin: var(--space-0);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--kp-paper-2);
+  border-bottom: 1px solid var(--kp-border);
+}
+
+:root[data-design="kompass"] .karte__bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+  transition: none;
+}
+
+:root[data-design="kompass"] .karte:hover .karte__bild img {
+  transform: none;
+}
+
+:root[data-design="kompass"] .karte__koerper {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: var(--kp-s2);
+  padding: var(--kp-s5);
+}
+
+:root[data-design="kompass"] .karte__titel {
+  margin: var(--kp-s1) var(--space-0) var(--space-0);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--kp-heading);
+  text-transform: none;
+  text-decoration: none;
+}
+
+:root[data-design="kompass"] .karte__link:hover .karte__titel,
+:root[data-design="kompass"] .karte__link:focus-visible .karte__titel {
+  text-decoration: none;
+  color: var(--kp-heading);
+}
+
+:root[data-design="kompass"] .karte__text {
+  margin: var(--space-0);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  line-height: 1.58;
+  color: var(--kp-ink-soft);
+  max-width: 62ch;
+}
+
+:root[data-design="kompass"] .karte__aktion {
+  margin-top: auto;
+  padding-top: var(--kp-s3);
+  border-top: 1px solid var(--kp-rule);
+  border-bottom: 0;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--kp-s2);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--kp-link);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .karte:hover .karte__aktion {
+  color: var(--kp-link-hover);
+}
+
+/* Nachrichten-Karten: ruhiges Registerblatt statt bunter Plakatblöcke */
+:root[data-design="kompass"] .karte--news,
+:root[data-design="kompass"] .karte--news:nth-child(3n + 1),
+:root[data-design="kompass"] .karte--news:nth-child(3n + 2),
+:root[data-design="kompass"] .karte--news:nth-child(3n + 3) {
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border-top: 3px solid var(--kp-ghse-blue);
+}
+
+:root[data-design="kompass"] .karte--news:nth-child(3n + 2) {
+  border-top-color: var(--kp-ghse-orange);
+}
+
+:root[data-design="kompass"] .karte--news:nth-child(3n + 3) {
+  border-top-color: var(--kp-ghse-yellow);
+}
+
+:root[data-design="kompass"] .karte__block,
+:root[data-design="kompass"] .karte--news:nth-child(3n + 1) .karte__block,
+:root[data-design="kompass"] .karte--news:nth-child(3n + 2) .karte__block,
+:root[data-design="kompass"] .karte--news:nth-child(3n + 3) .karte__block {
+  min-height: 0;
+  background-color: var(--kp-surface-2);
+  color: var(--kp-ink);
+  padding: var(--kp-s5);
+  border-bottom: 1px solid var(--kp-border);
+}
+
+:root[data-design="kompass"] .karte__block-meta,
+:root[data-design="kompass"] .karte__datum {
+  margin: var(--space-0) var(--space-0) var(--kp-s2);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--kp-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .karte__block-titel {
+  margin: var(--space-0);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--kp-heading);
+  text-transform: none;
+}
+
+:root[data-design="kompass"] .karte--gross {
+  grid-column: 1 / -1;
+}
+
+:root[data-design="kompass"] .karte--gross .karte__block-titel,
+:root[data-design="kompass"] .karte--gross .karte__titel {
+  font-size: var(--text-section);
+}
+
+/* ==========================================================================
+   INSTAGRAM & WEITERE ACCOUNTS (2×2 Medienraster + 4×2 Kanal-Bento)
+   ========================================================================== */
+
+:root[data-design="kompass"] .instaraster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kp-s6);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .instabeitrag {
+  display: flex;
+  background-color: var(--kp-surface);
+  border: 1px solid var(--kp-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--kp-shadow-card);
+  overflow: hidden;
+  transform: none;
+}
+
+:root[data-design="kompass"] .instabeitrag:hover {
+  border-color: var(--kp-ghse-blue);
+  transform: none;
+  box-shadow: var(--kp-shadow-card);
+}
+
+:root[data-design="kompass"] .instabeitrag__link {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+:root[data-design="kompass"] .instabeitrag__bild {
+  position: relative;
+  margin: var(--space-0);
+  background-color: var(--kp-paper-2);
+  border-right: 1px solid var(--kp-border);
+  overflow: hidden;
+}
+
+:root[data-design="kompass"] .instabeitrag__bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 9.5rem;
+  object-fit: cover;
+  transform: none;
+}
+
+:root[data-design="kompass"] .instabeitrag:hover .instabeitrag__bild img {
+  transform: none;
+}
+
+:root[data-design="kompass"] .instabeitrag__plakette,
+:root[data-design="kompass"] .instaraster li:nth-child(4n + 2) .instabeitrag__plakette,
+:root[data-design="kompass"] .instaraster li:nth-child(4n + 3) .instabeitrag__plakette {
+  position: absolute;
+  top: var(--kp-s2);
+  right: var(--kp-s2);
+  width: 2.25rem;
+  height: 2.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--kp-ghse-yellow);
+  color: var(--kp-on-yellow);
+  border: 1.5px solid var(--kp-navy-900);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] .instabeitrag__koerper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-s2);
+  padding: var(--kp-s4);
+  min-width: 0;
+}
+
+:root[data-design="kompass"] .instabeitrag__koerper .meta {
+  margin: var(--space-0);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--kp-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .instabeitrag__text {
+  margin: var(--space-0);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--kp-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+:root[data-design="kompass"] .hinweiszeile {
+  margin: var(--kp-s3) var(--space-0) var(--space-0);
+  font-size: var(--text-caption);
+  color: var(--kp-ink-soft);
+}
+
+:root[data-design="kompass"] .konten__titel {
+  margin: var(--kp-s4) var(--space-0) var(--kp-s2);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--kp-heading);
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+:root[data-design="kompass"] .konten {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kp-s2);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .konten li {
+  margin: var(--space-0);
+}
+
+:root[data-design="kompass"] .konten a.chip {
+  width: 100%;
+  justify-content: space-between;
+  background-color: var(--kp-surface);
+  border-color: var(--kp-border);
+}
+
+:root[data-design="kompass"] .konten a.chip:hover {
+  border-color: var(--kp-ghse-blue);
+}
+
+/* ==========================================================================
+   TERMINE (3×3 Kalender-Matrix im blauen Horizontband)
+   ========================================================================== */
+
+:root[data-design="kompass"] .kalenderliste {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kp-s3);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .kalender {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--kp-s2);
+  min-height: 4.5rem;
+  padding: var(--kp-s4);
+  background-color: var(--kp-hero-tile);
+  color: var(--kp-on-blue);
+  border: 1px solid var(--kp-hero-border);
+  border-top: 2px solid var(--kp-ghse-yellow);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+  text-decoration: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] .kalender:hover {
+  background-color: var(--kp-ghse-yellow);
+  color: var(--kp-on-yellow);
+  border-color: var(--kp-ghse-yellow);
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .kalender__name {
+  font-family: var(--kp-font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.25;
+  color: inherit;
+  text-transform: none;
+}
+
+:root[data-design="kompass"] .kalender__aktion {
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--kp-ghse-yellow);
+  border-bottom: 0;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .kalender:hover .kalender__aktion {
+  color: var(--kp-on-yellow);
+}
+
+/* ==========================================================================
+   BERUFSINFORMATION & SERVICE (Haarlinien-Register & 2×2 Matrix)
+   ========================================================================== */
+
+:root[data-design="kompass"] .infoliste {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  border-top: 2px solid var(--kp-border-strong);
+}
+
+:root[data-design="kompass"] .infozeile {
+  padding: var(--kp-s5) var(--space-0);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--kp-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .infozeile__titel {
+  margin: var(--kp-s2) var(--space-0);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--kp-heading);
+}
+
+:root[data-design="kompass"] .infozeile__text {
+  margin: var(--space-0) var(--space-0) var(--kp-s2);
+  color: var(--kp-ink-soft);
+  max-width: 65ch;
+}
+
+:root[data-design="kompass"] .serviceliste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kp-s6);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .service {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-s2);
+  padding: var(--kp-s5) var(--space-0) var(--kp-s4);
+  background: transparent;
+  border: 0;
+  border-top: 2px solid var(--kp-ghse-blue);
+  border-bottom: 1px solid var(--kp-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .service:nth-child(even) {
+  border-top-color: var(--kp-ghse-orange);
+}
+
+:root[data-design="kompass"] .service h3 {
+  margin: var(--space-0);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--kp-heading);
+  text-transform: none;
+}
+
+:root[data-design="kompass"] .service p {
+  margin: var(--space-0);
+  font-size: var(--text-small);
+  color: var(--kp-ink-soft);
+  max-width: 58ch;
+}
+
+:root[data-design="kompass"] .service .linkpfeil,
+:root[data-design="kompass"] .infozeile .linkpfeil {
+  margin-top: var(--kp-s2);
+  align-self: flex-start;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+}
+
+/* ==========================================================================
+   SCHULLEBEN & PARTNER (3er-Fototafeln & 4+3 Partner-Bento ohne Waisenkind)
+   ========================================================================== */
+
+:root[data-design="kompass"] .schulleben {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--kp-s5);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .schulleben li {
+  margin: var(--space-0);
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--kp-border);
+  background-color: var(--kp-surface);
+}
+
+:root[data-design="kompass"] .schulleben img,
+:root[data-design="kompass"] .schulleben li:nth-child(3n + 1) img,
+:root[data-design="kompass"] .schulleben li:nth-child(3n + 3) img {
+  display: block;
+  width: 100%;
+  height: 13.5rem;
+  object-fit: cover;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+/* 7 Partnerlogos im 12er-Bento: Zeile 1 = 4×3 Spalten, Zeile 2 = 3×4 Spalten */
+:root[data-design="kompass"] .partnergitter {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--kp-s3);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .partnergitter__kachel {
+  grid-column: span 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 5.5rem;
+  padding: var(--kp-s4);
+  background-color: var(--kp-logo-bg);
+  border: 1px solid var(--kp-border);
+  border-radius: var(--radius-inner);
+  box-shadow: none;
+  transform: none;
+}
+
+:root[data-design="kompass"] .partnergitter__kachel:nth-child(n + 5) {
+  grid-column: span 4;
+}
+
+:root[data-design="kompass"] .partnergitter__kachel:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .partnergitter__kachel img {
+  max-height: 3rem;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* ==========================================================================
+   INNENSEITEN: Seitenkopf, Brotkrumen, Sprungleiste & Downloads
+   ========================================================================== */
+
+:root[data-design="kompass"] .seitenkopf {
+  background: var(--kp-grad-seitenkopf);
+  color: var(--kp-on-blue);
+  padding-block: clamp(var(--kp-s7), 4vw, var(--kp-s9));
+  border-bottom: 4px solid var(--kp-ghse-yellow);
+}
+
+:root[data-design="kompass"] .seitenkopf h1 {
+  color: var(--kp-on-blue);
+  margin: var(--space-0) var(--space-0) var(--kp-s3);
+  max-width: 22ch;
+}
+
+:root[data-design="kompass"] .seitenkopf .lead,
+:root[data-design="kompass"] .seitenkopf .einleitung,
+:root[data-design="kompass"] .seitenkopf .einleitung p {
+  color: var(--kp-on-blue-soft);
+  font-family: var(--kp-font-body);
+  font-size: clamp(1.0625rem, 1.3vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.6;
+  max-width: 64ch;
+  margin-top: var(--kp-s2);
+}
+
+:root[data-design="kompass"] .seitenkopf .einleitung a {
+  color: var(--kp-ghse-yellow);
+}
+
+:root[data-design="kompass"] .hero__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kp-s3);
+  margin-top: var(--kp-s5);
+}
+
+:root[data-design="kompass"] .brotkrumen {
+  margin: var(--space-0) var(--space-0) var(--kp-s4);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--kp-on-blue-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .brotkrumen ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-s2);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .brotkrumen a {
+  color: var(--kp-on-blue);
+  border-bottom: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+:root[data-design="kompass"] .brotkrumen a:hover {
+  color: var(--kp-ghse-yellow);
+}
+
+:root[data-design="kompass"] .brotkrumen li[aria-current="page"] {
+  color: var(--kp-ghse-yellow);
+  font-weight: 500;
+}
+
+/* Sprungleiste auf /downloads/ (offset durch var(--kopfhoehe) -> Gate 56 & A2) */
+:root[data-design="kompass"] .sprungleiste {
+  position: sticky;
+  top: var(--kopfhoehe);
+  z-index: 200;
+  background-color: var(--kp-header-bg);
+  border-bottom: 1px solid var(--kp-border-strong);
+  padding-block: var(--kp-s2);
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .sprungleiste .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-s2);
+}
+
+:root[data-design="kompass"] .sprungleiste__label {
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--kp-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-right: var(--kp-s1);
+}
+
+:root[data-design="kompass"] .sprungleiste ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-s2);
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+}
+
+:root[data-design="kompass"] .sprungleiste a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--kp-s1) var(--kp-s3);
+  background-color: var(--kp-surface);
+  color: var(--kp-ink);
+  border: 1px solid var(--kp-border-strong);
+  border-radius: var(--radius-control);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .sprungleiste a:hover {
+  background-color: var(--kp-ghse-blue);
+  color: var(--kp-on-blue);
+  border-color: var(--kp-ghse-blue);
+}
+
+/* Download-Zeilen als tabellarisches Spezifikationsregister */
+:root[data-design="kompass"] .zeilen {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid var(--kp-border-strong);
+}
+
+:root[data-design="kompass"] .zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--kp-s4);
+  padding: var(--kp-s4) var(--space-0);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--kp-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .zeile__titel {
+  margin: var(--space-0);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--kp-heading);
+  text-transform: none;
+}
+
+:root[data-design="kompass"] .zeile__beschreibung {
+  margin: var(--kp-s1) var(--space-0) var(--space-0);
+  font-size: var(--text-small);
+  color: var(--kp-ink-soft);
+  max-width: 60ch;
+}
+
+:root[data-design="kompass"] .zeile__daten {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-s2);
+  margin: var(--space-0);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-design="kompass"] .zeile__aktion {
+  margin: var(--space-0);
+}
+
+/* Dreißig gelbe Knöpfe wären eine Wand; die Zeile trägt eine leise Aktion. */
+:root[data-design="kompass"] .zeile__aktion .btn {
+  min-height: 2.75rem;
+  padding: var(--kp-s1) var(--kp-s2);
+  background-color: transparent;
+  color: var(--kp-link);
+  border: 0;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .zeile__aktion .btn:hover,
+:root[data-design="kompass"] .zeile__aktion .btn:focus-visible {
+  background-color: var(--kp-paper-2);
+  color: var(--kp-link-hover);
+  border: 0;
+  transform: none;
+}
+
+:root[data-design="kompass"] .zeile__daten .chip--akzent {
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink);
+  border-color: var(--kp-border);
+}
+
+/* ==========================================================================
+   SCHULART-DETAILSEITE & SEITENLEISTE („Auf einen Blick“)
+   ========================================================================== */
+
+:root[data-design="kompass"] .raster--seite {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(18rem, 5fr);
+  gap: var(--kp-s6);
+  align-items: start;
+  padding-block: var(--kp-s9);
+}
+
+:root[data-design="kompass"] .seitenleiste--desktop {
+  position: sticky;
+  top: var(--kp-sticky-offset);
+}
+
+:root[data-design="kompass"] .seitenleiste__bild {
+  margin: var(--space-0) var(--space-0) var(--kp-s5);
+  border-radius: var(--radius-card);
+  border: 1px solid var(--kp-border);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .seitenleiste__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:root[data-design="kompass"] .kasten,
+:root[data-design="kompass"] .kasten--gelb {
+  padding: var(--kp-s6);
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink);
+  border: 1px solid var(--kp-border);
+  border-top: 3px solid var(--kp-ghse-blue);
+  border-radius: var(--radius-inner);
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .kasten h2 {
+  margin: var(--space-0) var(--space-0) var(--kp-s4);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  color: var(--kp-heading);
+  text-transform: none;
+}
+
+:root[data-design="kompass"] .fakten {
+  margin: var(--space-0) var(--space-0) var(--kp-s4);
+  display: grid;
+  gap: var(--kp-s2);
+}
+
+:root[data-design="kompass"] .fakten dt {
+  font-family: var(--kp-font-body);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  color: var(--kp-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .fakten dd {
+  margin: var(--space-0) var(--space-0) var(--kp-s3);
+  padding-bottom: var(--kp-s3);
+  border-bottom: 1px solid var(--kp-border);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-body);
+  font-weight: 500;
+  color: var(--kp-ink);
+}
+
+:root[data-design="kompass"] .kasten__kontakt {
+  margin: var(--kp-s4) var(--space-0) var(--space-0);
+  padding-top: var(--kp-s4);
+  border-top: 1px solid var(--kp-border);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  color: var(--kp-ink-soft);
+}
+
+/* ==========================================================================
+   BEITRAG, PROSA & SHORTCODES
+   ========================================================================== */
+
+:root[data-design="kompass"] .beitrag {
+  padding-block: var(--kp-s9);
+}
+
+:root[data-design="kompass"] .zurueck {
+  margin: var(--space-0) var(--space-0) var(--kp-s4);
+}
+
+:root[data-design="kompass"] .zurueck a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kp-s2);
+  min-height: 2.75rem;
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--kp-link);
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: none;
+}
+
+:root[data-design="kompass"] .zurueck a:hover {
+  text-decoration: underline;
+}
+
+:root[data-design="kompass"] .beitrag__kopf {
+  margin: var(--space-0) var(--space-0) var(--kp-s7);
+  padding-bottom: var(--kp-s5);
+  border-bottom: 2px solid var(--kp-ghse-blue);
+}
+
+:root[data-design="kompass"] .beitrag__kopf .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--kp-s2);
+  margin: var(--kp-s3) var(--space-0) var(--space-0);
+  font-size: var(--text-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--kp-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Der Zeitstempel bleibt Text; der gelbe Neo-Klebezettel entfällt. */
+:root[data-design="kompass"] .meta time {
+  display: inline;
+  padding: var(--space-0);
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-design="kompass"] .beitrag__kopf .lead {
+  margin-top: var(--kp-s4);
+  font-size: clamp(1.125rem, 1.4vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--kp-ink-soft);
+  max-width: 65ch;
+}
+
+:root[data-design="kompass"] .beitrag__bild {
+  margin: var(--kp-s6) var(--space-0);
+}
+
+:root[data-design="kompass"] .beitrag__lupe {
+  position: relative;
+  display: inline-block;
+  border: 1px solid var(--kp-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .lupe__plakette {
+  position: absolute;
+  bottom: var(--kp-s3);
+  right: var(--kp-s3);
+  padding: var(--kp-s1) var(--kp-s3);
+  background-color: var(--kp-navy-900);
+  color: var(--kp-on-blue);
+  border: 1px solid var(--kp-blue-200);
+  border-radius: var(--radius-control);
+  font-size: var(--text-caption);
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .fliesstext {
+  font-family: var(--kp-font-body);
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--kp-ink);
+  max-width: 66ch;
+}
+
+:root[data-design="kompass"] .fliesstext > h2 {
+  margin-top: var(--kp-s8);
+  margin-bottom: var(--kp-s3);
+  padding-top: var(--kp-s4);
+  border-top: 1px solid var(--kp-border);
+  font-size: var(--text-section);
+}
+
+:root[data-design="kompass"] .fliesstext > h3 {
+  margin-top: var(--kp-s6);
+  margin-bottom: var(--kp-s2);
+  font-size: var(--text-title);
+}
+
+:root[data-design="kompass"] .fliesstext strong {
+  background: transparent;
+  font-weight: 700;
+}
+
+:root[data-design="kompass"] .fliesstext hr {
+  border: 0;
+  border-top: 1px solid var(--kp-border);
+  margin-block: var(--kp-s7);
+}
+
+:root[data-design="kompass"] .fliesstext table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: var(--kp-s6);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-design="kompass"] .fliesstext th,
+:root[data-design="kompass"] .fliesstext td {
+  padding: var(--kp-s3) var(--kp-s4);
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid var(--kp-border);
+}
+
+:root[data-design="kompass"] .fliesstext thead th {
+  font-family: var(--kp-font-body);
+  font-weight: 500;
+  color: var(--kp-ink-soft);
+  background-color: var(--kp-paper-2);
+  border-bottom: 2px solid var(--kp-border-strong);
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+/* Shortcodes: Hinweis, Bildraster, Video, Werte */
+:root[data-design="kompass"] .hinweis {
+  margin-block: var(--kp-s6);
+  padding: var(--kp-s5);
+  background-color: var(--kp-paper-2);
+  color: var(--kp-ink);
+  border: 1px solid var(--kp-border);
+  border-top: 3px solid var(--kp-ghse-orange);
+  border-radius: var(--radius-inner);
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .hinweis__titel {
+  margin: var(--space-0) var(--space-0) var(--kp-s2);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--kp-heading);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Fotostrecken laufen als gesetzte Spalten: kein starres Raster, keine
+   Waisenreihe, und die Bilder behalten ihr eigenes Format. */
+:root[data-design="kompass"] .bildraster {
+  display: block;
+  columns: 14rem;
+  column-gap: var(--kp-s5);
+  margin-block: var(--kp-s6);
+}
+
+:root[data-design="kompass"] .bild {
+  break-inside: avoid;
+  margin: var(--space-0) var(--space-0) var(--kp-s5);
+}
+
+:root[data-design="kompass"] .bild img {
+  display: block;
+  border-radius: var(--radius-inner);
+  border: 1px solid var(--kp-bildrand);
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .bild figcaption {
+  margin-top: var(--kp-s2);
+  font-size: var(--text-caption);
+  color: var(--kp-ink-soft);
+}
+
+:root[data-design="kompass"] .bild__funktion {
+  display: block;
+  font-weight: 500;
+  color: var(--kp-ink-soft);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+:root[data-design="kompass"] .bild__name {
+  display: block;
+  font-family: var(--kp-font-display);
+  font-weight: 700;
+  color: var(--kp-heading);
+}
+
+:root[data-design="kompass"] .video {
+  margin-block: var(--kp-s6);
+  border: 1px solid var(--kp-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background-color: var(--kp-surface);
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .video__zeichen {
+  background-color: var(--kp-ghse-yellow);
+  color: var(--kp-on-yellow);
+  border: 2px solid var(--kp-navy-900);
+  border-radius: var(--radius-control);
+  box-shadow: none;
+}
+
+:root[data-design="kompass"] .werte {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--kp-s3) var(--kp-s5);
+  margin-block: var(--kp-s5);
+}
+
+:root[data-design="kompass"] .wert {
+  display: flex;
+  align-items: center;
+  gap: var(--kp-s3);
+  margin: var(--space-0);
+  font-weight: 500;
+}
+
+:root[data-design="kompass"] .wert__marke {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--radius-badge);
+  border: 1px solid var(--kp-border-strong);
+  flex: 0 0 auto;
+}
+
+:root[data-design="kompass"] .wert__marke--vielfalt {
+  background: var(--kp-grad-vielfalt);
+}
+
+/* ==========================================================================
+   FUSS: Vierspaltiges Register-Kolophon
+   ========================================================================== */
+
+:root[data-design="kompass"] .fuss {
+  position: relative;
+  background-color: var(--kp-navy-900);
+  color: var(--kp-on-blue);
+  border-top: 4px solid var(--kp-ghse-yellow);
+  font-family: var(--kp-font-body);
+  font-size: var(--text-small);
+}
+
+:root[data-design="kompass"] .fuss::before {
+  content: "";
+  display: block;
+  height: 4px;
+  background: var(--kp-grad-fusskante);
+}
+
+:root[data-design="kompass"] .fuss__gitter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--kp-s6);
+  padding-block: var(--kp-s9);
+}
+
+:root[data-design="kompass"] .fuss__block {
+  min-width: 0;
+}
+
+:root[data-design="kompass"] .fuss__titel {
+  margin: var(--space-0) var(--space-0) var(--kp-s3);
+  padding-bottom: var(--kp-s2);
+  border-bottom: 1px solid var(--kp-bar-rule);
+  font-family: var(--kp-font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--kp-ghse-yellow);
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+:root[data-design="kompass"] .fuss address,
+:root[data-design="kompass"] .fuss p {
+  font-style: normal;
+  line-height: 1.65;
+  color: var(--kp-on-blue-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+:root[data-design="kompass"] .fuss__liste {
+  list-style: none;
+  margin: var(--space-0);
+  padding: var(--space-0);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kp-s1);
+}
+
+:root[data-design="kompass"] .fuss a {
+  color: var(--kp-on-blue);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+}
+
+:root[data-design="kompass"] .fuss a:hover {
+  color: var(--kp-ghse-yellow);
+  text-decoration: underline;
+}
+
+:root[data-design="kompass"] .fuss__leiste {
+  background-color: var(--kp-navy-950);
+  color: var(--kp-on-blue-soft);
+  border-top: 1px solid var(--kp-bar-rule);
+  padding-block: var(--kp-s4);
+  font-size: var(--text-caption);
+}
+
+/* ==========================================================================
+   RESPONSIVE ANPASSUNGEN (Tablet & Smartphone bis 320 px)
+   ========================================================================== */
+
+@media (max-width: 1199px) {
+  :root[data-design="kompass"] .menueknopf {
+    display: inline-flex;
+  }
+
+  :root[data-design="kompass"] .krankmelden-knopf {
+    display: inline-flex;
+  }
+
+  :root[data-design="kompass"] .menue {
+    display: none;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    background-color: var(--kp-surface);
+    color: var(--kp-ink);
+    border-bottom: 2px solid var(--kp-ghse-blue);
+    box-shadow: var(--kp-shadow-dropdown);
+    padding: var(--kp-s4);
+    max-height: calc(100svh - var(--kopfhoehe));
+    overflow-y: auto;
+  }
+
+  :root[data-design="kompass"] .menue[data-offen] {
+    display: flex;
+  }
+
+  :root[data-design="kompass"] .menue__auf {
+    display: inline-flex;
+  }
+
+  :root[data-design="kompass"] .menue > ul {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    gap: var(--space-0);
+  }
+
+  :root[data-design="kompass"] .menue > ul > li {
+    display: flex;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--kp-border);
+  }
+
+  :root[data-design="kompass"] .menue > ul > li > a {
+    flex: 1 1 auto;
+    min-height: 2.75rem;
+    padding: var(--kp-s2) var(--kp-s3);
+    border-radius: 0;
+  }
+
+  :root[data-design="kompass"] .menue ul.menue__tafel {
+    display: none;
+    position: static;
+    width: 100%;
+    max-width: none;
+    border: 0;
+    border-top: 1px solid var(--kp-border);
+    border-radius: 0;
+    box-shadow: none;
+    background-color: var(--kp-paper-2);
+    padding: var(--kp-s2) var(--kp-s3);
+  }
+
+  :root[data-design="kompass"] .menue__gruppe[data-offen] > ul.menue__tafel {
+    display: block;
+  }
+}
+
+@media (max-width: 900px) {
+  :root[data-design="kompass"] {
+    --kopfhoehe: 4.5rem;
+  }
+
+  :root[data-design="kompass"] .menue__schnell {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--kp-s2);
+    padding-bottom: var(--kp-s3);
+    border-bottom: 1px solid var(--kp-border);
+  }
+}
+
+@media (max-width: 1079px) {
+  :root[data-design="kompass"] .hero__innen {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--kp-s6);
+  }
+
+  :root[data-design="kompass"] .hero__text,
+  :root[data-design="kompass"] .hero__bild {
+    grid-column: 1 / -1;
+  }
+
+  :root[data-design="kompass"] .kopfzeile {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  :root[data-design="kompass"] .raster--3,
+  :root[data-design="kompass"] .raster--news,
+  :root[data-design="kompass"] .kalenderliste {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-design="kompass"] .raster--seite {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-design="kompass"] .fuss__gitter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  /* Auf dem Telefon bleibt die Kategorieleiste eine Zeile und scrollt
+     waagerecht; mehrzeilig klebend würde sie den halben Bildschirm füllen. */
+  :root[data-design="kompass"] .sprungleiste .container {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  :root[data-design="kompass"] .sprungleiste__label {
+    display: none;
+  }
+
+  :root[data-design="kompass"] .sprungleiste ul {
+    flex-wrap: nowrap;
+  }
+
+  :root[data-design="kompass"] .sprungleiste li {
+    flex: 0 0 auto;
+  }
+
+  :root[data-design="kompass"] .sprungleiste a {
+    white-space: nowrap;
+  }
+
+  :root[data-design="kompass"] .hero__punkte {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-design="kompass"] .hero__punkte li,
+  :root[data-design="kompass"] .hero__punkte li:nth-child(odd),
+  :root[data-design="kompass"] .hero__punkte li:nth-child(even),
+  :root[data-design="kompass"] .hero__punkte li:nth-child(4) {
+    grid-column: span 1;
+  }
+
+  :root[data-design="kompass"] .hero__punkte li:nth-child(5) {
+    grid-column: 1 / -1;
+  }
+
+  :root[data-design="kompass"] .raster--2,
+  :root[data-design="kompass"] .raster--2:has(> :nth-child(3):last-child),
+  :root[data-design="kompass"] .raster--3,
+  :root[data-design="kompass"] .raster--news,
+  :root[data-design="kompass"] .instaraster,
+  :root[data-design="kompass"] .konten,
+  :root[data-design="kompass"] .kalenderliste,
+  :root[data-design="kompass"] .serviceliste,
+  :root[data-design="kompass"] .schulleben,
+  :root[data-design="kompass"] .werte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-design="kompass"] .partnergitter {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  :root[data-design="kompass"] .partnergitter__kachel,
+  :root[data-design="kompass"] .partnergitter__kachel:nth-child(n + 5) {
+    grid-column: span 1;
+  }
+
+  :root[data-design="kompass"] .partnergitter__kachel:last-child {
+    grid-column: 1 / -1;
+  }
+
+  :root[data-design="kompass"] .zeile {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: flex-start;
+    gap: var(--kp-s2);
+  }
+}
+
+@media (max-width: 640px) {
+  :root[data-design="kompass"] .btn,
+  :root[data-design="kompass"] .btn--klein,
+  :root[data-design="kompass"] a.chip,
+  :root[data-design="kompass"] .kalender,
+  :root[data-design="kompass"] .menueknopf,
+  :root[data-design="kompass"] .modusknopf,
+  :root[data-design="kompass"] .sprungleiste a {
+    min-height: 2.75rem;
+  }
+
+  :root[data-design="kompass"] .bildraster {
+    columns: 2;
+  }
+
+  :root[data-design="kompass"] .instabeitrag__link {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :root[data-design="kompass"] .instabeitrag__bild {
+    border-right: 0;
+    border-bottom: 1px solid var(--kp-border);
+    aspect-ratio: 16 / 10;
+  }
+
+  :root[data-design="kompass"] .fuss__gitter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 380px) {
+  :root[data-design="kompass"] .bildraster {
+    columns: 1;
+  }
+
+  :root[data-design="kompass"] .kopf__innen {
+    gap: var(--kp-s2);
+  }
+
+  :root[data-design="kompass"] .marke-link img {
+    height: 2.1rem;
+  }
+
+  :root[data-design="kompass"] .krankmelden-knopf {
+    padding-inline: var(--kp-s2);
+    font-size: var(--text-caption);
+  }
+
+  :root[data-design="kompass"] .menueknopf {
+    padding-inline: var(--kp-s2);
+  }
+
+  :root[data-design="kompass"] .hero__punkte {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- Bewegung reduzieren (Gate 27) ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-design="kompass"] *,
+  :root[data-design="kompass"] *::before,
+  :root[data-design="kompass"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -10,12 +10,12 @@ betroffenen Dateien als feste Ausnahmen im Code. Er umfasst jede Datei unter `as
 `static/` – also auch die CSS-Dateien, Schriften, Vorschaubilder, alle fünf
 bestehenden Designs und die Design-6-Dateien.
 
-`hugo.toml` ist nicht byte-gleich geschützt: Design 6 und Neo Ruhig
-brauchen dort je einen zusätzlichen `[[params.designs]]`-Block. Geprüft
-wird deshalb semantisch – alle Einträge außer `params.designs` müssen
-gleich bleiben, die bestehenden Designs müssen unverändert und in derselben
-Reihenfolge stehen, und danach darf genau `neo-ruhig` folgen. Der Aufruf
-vor der Implementierung akzeptiert auch noch fünf Designs.
+`hugo.toml` ist nicht byte-gleich geschützt: Design 6, Neo Ruhig und
+Kompass brauchen dort je einen zusätzlichen `[[params.designs]]`-Block.
+Geprüft wird deshalb semantisch – alle Einträge außer `params.designs`
+müssen gleich bleiben, die bestehenden Designs müssen unverändert und in
+derselben Reihenfolge stehen, und danach dürfen `neo-ruhig` und `kompass`
+folgen. Der Aufruf vor der Implementierung akzeptiert auch noch fünf Designs.
 
 Aufruf:
     python3 qa/design6-guard.py            # prüfen
@@ -33,6 +33,7 @@ BASELINE = Path(__file__).resolve().parent / "design6-baseline.json"
 ORDNER = ("assets", "layouts", "content", "static")
 THEME_ID = "design-06"
 ZUSATZ_NACH_DESIGN6 = "neo-ruhig"
+KOMPASS = "kompass"
 ERWARTETE_DESIGNS = ["neobrutalismus", "klar", "funktional", "modern", "lesebuch"]
 
 # Vom Auftraggeber freigegeben: Lesebuch verwendet keine Serifenschrift mehr.
@@ -111,11 +112,18 @@ def pruefen():
         fehler.append("Schutzstand enthält nicht die fünf erwarteten Designs")
     if neu_designs[:len(alt_designs)] != alt_designs:
         fehler.append("hugo.toml: bestehende Design-Einträge verändert oder umsortiert")
-    zusatz = neu_designs[len(alt_designs):]
-    if len(zusatz) > 1:
-        fehler.append(f"hugo.toml: {len(zusatz)} zusätzliche Designs statt höchstens einem")
-    elif zusatz and zusatz[0].get("id") not in (THEME_ID, ZUSATZ_NACH_DESIGN6):
-        fehler.append(f'hugo.toml: zusätzlicher Eintrag ist nicht "{THEME_ID}" oder "{ZUSATZ_NACH_DESIGN6}"')
+    zusatz = [d.get("id") for d in neu_designs[len(alt_designs):]]
+    erlaubt = (
+        [],
+        [THEME_ID],
+        [ZUSATZ_NACH_DESIGN6],
+        [THEME_ID, ZUSATZ_NACH_DESIGN6],
+        [ZUSATZ_NACH_DESIGN6, KOMPASS],
+        [THEME_ID, ZUSATZ_NACH_DESIGN6, KOMPASS],
+    )
+    if zusatz not in erlaubt:
+        fehler.append("hugo.toml: zusätzliche Designs sind nicht "
+                      f'"{THEME_ID}", "{ZUSATZ_NACH_DESIGN6}" und "{KOMPASS}"')
 
     print(f"Schutzstand {daten['base']}: {len(daten['files'])} Dateien geprüft, "
           f"{len(neu_designs)} Designs registriert")
@@ -126,7 +134,8 @@ def pruefen():
         sys.exit(1)
     if zusatz:
         print("Bestehende Varianten unverändert; "
-              f"\"{zusatz[0].get('id')}\" additiv ergänzt.")
+              + ", ".join(f'"{kennung}"' for kennung in zusatz)
+              + " additiv ergänzt.")
     elif len(neu_designs) > len(ERWARTETE_DESIGNS):
         print("Vier Bestandsdesigns unverändert; Lesebuch auf Wunsch angepasst; design-06 vorhanden.")
     else:

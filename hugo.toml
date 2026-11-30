@@ -39,7 +39,7 @@ disableKinds = ["taxonomy", "term"]
   fax = "07641 465 199"
   mail = "poststelle@ghse.de"
 
-  # Sieben Gestaltungsvarianten derselben Seiten. `design` ist der Einstieg
+  # Acht Gestaltungsvarianten derselben Seiten. `design` ist der Einstieg
   # ohne gespeicherte Wahl; `?design=<id>` und der Umschalter wechseln die
   # Variante. Neo steht in main.css (ohne eigene CSS-Datei), jede weitere
   # bringt eine auf data-design="<id>" begrenzte Datei mit. Ein weiteres
@@ -85,6 +85,12 @@ disableKinds = ["taxonomy", "term"]
     name = "Neo Ruhig"
     kurz = "Neo Ruhig"
     css = "css/neo-ruhig.css"
+  [[params.designs]]
+    id = "kompass"
+    name = "Kompass"
+    kurz = "Kompass"
+    css = "css/kompass.css"
+    fonts = "schriften-kompass.html"
 
 # Adressen im Fließtext bleiben Text: Der Originalseite stehen dort die
 # Webadressen als Klartext, und ein paar davon zeigen längst ins Leere.

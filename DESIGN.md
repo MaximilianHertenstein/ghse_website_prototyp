@@ -1,5 +1,5 @@
 ---
-name: GHSE – sieben Gestaltungsvarianten
+name: GHSE – acht Gestaltungsvarianten
 colors:
   primary: "#F6DC56"
   secondary: "#114C92"
@@ -27,7 +27,7 @@ spacing:
 
 ## Überblick
 
-Dieselben Seiten, Inhalte und URLs gibt es in sieben Gestaltungsvarianten.
+Dieselben Seiten, Inhalte und URLs gibt es in acht Gestaltungsvarianten.
 Alle nutzen dieselben Hugo-Templates; nur das Aussehen wechselt.
 
 | Variante | Kennung | Aussehen | Dokument |
@@ -39,6 +39,7 @@ Alle nutzen dieselben Hugo-Templates; nur das Aussehen wechselt.
 | **Lesebuch** | `lesebuch` | Graugrünes Papier, blaue Kopfleiste als Verzeichnis, Public Sans, Tafeln und Haarlinien statt Karten | `lesebuch-DESIGN.md` |
 | **Wegweiser** | `design-06` | GHSE-Blauverlauf als Wand, weiße Emailschilder, gelbe Zielwege, Archivo, Standortleiste und Spezifikationsetiketten | `design-06-DESIGN.md` |
 | **Neo Ruhig** | `neo-ruhig` | Neobrutalismus mit denselben Farben, Kontrasten und Inter-Schriften, aber ohne jede Schräglage | `neo-ruhig-DESIGN.md` |
+| **Kompass** | `kompass` | GHSE-Blauverlauf, helle Mineralfächen, Sora/Figtree, stehende Orientierungsspalte links, Inhaltsbühne rechts, nummerierte Abschlussmatrix | `kompass-DESIGN.md` |
 
 ## Sechste Variante: Wegweiser
 
@@ -70,6 +71,26 @@ vorher gedrehten Elemente. Neobrutalismus selbst bleibt unverändert.
 - Alle Regeln sind auf `:root[data-design="neo-ruhig"]` begrenzt;
   `qa/neo-ruhig-isolation.py` prüft genau das.
 
+## Achte Variante: Kompass
+
+„Kompass“ ist die eigenständige achte Designwelt und keine Ableitung der
+sieben bestehenden. Die Startseite ist ein zweispaltiges Leitsystem: links
+eine stehende Orientierungsspalte, rechts die Inhaltsbühne. Der Hero trägt
+den tiefblauen GHSE-Horizont mit dem Schulgebäude und einer nummerierten
+Fünf-Wege-Matrix der Abschlüsse. Sora führt die Überschriften, Figtree den
+Fließtext; beide sind lokal unter `assets/fonts/kompass/` eingebunden
+(SIL OFL, kein externer Font-Request). Die GHSE-Originalfarben bleiben
+unverändert, ergänzt um ein dokumentiertes Blauspektrum.
+
+- Kennung: `kompass`; sichtbarer Name „Kompass“; Kurzform „Kompass“.
+- CSS: `assets/css/kompass.css`; Schriften:
+  `layouts/_partials/schriften-kompass.html`; Dokumentation:
+  `kompass-DESIGN.md`; Vorschau: `static/bilder/themes/kompass.webp`.
+- Alle gestaltenden Regeln stehen unter `:root[data-design="kompass"]`;
+  `qa/kompass-isolation.py` prüft die Isolation, die Tokenblöcke und die
+  Schriftdateien. Die sieben bestehenden Varianten bleiben pixelgleich
+  (`qa/themebilder.py`, 126 Aufnahmen).
+
 ## Umschaltung
 
 - `params.designs` in `hugo.toml` listet die Varianten mit `id`, `name`,
@@ -93,6 +114,6 @@ vorher gedrehten Elemente. Neobrutalismus selbst bleibt unverändert.
   Variante erfindet Inhalte oder Ziele.
 - Jede Variante prüft ihre eigenen Kontrast- und Lesbarkeitswerte
   (`qa/kontrast.py` für Neobrutalismus, `qa/kontrast_klar.py` für Klar,
-  `qa/themes.py` für alle sieben im Browser).
+  `qa/themes.py` für alle acht im Browser).
 - Farbe und Schrift sind pro Variante über Tokens gesetzt; Komponenten
   lesen nur Tokens, keine Rohwerte.

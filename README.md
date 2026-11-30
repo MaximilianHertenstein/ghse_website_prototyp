@@ -12,9 +12,11 @@ Neobrutalismus, Grundlage: Skill `neobrutalism` aus
 [bergside/awesome-design-skills](https://github.com/bergside/awesome-design-skills)),
 **Neo Ruhig** (dieselbe Farb- und Schriftenwelt ohne Schräglage),
 **Funktional** (funktionaler Minimalismus), **Modern** (Weiterentwicklung
-des GHSE-Auftritts) und **Lesebuch** (Buchbindung mit blauer Kopfleiste,
-Grotesk und Verzeichnis); mit echten GHSE-Inhalten, Texten, Bildern und
-Dokumenten.
+des GHSE-Auftritts), **Lesebuch** (Buchbindung mit blauer Kopfleiste,
+Grotesk und Verzeichnis), **Wegweiser** (begehbares Schulhaus aus Schildern
+und Zielwegen) und **Kompass** (zweispaltiges Leitsystem mit stehender
+Orientierungsspalte, Sora und Figtree); mit echten GHSE-Inhalten, Texten,
+Bildern und Dokumenten.
 
 ---
 
@@ -34,7 +36,9 @@ Es gibt keine npm-/PostCSS-Toolchain: CSS und JS liegen unter `assets/`
 (Hugo Pipes, minify + fingerprint), Schriften und Bilder unter `static/`.
 Inter ist die selbst gehostete Variable-Font der Neo-Variante; Klar
 bringt Roboto und Poppins mit, Funktional Hanken Grotesk, Modern
-Familjen Grotesk (Hallmark-Referenz Cobalt) und Lesebuch Public Sans.
+Familjen Grotesk (Hallmark-Referenz Cobalt), Lesebuch Public Sans,
+Wegweiser Archivo und Kompass Sora (Überschriften) und Figtree
+(Fließtext). Alle Schriften liegen lokal unter `assets/fonts/`.
 
 Die Instagram-Karten auf der Startseite frischt
 `python3 tools/instagram.py` auf: Es liest die neuesten Beiträge des
@@ -710,16 +714,21 @@ content/            _index.md (Landingpage), schularten/, news/, downloads/
 layouts/            baseof.html, home.html, 404.html
   _partials/        header, footer, karte-schulart, karte-news, zeile-download,
                     stilwahl (Theme-Umschalter), theme-button,
-                    schriften-klar, schriften-modern
+                    schriften-klar, schriften-modern, schriften-design06,
+                    schriften-kompass
   news/             section.html, page.html
   schularten/       section.html, page.html
   downloads/        section.html
-assets/css/         main.css (Neo), neo-ruhig.css, klar.css, funktional.css, modern.css
+assets/css/         main.css (Neo), neo-ruhig.css, klar.css, funktional.css,
+                    modern.css, lesebuch.css, design-06.css, kompass.css
                     – Hugo Pipes: minify + fingerprint
 assets/js/          nav.js, video.js, design.js – Hugo Pipes: minify + fingerprint
 assets/fonts/klar/  Roboto und Poppins für Klar
 assets/fonts/funktional/ Hanken Grotesk für Funktional
 assets/fonts/modern/ Familjen Grotesk für Modern
+assets/fonts/lesebuch/ Public Sans für Lesebuch
+assets/fonts/design-06/ Archivo für Wegweiser
+assets/fonts/kompass/ Sora und Figtree für Kompass
 assets/downloads/   Original-PDFs (Hugo veröffentlicht sie als /downloads/*.pdf)
 static/             fonts/, bilder/, favicon.svg
 tools/              preview-server.py (Mess-Server: Keep-Alive + gzip wie GitHub Pages)
@@ -748,9 +757,9 @@ recherche/          Roh-Extrakte der Originalseite (Arbeitsstand, nicht eingeche
 * **Strukturierung:** Inhalte sind getrennte Markdown-Dateien mit Schlüssel-
   werten; Kategorien und Gruppen entstehen aus den Daten, nicht aus der Vorlage.
 
-### Gestaltungsvarianten (sieben Themes)
+### Gestaltungsvarianten (acht Themes)
 
-Dieselben Seiten gibt es in sieben Aussehen; alle nutzen dieselben Templates,
+Dieselben Seiten gibt es in acht Aussehen; alle nutzen dieselben Templates,
 Inhalte und URLs:
 
 | Kennung | Kurzform | Aussehen |
@@ -762,6 +771,7 @@ Inhalte und URLs:
 | `lesebuch` | Lesebuch | Graugrünes Papier, blaue Kopfleiste als Verzeichnis, Public Sans, Tafeln statt Karten, ein gelbes Lesebändchen |
 | `design-06` | Wegw. | GHSE-Blauverlauf als Wand, weiße Emailschilder, gelbe Zielwege, Archivo, Standortleiste und Spezifikationsetiketten |
 | `neo-ruhig` | Neo Ruhig | Wie Neo, aber ohne jede Schräglage; Farben, Kontraste, Schatten und Inter unverändert |
+| `kompass` | Kompass | GHSE-Blauverlauf, helle Mineralfächen, Sora/Figtree, stehende Orientierungsspalte links, Inhaltsbühne rechts, nummerierte Abschlussmatrix |
 
 * **Umschalter:** `_partials/stilwahl.html` steht ab 1101 px in der
   Kopfleiste und bis 1100 px im Menü. `assets/js/design.js` setzt
@@ -772,9 +782,10 @@ Inhalte und URLs:
   (QA und Teilen).
 * **Laden:** `klar.css` wird auf jeder Seite mitgeladen, wirkt aber nur
   unter `:root[data-design="klar"]`. Roboto/Poppins (Klar), Hanken Grotesk
-  (Funktional), Familjen Grotesk (Modern) sowie Public Sans (Lesebuch)
-  stehen als `@font-face` bereit und werden erst geladen, wenn die Variante
-  sie benutzt (kein Preload, `font-display: swap`).
+  (Funktional), Familjen Grotesk (Modern), Public Sans (Lesebuch), Archivo
+  (Wegweiser) sowie Sora und Figtree (Kompass) stehen als `@font-face`
+  bereit und werden erst geladen, wenn die Variante sie benutzt (kein
+  Preload, `font-display: swap`).
 * **Kompatibilität:** Die neuen Theme-Dateien fixieren die vorherige Breite
   des Theme-Feldes für Neo/Klar (59,78 px / 72 px). Dadurch bleiben die
   bestehenden Köpfe pixelgleich, ohne deren CSS zu ändern.
@@ -796,32 +807,45 @@ Inhalte und URLs:
   ausschließlich `transform: none` unter
   `:root[data-design="neo-ruhig"]`; Neobrutalismus und `main.css` bleiben
   unverändert.
+* **Kompass:** Das achte Theme ist eine eigenständige Designwelt. Auf der
+  Startseite steht links eine stehende Orientierungsspalte, rechts die
+  Inhaltsbühne; der Hero verbindet das Schulgebäude mit einer nummerierten
+  Fünf-Wege-Matrix der Abschlüsse. Sora und Figtree sind lokal eingebunden
+  (SIL OFL, kein externer Request). Alle gestaltenden Regeln stehen unter
+  `:root[data-design="kompass"]`; `qa/kompass-isolation.py` prüft die
+  Isolation, die Tokenblöcke und die Schriftdateien.
 * **Dokumente:** `Neobrutalismus-DESIGN.md`, `clean-DESIGN.md`,
   `funktional-DESIGN.md`, `modern-DESIGN.md`, `lesebuch-DESIGN.md`,
-  `neo-ruhig-DESIGN.md`, gemeinsam `DESIGN.md`. Vorschaubilder der neuen
-  Themes: [Funktional](static/bilder/themes/funktional.webp),
+  `design-06-DESIGN.md`, `neo-ruhig-DESIGN.md`, `kompass-DESIGN.md`,
+  gemeinsam `DESIGN.md`. Vorschaubilder der neuen Themes:
+  [Funktional](static/bilder/themes/funktional.webp),
   [Modern](static/bilder/themes/modern.webp),
-  [Lesebuch](static/bilder/themes/lesebuch.webp) und
-  [Neo Ruhig](static/bilder/themes/neo-ruhig.webp); der bestehende
+  [Lesebuch](static/bilder/themes/lesebuch.webp),
+  [Neo Ruhig](static/bilder/themes/neo-ruhig.webp) und
+  [Kompass](static/bilder/themes/kompass.webp); der bestehende
   Umschalter bleibt ein natives Auswahlfeld ohne Bildkonvention.
 * **QA:** `qa/kontrast.py` prüft Neo, `qa/kontrast_klar.py` prüft Klar
   (Hell und Dunkel, AAA). `qa/klar_pruefung.py <bau>` misst die
-  Klar-Variante im Browser; `qa/themes.py <url>` prüft alle sieben Varianten
+  Klar-Variante im Browser; `qa/themes.py <url>` prüft alle acht Varianten
   auf Überlauf, Schriftgrößen, Kontraste und Zeigeziele, die neuen
   Varianten zusätzlich auf Versalien und Neo Ruhig auf Rotation;
   `qa/design.py <url>` prüft Umschalter, Speicherung, Neuladen und
-  `?design=klar`. `qa/theme-guard.py` vergleicht alle 681 vorhandenen
-  Layout-, Asset-, Inhalts- und statischen Dateien mit dem Schutzstand
-  `qa/theme-baseline.json`; nach einer bewussten Änderung an Neo oder Klar
-  wird die Baseline neu erzeugt. `qa/theme5-guard.py` schützt zusätzlich
-  alle 692 Dateien der vier Varianten vor dem Stand `3aa9a4c`;
-  `hugo.toml` darf dort nur `lesebuch`, `design-06` und `neo-ruhig`
-  additiv ergänzen. `qa/design6-guard.py` schützt den Stand `ea4e557`,
-  `qa/neo-ruhig-isolation.py` prüft die neue CSS-Datei auf reine
-  Begradigung. `qa/themebilder.py`
-  nimmt sechs Seiten × drei Breiten je Variante auf und vergleicht zwei
-  Läufe per SHA-256 der PNG-Dateien. Voraussetzung für die Browserprüfungen
-  ist Playwright mit Chromium.
+  `?design=klar` (inklusive Sora/Figtree für Kompass). `qa/theme-guard.py`
+  vergleicht alle 681 vorhandenen Layout-, Asset-, Inhalts- und statischen
+  Dateien mit dem Schutzstand `qa/theme-baseline.json`; nach einer bewussten
+  Änderung an Neo oder Klar wird die Baseline neu erzeugt.
+  `qa/theme5-guard.py` schützt zusätzlich alle 692 Dateien der vier
+  Varianten vor dem Stand `3aa9a4c`; `hugo.toml` darf dort nur `lesebuch`,
+  `design-06`, `neo-ruhig` und `kompass` additiv ergänzen.
+  `qa/design6-guard.py` schützt den Stand `ea4e557` (704 Dateien) und
+  erlaubt `neo-ruhig` und `kompass` als additive Einträge.
+  `qa/neo-ruhig-isolation.py` prüft die Begradigungsdatei,
+  `qa/kompass-isolation.py` die 328 gestaltenden Regeln, sechs
+  Token-Selektoren, Schriftdateien und die GHSE-Originalfarben.
+  `qa/themebilder.py` nimmt sechs Seiten × drei Breiten je Variante auf und
+  vergleicht zwei Läufe per SHA-256 der PNG-Dateien; der Kompass-Lauf
+  bestätigt 126 von 126 Aufnahmen der sieben Bestandsthemes pixelgleich.
+  Voraussetzung für die Browserprüfungen ist Playwright mit Chromium.
 
 ### Farbmodus (Hell/Dunkel)
 
@@ -922,6 +946,17 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   Großbuchstaben-Labels (67), die orangen Strukturlinien (3), der
   Karten-Zoom 1,03 (11), die Länge der Originaltexte (58) und die
   verschiedenen Spaltenabstände (F15).
+* Hallmark „Kompass“: `sloplint` meldet auf Startseite, Downloads,
+  Schulart-Detailseite, Meldung, 404, Schularten-Übersicht und „Die GHSE“
+  **0 FAIL und 0 WARN**. Die zwei Notizen auf der Startseite betreffen die
+  wortgetreue Instagram- und Hero-Copy (`copy: verbatim`), nicht die
+  Gestaltung. Die kompakten Mastheads der Innenseiten sind mit den im CSS
+  dokumentierten Gründen für 44c/79/77 gewaivert. `qa/layout.py` meldet
+  0 Befunde (auch die Ankersprünge unter Sprungleiste und Kopf),
+  `qa/reflow.py` 902 Kombinationen ohne Überlauf, `qa/themes.py`
+  8 × 5 × 5 ohne Befund, `qa/linkcheck.py` 6016 Ziele ohne Fehlschlag.
+  Lighthouse-Accessibility hell: 100; axe-core im Dunkelmodus: 0
+  Verstöße auf Startseite, Downloads und TG-Detailseite.
 * Worttreue gegen die Vorlage: alle Seiten mit eigener Quelle werden Wort für
   Wort gegen ihre Originalseite geprüft – `qa/treue.py`
   vergleicht die Folge der Wörter (Kopf-, Navigations- und Fußblock der

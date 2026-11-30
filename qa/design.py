@@ -34,6 +34,7 @@ def zustand(page):
       design: document.documentElement.getAttribute('data-design'),
       gespeichert: localStorage.getItem('ghse-design'),
       schrift: getComputedStyle(document.body).fontFamily,
+      schriftTitel: getComputedStyle(document.querySelector('h1')).fontFamily,
       wahl: document.querySelector('.stilwahl--leiste select')?.value
     })""")
 
@@ -76,7 +77,7 @@ def main():
             pruefe("Roboto" in s["schrift"], "Klar nutzt nicht Roboto: %r" % s["schrift"])
 
             optionen = page.eval_on_selector_all(".stilwahl--leiste option", "els => els.map(e => e.value)")
-            pruefe(optionen == ["neobrutalismus", "klar", "funktional", "modern", "lesebuch", "design-06", "neo-ruhig"], "Theme-Optionen: %r" % optionen)
+            pruefe(optionen == ["neobrutalismus", "klar", "funktional", "modern", "lesebuch", "design-06", "neo-ruhig", "kompass"], "Theme-Optionen: %r" % optionen)
 
             page.select_option(".stilwahl--leiste select", "neo-ruhig")
             page.wait_for_timeout(250)
@@ -90,6 +91,20 @@ def main():
             s = zustand(page)
             pruefe(s["design"] == "neo-ruhig", "Neo Ruhig überlebt Neuladen nicht: %r" % s)
             pruefe(s["wahl"] == "neo-ruhig", "Auswahl nach Neuladen falsch: %r" % s["wahl"])
+
+            page.select_option(".stilwahl--leiste select", "kompass")
+            page.wait_for_timeout(250)
+            s = zustand(page)
+            pruefe(s["design"] == "kompass", "Wechsel auf Kompass fehlt: %r" % s)
+            pruefe("Figtree" in s["schrift"], "Kompass nutzt nicht Figtree: %r" % s["schrift"])
+            pruefe("Sora" in s["schriftTitel"], "Kompass-Überschriften nutzen nicht Sora: %r" % s["schriftTitel"])
+            pruefe(s["gespeichert"] == "kompass", "Kompass nicht gespeichert: %r" % s["gespeichert"])
+
+            page.reload(wait_until="load")
+            page.wait_for_timeout(250)
+            s = zustand(page)
+            pruefe(s["design"] == "kompass", "Kompass überlebt Neuladen nicht: %r" % s)
+            pruefe(s["wahl"] == "kompass", "Auswahl nach Neuladen falsch: %r" % s["wahl"])
 
             page.select_option(".stilwahl--leiste select", "lesebuch")
             page.wait_for_timeout(250)
@@ -145,7 +160,7 @@ def main():
             ctx2.close()
         finally:
             browser.close()
-    print("OK: sieben Varianten, Speicherung, Neuladen und ?design=… funktionieren.")
+    print("OK: acht Varianten, Speicherung, Neuladen und ?design=… funktionieren.")
 
 
 if __name__ == "__main__":
