@@ -27,7 +27,9 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          # @mdn/mdn-http-observatory 1.7 verlangt Node >= 24; Lighthouse 13
+          # verlangt Node >= 22. Node 20 brach den Observatory-Schritt ab.
+          node-version: 24
 
       - name: Google Lighthouse gegen die Live-Seite
         run: |
