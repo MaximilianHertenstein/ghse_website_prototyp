@@ -733,6 +733,9 @@ assets/downloads/   Original-PDFs (Hugo veröffentlicht sie als /downloads/*.pdf
 static/             fonts/, bilder/, favicon.svg
 tools/              preview-server.py (Mess-Server: Keep-Alive + gzip wie GitHub Pages)
                     instagram.py (neueste Instagram-Beiträge in _index.md holen)
+                    umzug-htaccess.py (Apache-Regeln für www.ghse.de erzeugen)
+                    umzug-pruefen.py (Produktionsbau vor dem FTP-Upload prüfen)
+umzug/              weiterleitungen.csv (alte ghse.de-Pfade) und CUTOVER.md
 public/             gebaute Website (nicht eingecheckt, siehe .gitignore)
 recherche/          Roh-Extrakte der Originalseite (Arbeitsstand, nicht eingecheckt)
 ```
@@ -840,7 +843,7 @@ Inhalte und URLs:
   `qa/design6-guard.py` schützt den Stand `ea4e557` (704 Dateien) und
   erlaubt `neo-ruhig` und `kompass` als additive Einträge.
   `qa/neo-ruhig-isolation.py` prüft die Begradigungsdatei,
-  `qa/kompass-isolation.py` die 328 gestaltenden Regeln, sechs
+  `qa/kompass-isolation.py` die 327 gestaltenden Regeln, sechs
   Token-Selektoren, Schriftdateien und die GHSE-Originalfarben.
   `qa/themebilder.py` nimmt sechs Seiten × drei Breiten je Variante auf und
   vergleicht zwei Läufe per SHA-256 der PNG-Dateien; der Kompass-Lauf
@@ -1046,7 +1049,10 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   [.github/workflows/metriken.yml](.github/workflows/metriken.yml) misst
   wöchentlich montags (zusätzlich manuell unter „Actions" →
   „Qualitäts-Metriken" → „Run workflow") gegen die Live-Seite und schreibt
-  die Ergebnisse nach [METRIKEN.md](METRIKEN.md) zurück:
+  die Ergebnisse nach [METRIKEN.md](METRIKEN.md) zurück. Die Zieladresse
+  steht in der Repository-Variable `SEITE`; ohne sie wird der
+  GitHub-Pages-Prototyp gemessen. Nach dem Umzug wird sie auf
+  `https://www.ghse.de/` gesetzt.
   **GL** – Google Lighthouse, Durchschnitt der vier Kategorien aus einem
   mobilen Lauf;
   **YL** – Yellow Lab Tools Gesamtscore über dessen Public API
@@ -1059,9 +1065,9 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   Die Lighthouse- und Observatory-JSONs landen als Artefakt im jeweiligen
   Workflow-Lauf. Fällt ein Dienst aus (Quota, Warteschlange, Umbau), wird
   die betroffene Metrik als „n/a" mit Grund eingetragen, statt den Lauf
-  abzubrechen. Die Observatory-Note fällt dauerhaft mittelmäßig aus, weil
-  die Sicherheits-Header von GitHub Pages zentral gesetzt werden – im
-  Repository lässt sich daran nichts drehen.
+  abzubrechen. Vor dem Umzug fällt die Observatory-Note mittelmäßig aus,
+  weil die Sicherheits-Header von GitHub Pages zentral gesetzt werden; auf
+  all-inkl greifen die Header aus der erzeugten `.htaccess`.
 
 ---
 
@@ -1106,6 +1112,27 @@ damit kein neuer Deploy entsteht.
 frisch in der Pipeline. Einen lokalen Produktionscheck gibt es weiterhin mit
 `hugo && python3 -m http.server -d public 1314`.
 
+### Umzug auf www.ghse.de
+
+Der Umzug auf den all-inkl-Server ist vorbereitet, aber nicht ausgelöst:
+
+- **Produktionsbau:** `hugo --baseURL "https://www.ghse.de/" --minify --gc --cleanDestinationDir`
+- **Apache-Regeln:** `python3 tools/umzug-htaccess.py --out public/.htaccess`
+  erzeugt HTTPS-/www-Regeln, 301-Weiterleitungen der alten ghse.de-Pfade,
+  Sicherheits- und Cache-Kopfzeilen. Die Datei liegt bewusst nicht in
+  `static/`, damit GitHub Pages sie nicht ausliefert.
+- **Prüfung:** `python3 tools/umzug-pruefen.py public` prüft Domain,
+  Sitemap, Canonicals, Pflichtdateien und jedes Weiterleitungsziel;
+  `qa/linkcheck.py public` prüft zusätzlich alle internen Links.
+- **Upload:** `.github/workflows/deploy-ghse.yml` ist ausschließlich manuell
+  auslösbar, hängt am GitHub-Environment `produktion` und lädt per FTPS in
+  ein leeres Staging-Verzeichnis. Die Wurzel `/` ist gesperrt; die Domain
+  wird erst nach der Abnahme in KAS auf das Verzeichnis umgestellt.
+- **Weiterleitungen:** `umzug/weiterleitungen.csv` führt die kanonischen
+  Altadressen aus `recherche/quellen/` und die übernommenen Presse-Meldungen
+  auf die neuen Seiten. Die vollständige Cutover-Checkliste steht in
+  [`umzug/CUTOVER.md`](umzug/CUTOVER.md).
+
 **Spätere Inhaltsänderungen** laufen ohne Git über das mit eingebundene
 [Pages CMS](https://pagescms.org): Es schreibt direkt ins Repository, der
 Push startet die Pipeline automatisch neu.
@@ -1148,9 +1175,13 @@ Push startet die Pipeline automatisch neu.
    Pagination-Layout, keine Social-Media-Einbettung, kein SVG-Sprite-Katalog
    – die Ablöse braucht davon nichts; Erweiterungen sind über die
    Sammlungen in `.pages.yml` ohne Umbau möglich.
-7. **Deployment zur Ablöse (entschieden):** Die Seite läuft weiter auf
-   GitHub Pages. Geplant ist eine ergänzende FTP-Übertragung vom
-   GitHub-Workflow auf den all-inkl-Server der GHSE; mit der eingetragenen
-   Domain löst dieser Stand dann www.ghse.de ab. Weiterleitungen der alten
-   ghse.de-Pfade (Abschnitt 2, „Bis zur Ablöse offen") sind mit dem Umzug
-   auf dem all-inkl-Server einzurichten.
+7. **Deployment zur Ablöse (vorbereitet):** Die Seite läuft weiter auf
+   GitHub Pages. Für den Umzug gibt es jetzt den manuellen Workflow
+   `.github/workflows/deploy-ghse.yml`: Er baut mit
+   `--baseURL https://www.ghse.de/`, prüft den Stand und überträgt ihn per
+   FTPS in ein Staging-Verzeichnis auf dem all-inkl-Server. Die
+   Weiterleitungen der alten ghse.de-Pfade liegen in
+   `umzug/weiterleitungen.csv` und werden als `.htaccess` erzeugt. Die
+   Domain wird erst nach der Abnahme in KAS umgestellt; die vollständige
+   Reihenfolge, die GitHub-Variablen und der Rollback stehen in
+   [`umzug/CUTOVER.md`](umzug/CUTOVER.md).

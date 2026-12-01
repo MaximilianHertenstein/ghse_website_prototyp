@@ -1,0 +1,109 @@
+name: Website zu ghse.de veröffentlichen
+
+# Nur manuell. Der Upload läuft in ein vorbereitetes Staging-Verzeichnis auf
+# dem all-inkl-Server; die Domain wird erst danach in KAS auf dieses
+# Verzeichnis umgestellt. Kein Push löst diesen Workflow aus.
+#
+# Benötigte Konfiguration im GitHub-Environment "produktion":
+#   Variables: FTP_HOST, FTP_PORT (optional, Standard 21), FTP_DIR
+#   Secrets:   FTP_USER, FTP_PASSWORD
+# FTP_DIR muss ein leeres Staging-Verzeichnis sein, z. B. /ghse-neu/.
+# Die Wurzel "/" ist gesperrt, damit kein alter WordPress-Bestand überschrieben
+# oder gelöscht wird.
+on:
+  workflow_dispatch:
+    inputs:
+      bestaetigung:
+        description: 'Zum Bestätigen "www.ghse.de" eintippen'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: produktion-ghse
+  cancel-in-progress: false
+
+jobs:
+  veroeffentlichen:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: produktion
+      url: https://www.ghse.de/
+    steps:
+      - name: Bestätigung prüfen
+        env:
+          BESTAETIGUNG: ${{ inputs.bestaetigung }}
+        run: |
+          if [ "$BESTAETIGUNG" != "www.ghse.de" ]; then
+            echo "Bitte exakt www.ghse.de eintippen."
+            exit 1
+          fi
+
+      - name: Quellcode holen
+        uses: actions/checkout@v4
+
+      - name: Hugo einrichten
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.166.0'
+          extended: true
+
+      - name: Produktionsbau für www.ghse.de
+        run: hugo --baseURL "https://www.ghse.de/" --minify --gc --cleanDestinationDir
+
+      - name: Apache-Konfiguration erzeugen
+        run: python3 tools/umzug-htaccess.py --out public/.htaccess
+
+      - name: Umzug prüfen
+        run: python3 tools/umzug-pruefen.py public --base "https://www.ghse.de/"
+
+      - name: Interne Links prüfen
+        run: python3 qa/linkcheck.py public
+
+      - name: Gebauten Stand als Artefakt sichern
+        uses: actions/upload-artifact@v4
+        with:
+          name: ghse-produktion
+          path: public
+          include-hidden-files: true
+
+      - name: Per FTPS auf den all-inkl-Server übertragen
+        env:
+          FTP_HOST: ${{ vars.FTP_HOST }}
+          FTP_PORT: ${{ vars.FTP_PORT || '21' }}
+          FTP_DIR: ${{ vars.FTP_DIR }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          : "${FTP_HOST:?Variable FTP_HOST fehlt}"
+          : "${FTP_USER:?Secret FTP_USER fehlt}"
+          : "${FTP_PASSWORD:?Secret FTP_PASSWORD fehlt}"
+          : "${FTP_DIR:?Variable FTP_DIR fehlt}"
+          FTP_DIR="${FTP_DIR%/}/"
+          if [ "$FTP_DIR" = "/" ]; then
+            echo "FTP_DIR=/ ist gesperrt. Erst in ein Staging-Verzeichnis hochladen."
+            exit 1
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lftp
+          export LFTP_PASSWORD="$FTP_PASSWORD"
+          # Ohne Schrägstrich am Ziel: lftp würde sonst den Quellordnernamen
+          # "public" anhängen und nach /ghse-neu/public/ hochladen.
+          ZIEL="${FTP_DIR%/}"
+          lftp <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate yes
+          set ftp:list-options -a
+          set mirror:parallel-transfer-count 4
+          open --user "$FTP_USER" --env-password "ftp://$FTP_HOST:$FTP_PORT"
+          mkdir -p "$FTP_DIR"
+          mirror -R --verbose --parallel=4 public/ "$ZIEL"
+          cls -a "$FTP_DIR.htaccess"
+          bye
+          EOF

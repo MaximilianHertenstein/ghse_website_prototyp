@@ -1,0 +1,94 @@
+# Alte ghse.de-Pfade -> neue Pfade dieser Website.
+# Format: alt;ziel;hinweis
+# Quelle der alten Pfade: kanonische Adressen der Quellen unter recherche/quellen/.
+# Der Generator tools/umzug-htaccess.py macht daraus die Apache-Regeln.
+# Selbstabbildungen (alt == ziel) stehen bewusst nicht hier.
+
+# --- Service- und Schülerseiten -------------------------------------------------
+/schueler/smv/;/smv/;Schüler-Menü
+/schueler/beratung/;/beratungssystem/;Beratung
+/schueler/beratung-2/;/schulsozialarbeit/;Schulsozialarbeit
+/schueler/av-dual-begleitung/;/av-dual-begleitung/;AV-Dual-Begleitung
+/schueler/vertretungsplan/;/vertretungsplan/;Vertretungsplan
+/schueler/besserghse-de/;/besser-ghse/;besser@ghse
+/schueler/oberstufeninformationen/;/oberstufeninformationen/;Oberstufe
+/online-abmelden/;/krankmeldung/;Krankmeldung
+/unsere-schule/organisatorisches/fachgruppen/;/fachgruppen/;Fachgruppen
+/unsere-schule/ueber-uns/foerderverein-2/;/foerderverein/;Förderverein
+/foerderverein-2/;/foerderverein/;Förderverein, kurze Altadresse
+/schueler-schulleben-lehrer/;/schulleben/;Schulleben
+/unesco/unesco-aktivitaeten/;/unesco-aktivitaeten/;UNESCO-Aktivitäten
+/unesco/was-heisst-unesco-projektschule/;/unesco/;UNESCO-Einstieg
+/ghse-emmendingen-ist-erasmus-akkreditiert-europa-erleben/;/erasmus/;Erasmus+
+
+# --- Unsere Schule: alte Unterseiten liegen jetzt auf einer Seite -----------------
+/unsere-schule/ueber-uns/;/unsere-schule/;Über uns
+/unsere-schule/ueber-uns/leitbild/;/unsere-schule/#unser-leitbild;Leitbild
+/unsere-schule/ueber-uns/organigram/;/unsere-schule/#organisation-der-schule;Organigramm
+/unsere-schule/ueber-uns/schulleitungsteam/;/unsere-schule/#schulleitung;Schulleitungsteam
+/unsere-schule/organisatorisches/sekretariat/;/unsere-schule/#sekretariat;Sekretariat
+
+# --- Downloads, die zu eigenen Seiten geworden sind ------------------------------
+/downloads/anmeldeformulare/;/anmeldeformulare/;Anmeldeformulare
+/downloads/projekte-software/;/projekte-und-software/;Projekte und Software
+/downloads/studienfahrten/;/studienfahrten/;Studienfahrten
+
+# --- Schularten: Vollzeit -------------------------------------------------------
+/schularten/vollzeitschularten/1-jaehrige-berufsfachschulen/;/schularten/einjahrige-berufsfachschulen/;Einjährige Berufsfachschulen
+/schularten/vollzeitschularten/1-jaehrige-berufsfachschulen/1bfm-2/;/schularten/einjahrige-berufsfachschulen/metalltechnik/;1BFM
+/schularten/vollzeitschularten/1-jaehrige-berufsfachschulen/1bfr-2/;/schularten/einjahrige-berufsfachschulen/fahrzeugtechnik/;1BFR
+/schularten/vollzeitschularten/1-jaehrige-berufsfachschulen/1bfz-2/;/schularten/einjahrige-berufsfachschulen/holztechnik/;1BFZ
+/schularten/vollzeitschularten/2-jaehrige-berufsfachschule/;/schularten/zweijahrige-berufsfachschulen/;Zweijährige Berufsfachschulen
+/schularten/vollzeitschularten/2-jaehrige-berufsfachschule/2bfe/;/schularten/zweijahrige-berufsfachschulen/elektrotechnik/;2BFE
+/schularten/vollzeitschularten/2-jaehrige-berufsfachschule/2bfh/;/schularten/zweijahrige-berufsfachschulen/hauswirtschaft-und-ernaehrung/;2BFH
+/schularten/vollzeitschularten/2-jaehrige-berufsfachschule/2bfm/;/schularten/zweijahrige-berufsfachschulen/metalltechnik/;2BFM
+/schularten/vollzeitschularten/2-jaehrige-berufsfachschule/2bfp/;/schularten/zweijahrige-berufsfachschulen/gesundheit-und-pflege/;2BFP
+/schularten/vollzeitschularten/berufskollegs/;/schularten/berufskolleg-informationstechnische-assistenten/;Berufskollegs
+/schularten/vollzeitschularten/berufskollegs/2bkik/;/schularten/berufskolleg-informationstechnische-assistenten/;2BKIK
+/schularten/vollzeitschularten/berufsvorbereitung/;/schularten/berufsvorbereitende-schularten/;Berufsvorbereitung
+/schularten/vollzeitschularten/berufsvorbereitung/avk/;/schularten/berufsvorbereitende-schularten/av-k/;AV-K
+/schularten/vollzeitschularten/berufsvorbereitung/av-dual/;/schularten/berufsvorbereitende-schularten/av-dual/;AV-Dual
+/schularten/vollzeitschularten/berufsvorbereitung/bve/;/schularten/berufsvorbereitende-schularten/bve/;BVE
+/schularten/vollzeitschularten/berufsvorbereitung/vabkf/;/schularten/berufsvorbereitende-schularten/vabkf/;VABKF
+/schularten/vollzeitschularten/berufsvorbereitung/vabo/;/schularten/berufsvorbereitende-schularten/vabo/;VABO
+/schularten/vollzeitschularten/sozgymnasium/;/schularten/sozialwissenschaftliches-gymnasium/;Sozialwissenschaftliches Gymnasium
+/schularten/vollzeitschularten/sozgymnasium/3-jahriges-sozialwissenschaftliches-gymnasium/;/schularten/sozialwissenschaftliches-gymnasium/dreijaehriges-sozialwissenschaftliches-gymnasium/;SG dreijährig
+/schularten/vollzeitschularten/sozgymnasium/6-jaehriges-sozialwissenschaftliches-gymnasium/;/schularten/sozialwissenschaftliches-gymnasium/sechsjaehriges-sozialwissenschaftliches-gymnasium/;SG sechsjährig
+/schularten/vollzeitschularten/technisches-gymnasium/;/schularten/technisches-gymnasium/;Technisches Gymnasium
+/schularten/vollzeitschularten/technisches-gymnasium/tg-informationstechnik-2/;/schularten/technisches-gymnasium/informationstechnik/;TG Informationstechnik
+/schularten/vollzeitschularten/technisches-gymnasium/tg-mechatronik-technik/;/schularten/technisches-gymnasium/mechatronik-technik/;TG Mechatronik/Technik
+/schularten/vollzeitschularten/technisches-gymnasium/tg-technik-und-management/;/schularten/technisches-gymnasium/technik-und-management/;TG Technik und Management
+
+# --- Schularten: Teilzeit -------------------------------------------------------
+/schularten/teilzeitschularten/bs/;/schularten/berufsschule/;Berufsschule
+/schularten/teilzeitschularten/bs/bautechnik/;/schularten/berufsschule/bautechnik/;Berufsschule Bautechnik
+/schularten/teilzeitschularten/bs/elektrotechnik/;/schularten/berufsschule/elektrotechnik/;Berufsschule Elektrotechnik
+/schularten/teilzeitschularten/bs/holztechnik/;/schularten/berufsschule/holztechnik/;Berufsschule Holztechnik
+/schularten/teilzeitschularten/bs/kfz-technik/;/schularten/berufsschule/kfz-technik/;Berufsschule Kfz-Technik
+/schularten/teilzeitschularten/bs/metalltechnik/;/schularten/berufsschule/metalltechnik/;Berufsschule Metalltechnik
+/schularten/teilzeitschularten/pflege/;/schularten/pflege/;Pflege
+/schularten/teilzeitschularten/pflege/einjaehrige-berufsfachschule-altenpflegehilfe-1bfaht/;/schularten/pflege/einjaehrige-berufsfachschule-altenpflegehilfe/;1BFAHT
+/schularten/teilzeitschularten/pflege/zweijaehrige-berufsfachschule-altenpflegehilfe-2bfahm/;/schularten/pflege/zweijaehrige-berufsfachschule-altenpflegehilfe/;2BFAHM
+/schularten/teilzeitschularten/pflege/dreijaehrige-berufsfachschule-fuer-altenpflege-bfa/;/schularten/pflege/dreijaehrige-berufsfachschule-fuer-altenpflege/;3BFA
+/schularten/teilzeitschularten/pflege/bfq/;/schularten/pflege/berufspaedagogische-zusatzqualifikation/;BFQ
+/schularten/teilzeitschularten/pflege/generalistische-pflegeausbildung/;/schularten/pflege/generalistische-pflegeausbildung/;Generalistische Pflegeausbildung
+
+# --- Presse: die zehn übernommenen Meldungen ------------------------------------
+/presse/besuch-aus-china/;/news/besuch-aus-china/;Presse
+/presse/den-naechsten-schritt-wagen/;/news/den-naechsten-schritt-wagen/;Presse
+/presse/die-ghse-in-emmendingen-verabschiedet-83-absolventen/;/news/die-ghse-in-emmendingen-verabschiedet-83-absolventen/;Presse
+/presse/die-junghandwerkerinnen-sind-spitze/;/news/die-junghandwerkerinnen-sind-spitze/;Presse
+/presse/ein-unverzichtbarer-beitrag/;/news/ein-unverzichtbarer-beitrag/;Presse
+/presse/erfahrungen-wirkten-tief-nach/;/news/erfahrungen-wirkten-tief-nach/;Presse
+/presse/kooperationsmoebel/;/news/kooperationsmoebel/;Presse
+/presse/nun-doch-kein-parkhaus/;/news/nun-doch-kein-parkhaus/;Presse
+/presse/sechsmal-gab-es-die-traumnote-1-0/;/news/sechsmal-gab-es-die-traumnote-1-0/;Presse
+/presse/von-paedagogik-bis-physik-praemiert/;/news/von-paedagogik-bis-physik-praemiert/;Presse
+/presse/;/news/;Presse-Übersicht
+
+# --- Alte Systempfade (WordPress) ------------------------------------------------
+/sitemap_index.xml;/sitemap.xml;alter Sitemap-Index
+/wp-sitemap.xml;/sitemap.xml;alter WordPress-Sitemap
+/feed/;/news/index.xml;alter RSS-Feed
+/comments/feed/;/news/index.xml;alter Kommentar-Feed
+/favicon.ico;/favicon.svg;Favicon

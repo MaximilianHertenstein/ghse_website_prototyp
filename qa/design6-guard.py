@@ -44,6 +44,15 @@ AUSNAHMEN = {
     "static/bilder/themes/lesebuch.webp": "a6fb5c6aabba59c9152466bf67d4d51354b9db28c420b06cf485c3942db5efbb",
 }
 
+# Beim Umzug entfernt: vier versehentlich eingecheckte Hugo-Ausgaben unter
+# content/public/ (localhost-Sitemap/RSS, keine Inhalte).
+GELOESCHT = {
+    "content/public/categories/index.xml",
+    "content/public/index.xml",
+    "content/public/sitemap.xml",
+    "content/public/tags/index.xml",
+}
+
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=BASIS, check=True,
@@ -92,7 +101,8 @@ def pruefen():
     for pfad, soll in daten["files"].items():
         ziel = BASIS / pfad
         if not ziel.exists():
-            fehler.append(f"fehlt: {pfad}")
+            if pfad not in GELOESCHT:
+                fehler.append(f"fehlt: {pfad}")
         elif sha(pfad) != soll and AUSNAHMEN.get(pfad) != sha(pfad):
             fehler.append(f"geändert: {pfad}")
 

@@ -15,8 +15,10 @@ on:
 permissions:
   contents: write
 
+# Nach dem Umzug im Repository eine Variable SEITE=https://www.ghse.de/
+# setzen; ohne sie wird weiter der GitHub-Pages-Prototyp gemessen.
 env:
-  SEITE: https://maximilianhertenstein.github.io/ghse_website_prototyp/
+  SEITE: ${{ vars.SEITE || 'https://maximilianhertenstein.github.io/ghse_website_prototyp/' }}
 
 jobs:
   messen:

@@ -38,6 +38,15 @@ KOMPASS = "kompass"
 # sind zugelassen; jede weitere Änderung schlägt fehl.
 AUSNAHMEN = {"layouts/baseof.html": "ad77a9316aacff617680dd9603b4e7c3b27098a344e03e1dc70f9511e43e13b9"}
 
+# Beim Umzug entfernt: vier versehentlich eingecheckte Hugo-Ausgaben unter
+# content/public/ (localhost-Sitemap/RSS, keine Inhalte).
+GELOESCHT = {
+    "content/public/categories/index.xml",
+    "content/public/index.xml",
+    "content/public/sitemap.xml",
+    "content/public/tags/index.xml",
+}
+
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=BASIS, check=True,
@@ -97,7 +106,8 @@ def pruefen():
     for pfad, soll in daten["files"].items():
         ziel = BASIS / pfad
         if not ziel.exists():
-            fehler.append(f"fehlt: {pfad}")
+            if pfad not in GELOESCHT:
+                fehler.append(f"fehlt: {pfad}")
         elif sha(pfad) != soll and AUSNAHMEN.get(pfad) != sha(pfad):
             fehler.append(f"geändert: {pfad}")
 

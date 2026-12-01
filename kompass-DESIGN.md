@@ -261,7 +261,7 @@ Die Notizen betreffen ausschließlich die wortgetreue Copy
 | `qa/layout.py --design kompass` | 0 Befunde (Kopf 125/72 px, Anker, Touch-Ziele) |
 | `qa/reflow.py --design kompass` | 82 Seiten × 11 Breiten = 902 Kombinationen, 0 Probleme |
 | `qa/linkcheck.py` | 6016 Ziele, 0 Fehlschläge |
-| `qa/kompass-isolation.py` | 328 gestaltende Regeln, 6 Token-Selektoren, 0 Befunde |
+| `qa/kompass-isolation.py` | 327 gestaltende Regeln, 6 Token-Selektoren, 0 Befunde |
 | `qa/design6-guard.py` | 704 Dateien, `neo-ruhig` und `kompass` additiv |
 | `qa/theme5-guard.py` | 692 Dateien, `lesebuch`, `design-06`, `neo-ruhig`, `kompass` additiv |
 | `qa/themebilder.py` | 126 Aufnahmen der sieben Bestandsthemes pixelgleich |

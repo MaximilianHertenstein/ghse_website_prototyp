@@ -47,7 +47,16 @@ jobs:
           fi
 
       - name: Website bauen
-        run: hugo --baseURL "$BASE_URL" --minify --gc
+        run: hugo --baseURL "$BASE_URL" --minify --gc --cleanDestinationDir
+
+      - name: Produktionsbau für den Umzug prüfen
+        run: |
+          ZIEL="$RUNNER_TEMP/ghse-produktion"
+          rm -rf "$ZIEL"
+          hugo --baseURL "https://www.ghse.de/" --destination "$ZIEL" --minify --gc --cleanDestinationDir
+          python3 tools/umzug-htaccess.py --out "$ZIEL/.htaccess"
+          python3 tools/umzug-pruefen.py "$ZIEL" --base "https://www.ghse.de/"
+          python3 qa/linkcheck.py "$ZIEL"
 
       - name: Pages-Konfiguration laden
         uses: actions/configure-pages@v5
