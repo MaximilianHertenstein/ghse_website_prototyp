@@ -5,6 +5,9 @@
 - **Hosting:** all-inkl (Apache), Upload per FTPS aus GitHub Actions.
 - Der GitHub-Pages-Bau bleibt zunächst als Vorschau erhalten.
 
+Die kleinschrittige Fassung für die Einrichtung bei GitHub und All-Inkl
+steht in [ANLEITUNG.md](ANLEITUNG.md).
+
 ---
 
 ## 1. Was vorbereitet ist

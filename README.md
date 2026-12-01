@@ -1130,8 +1130,9 @@ Der Umzug auf den all-inkl-Server ist vorbereitet, aber nicht ausgelöst:
   wird erst nach der Abnahme in KAS auf das Verzeichnis umgestellt.
 - **Weiterleitungen:** `umzug/weiterleitungen.csv` führt die kanonischen
   Altadressen aus `recherche/quellen/` und die übernommenen Presse-Meldungen
-  auf die neuen Seiten. Die vollständige Cutover-Checkliste steht in
-  [`umzug/CUTOVER.md`](umzug/CUTOVER.md).
+  auf die neuen Seiten. Die kleinschrittige Anleitung für GitHub und
+  All-Inkl steht in [`umzug/ANLEITUNG.md`](umzug/ANLEITUNG.md); die
+  technische Cutover-Checkliste in [`umzug/CUTOVER.md`](umzug/CUTOVER.md).
 
 **Spätere Inhaltsänderungen** laufen ohne Git über das mit eingebundene
 [Pages CMS](https://pagescms.org): Es schreibt direkt ins Repository, der
