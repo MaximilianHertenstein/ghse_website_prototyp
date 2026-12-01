@@ -35,6 +35,25 @@ ausliefern noch anwenden. Sie entsteht nur im Produktionsbau.
 
 Ohne diese vier Punkte bleibt der Workflow bewusst wirkungslos.
 
+### 2.1 All-inkl jetzt vorbereiten
+
+1. Bei **https://kas.all-inkl.com** anmelden.
+2. **Domain → ghse.de → Bearbeiten** öffnen und das bisherige
+   **Stammverzeichnis** (Ziel des alten WordPress-Bestands) notieren.
+   Noch **nichts** umstellen.
+3. Alten Bestand sichern: all-inkl-Backup und zusätzlich Dateien/DB
+   herunterladen.
+4. Verzeichnis **`/ghse-neu/`** im Webspace anlegen; es muss leer sein.
+5. **FTP → Neuen FTP-Nutzer anlegen**:
+   - Beschreibung: `ghse-website-github`
+   - Pfad: **`/ghse-neu`** (empfohlen, nur dieser Ordner)
+   - Passwort: lang und zufällig; sofort sicher ablegen.
+   - Host, Benutzername und Port (21) notieren.
+6. Wer eine Vorschau vor dem Cutover will: **Domain → Neue Domain
+   anlegen** (Subdomain) `neu.ghse.de` mit Ziel `/ghse-neu/` anlegen.
+   Nicht die Übergangsdomain mit `/ghse-neu/` als Pfad verwenden – die
+   internen Links beginnen mit `/` und würden dort ins Leere laufen.
+
 ---
 
 ## 3. GitHub einrichten
@@ -43,11 +62,11 @@ Im Repository unter **Settings → Environments → produktion**:
 
 **Variables**
 
-| Name | Beispiel | Bedeutung |
+| Name | Wert | Bedeutung |
 | --- | --- | --- |
-| `FTP_HOST` | `ftp.ghse.de` | nur der Hostname, kein `ftp://` |
-| `FTP_PORT` | `21` | optional; Standard 21 |
-| `FTP_DIR` | `/ghse-neu/` | leeres Staging-Verzeichnis, **nicht** `/` |
+| `FTP_HOST` | z. B. `w0123456.kasserver.com` | exakt aus KAS, nur der Hostname, kein `ftp://` |
+| `FTP_PORT` | `21` | FTPS-Port; Standard 21 |
+| `FTP_DIR` | `.` | ein Punkt, wenn der FTP-Benutzer auf `/ghse-neu/` eingeschränkt ist |
 
 **Secrets**
 
@@ -56,9 +75,29 @@ Im Repository unter **Settings → Environments → produktion**:
 | `FTP_USER` | all-inkl-FTP-Benutzer |
 | `FTP_PASSWORD` | all-inkl-FTP-Passwort |
 
+Der Punkt bei `FTP_DIR` bedeutet: „das Wurzelverzeichnis dieses
+FTP-Benutzers“. Wenn der FTP-Benutzer auf `/ghse-neu/` zeigt, ist das
+genau das Staging-Verzeichnis. Wer den FTP-Benutzer auf die
+Account-Wurzel (`/`) legt, setzt stattdessen `FTP_DIR=/ghse-neu/`.
+
 Der Workflow verweigert `FTP_DIR=/`. Dadurch wird der alte WordPress-Bestand
 nicht überschrieben. Nach dem Hochladen wird die Domain in KAS auf das
 Staging-Verzeichnis umgestellt; weitere Uploads gehen weiter dorthin.
+
+**Klickweg in GitHub:**
+
+1. Repository → **Settings** → **Environments** → **New environment**.
+2. Name **`produktion`** eintragen → **Configure environment**.
+3. Unter **Deployment protection rules** → **Required reviewers** die
+   freigebende Person eintragen.
+4. Unter **Deployment branches and tags** → **Selected branches** →
+   `main` erlauben.
+5. Im Environment **Environment variables** öffnen und die drei Variablen
+   `FTP_HOST`, `FTP_PORT`, `FTP_DIR` anlegen.
+6. Im selben Environment **Environment secrets** öffnen und `FTP_USER`
+   sowie `FTP_PASSWORD` anlegen.
+7. Namen exakt so schreiben; Werte ohne Anführungszeichen und ohne
+   `ftp://`.
 
 ---
 
@@ -84,17 +123,22 @@ Python-Preview-Server ignoriert `.htaccess`.
 
 ## 5. Staging und Abnahme
 
-1. Workflow **Website zu ghse.de veröffentlichen** starten,
-   `www.ghse.de` als Bestätigung eintippen.
-2. Im Job-Log prüfen: Umzugsprüfung, Linkprüfung und FTPS-Upload sind grün.
-3. Auf dem all-inkl-Server prüfen, dass `/.htaccess` angekommen ist
-   (der Workflow macht `cls -a` auf die Datei).
-4. Die Staging-Adresse in KAS öffnen (oder vorübergehend per
-   Hosts-Eintrag testen):
+0. Voraussetzung: Der Stand ist auf `main` gepusht und der Workflow
+   **Website deployen** (GitHub-Pages-Vorschau) ist grün.
+1. In GitHub: **Actions** → **Website zu ghse.de veröffentlichen** →
+   **Run workflow** → Branch **main** → Bestätigung **`www.ghse.de`** →
+   **Run workflow**.
+2. Falls das Environment `produktion` Reviewer hat: Freigabe erteilen.
+3. Im Job-Log prüfen: Produktionsprüfung, interne Linkprüfung und
+   FTPS-Upload sind grün; `cls -a` listet die `.htaccess`.
+4. Vorschau öffnen: **`https://neu.ghse.de/`** (sofern die Subdomain
+   eingerichtet ist). Prüfen:
    - Startseite, alle acht Gestaltungsvarianten, Downloads, News, TG,
      404 und Dunkelmodus.
-   - `http://…` leitet auf `https://…` um.
-5. Erst danach die Domain in KAS auf das Verzeichnis umstellen.
+   - Bilder, Schriften, PDFs und Videos laden.
+   - `http://neu.ghse.de/` funktioniert; die HTTPS-Umleitung greift
+     bewusst nur für `ghse.de`/`www.ghse.de`.
+5. Erst danach die Domain in KAS umstellen.
 
 ---
 
@@ -105,10 +149,14 @@ Python-Preview-Server ignoriert `.htaccess`.
 2. **Backup:** Dateien und Datenbank des alten WordPress-Bestands sichern
    (all-inkl-Backup plus eigener Export).
 3. **Staging abnehmen** (Abschnitt 5).
-4. **Domain umstellen:** in KAS das Domain-Ziel auf `/ghse-neu/` setzen.
-   MX-/Mail-Einträge unverändert lassen.
-5. **HTTPS prüfen:** `https://www.ghse.de/`, `https://ghse.de/` und
-   `http://ghse.de/` müssen auf `https://www.ghse.de/` führen.
+4. **Domain umstellen:** KAS → **Domain** → bei `ghse.de` und bei
+   `www.ghse.de` auf **Bearbeiten** → Feld **Ziel** unter **Webspace** →
+   `/ghse-neu` eintragen → **Speichern**. MX-/Mail-Einträge unverändert
+   lassen.
+5. **HTTPS prüfen:** KAS → **SSL** → Zertifikat für `ghse.de` und
+   `www.ghse.de` (Let's Encrypt) prüfen/ausstellen. Danach müssen
+   `https://www.ghse.de/`, `https://ghse.de/` und `http://ghse.de/` auf
+   `https://www.ghse.de/` führen.
 6. **Weiterleitungen prüfen** (Stichprobe):
 
    ```bash
