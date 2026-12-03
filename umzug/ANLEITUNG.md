@@ -298,8 +298,8 @@ online.
    Sicherungen zwei bis vier Wochen aufbewahren.
 7. **GitHub Pages:** Nach der Abnahme entscheiden, ob die Vorschau
    bleibt. Wenn nicht, den Workflow **Website deployen** deaktivieren
-   und die Pages-Seite in **Settings → Pages** stilllegen. Wenn sie
-   bleibt, auf `noindex` setzen.
+   und die Pages-Seite in **Settings → Pages** stilllegen. Das ist der
+   einfachste Weg gegen doppelte Inhalte.
 8. **FTP-Passwort wechseln:** KAS → FTP → Benutzer → Passwort ändern.
    Danach das Secret `FTP_PASSWORD` in GitHub aktualisieren.
 9. **Alten Bestand löschen:** erst nach mehreren Wochen stabilem

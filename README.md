@@ -597,10 +597,10 @@ entfällt, der Einschreibeschlüssel bleibt.
 
 **Bildnachweise:** Logo, Gebäudeaufnahme, Schulartbilder und Presseabbildungen
 stammen von `www.ghse.de` (Theme „ziegenhagel", Uploads). Eingebunden als
-Arbeitsstand; vor der Ablöse von www.ghse.de braucht die Schule die
-Freigabe (Urheberrecht der regionalen Zeitungen bei den Presseabbildungen).
-Vier Wappen der Träger und Förderer liegen zusätzlich als eigene Dateien
-darunter (`landratsamt-emmendingen.webp`, `kvjs-logo.webp`,
+Arbeitsstand; die Freigabe der GHSE für den www.ghse.de-Bestand ist in
+Abschnitt 8, Punkt 2 dokumentiert. Die Presseabbildungen stammen von den
+regionalen Zeitungen. Vier Wappen der Träger und Förderer liegen
+zusätzlich als eigene Dateien darunter (`landratsamt-emmendingen.webp`, `kvjs-logo.webp`,
 `ministerium-wirtschaft-arbeit-tourismus.webp`,
 `ministerium-soziales-gesundheit-integration.webp`): sie stehen über dem
 Förderabsatz auf AV-Dual Begleitung und Schulsozialarbeit, mit leerem
@@ -1119,9 +1119,9 @@ frisch in der Pipeline. Lokal ansehen:
 
 Der Umzug auf den all-inkl-Server ist vorbereitet, aber nicht ausgelöst.
 **Umgestellt wird nur `www.ghse.de`.** `ghse.de` ohne www und
-`ghse.de/iserv/` laufen auf IServ; DNS- und MX-Einträge bleiben
-unverändert. Der Cutover ändert in KAS nur das Webspace-Ziel für
-`www.ghse.de`; eine TTL-Änderung ist nicht nötig.
+`ghse.de/iserv/` laufen auf IServ; DNS- und MX-Einträge der
+Hauptadressen bleiben unverändert. Der Cutover ändert in KAS nur das
+Webspace-Ziel für `www.ghse.de`; eine TTL-Änderung ist nicht nötig.
 
 - **Produktionsbau:** `hugo --baseURL "https://www.ghse.de/" --minify --gc --cleanDestinationDir`
 - **Apache-Regeln:** `python3 tools/umzug-htaccess.py --out public/.htaccess`

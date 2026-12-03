@@ -3,7 +3,7 @@
 - **Stand:** 3. Dezember 2026
 - **Ziel:** Diese Website löst den WordPress-Bestand unter **https://www.ghse.de/** ab.
 - **Hosting:** All-Inkl, Apache mit `.htaccess`, Upload per FTPS aus GitHub Actions.
-- **Nicht Teil des Umzugs:** `ghse.de` ohne www, `ghse.de/iserv/`, DNS und Mail. Diese laufen auf IServ.
+- **Nicht Teil des Umzugs:** `ghse.de` ohne www, `ghse.de/iserv/`, DNS-Einträge der Hauptadressen und Mail. Diese laufen auf IServ.
 
 Die Schritt-für-Schritt-Anleitung für die Schule steht in
 [ANLEITUNG.md](ANLEITUNG.md) und als [ANLEITUNG.pdf](ANLEITUNG.pdf).
@@ -153,7 +153,7 @@ zurückgestellt.
 2. **Upload:** Workflow grün, `.ghse-staging` vorhanden,
    `.htaccess` auf dem Server gefunden, Vorschau abgenommen oder
    direkter Test vorbereitet.
-3. **Domainziel:** KAS → **Domain** → Eintrag, der `www.ghse.de`
+3. **Webspace-Ziel:** KAS → **Domain** → Eintrag, der `www.ghse.de`
    bedient → **Bearbeiten** → **Ziel** unter **Webspace** → `ghse-neu` →
    **Speichern**. Falls KAS einen Pfad verlangt: `/ghse-neu`.
 4. **Nicht ändern:** DNS-Einträge, MX-/Mail-Einträge, IServ und den
