@@ -3,7 +3,8 @@
 - **Stand:** 3. Dezember 2026
 - **Ziel:** Diese Website löst den WordPress-Bestand unter **https://www.ghse.de/** ab.
 - **Hosting:** All-Inkl, Apache mit `.htaccess`, Upload per FTPS aus GitHub Actions.
-- **Nicht Teil des Umzugs:** `ghse.de` ohne www, `ghse.de/iserv/`, DNS-Einträge der Hauptadressen und Mail. Diese laufen auf IServ.
+- `ghse.de` ohne `www` bleibt bei IServ. Die DNS-Einträge für `ghse.de`
+  und `www.ghse.de` sowie die Mail-Einstellungen bleiben unverändert.
 
 Die Schritt-für-Schritt-Anleitung für die Schule steht in
 [ANLEITUNG.md](ANLEITUNG.md) und als [ANLEITUNG.pdf](ANLEITUNG.pdf).
@@ -61,9 +62,7 @@ ausliefern noch anwenden. Sie entsteht nur im Produktionsbau.
   `/wp-includes`, `/wp-json` und ähnliche.
 - Sicherheits- und Cache-Kopfzeilen, UTF-8, `DirectoryIndex` und
   `ErrorDocument 404 /404.html`.
-- Kein HSTS. `includeSubDomains` würde auch `ghse.de` (IServ) und alle
-  Subdomains erfassen. Das wird erst nach einer eigenen Entscheidung
-  aktiviert.
+- Die erzeugte `.htaccess` setzt keinen HSTS-Header.
 
 Die Regeln lassen sich erst auf dem Apache-Server testen. Der lokale
 Python-Preview-Server ignoriert `.htaccess`.
@@ -102,7 +101,7 @@ Im Repository unter **Settings → Environments → produktion**:
 | Name | Wert | Bedeutung |
 | --- | --- | --- |
 | `FTP_HOST` | z. B. `w0123456.kasserver.com` | exakt aus KAS, nur der Hostname, kein `ftp://` |
-| `FTP_PORT` | `21` | FTPS-Port; Standard 21 |
+| `FTP_PORT` | optional, Standard `21` | FTPS-Port |
 | `FTP_DIR` | `.` oder `/ghse-neu/` | `.` bei auf `ghse-neu` eingeschränktem FTP-Benutzer, sonst absoluter Pfad |
 
 **Secrets**
@@ -117,57 +116,53 @@ Im Repository unter **Settings → Environments → produktion**:
 den ganzen Account, wird `/ghse-neu/` eingetragen. `FTP_DIR=/` ist
 gesperrt. Der Workflow akzeptiert nur `.` oder einen absoluten Pfad.
 
-Im Ziel muss die leere Markierungsdatei `.ghse-staging` liegen. Der
-Workflow prüft sie vor dem Upload und bricht ab, wenn sie fehlt. Dadurch
-kann er nicht versehentlich den alten WordPress-Ordner überschreiben.
-Meldet der Job eine fehlende `.ghse-staging`, zeigt `FTP_DIR` auf das
-falsche Verzeichnis. Bei einem vollen Account `/ghse-neu/` setzen.
+Im Ziel muss die leere Markierungsdatei `.ghse-staging` liegen. Fehlt
+sie, prüfe den FTP-Pfad in KAS, `FTP_DIR` und die Datei in `ghse-neu`.
 Der Upload benutzt `lftp` mit `set cmd:fail-exit yes`; ein fehlgeschlagener
 Befehl beendet den Job mit Fehler.
 
 Der Workflow wird ausschließlich manuell gestartet:
 **Actions → Website zu ghse.de veröffentlichen → Run workflow**, Branch
-`main`, Bestätigung `www.ghse.de`. Danach die Freigabe im Environment
-`produktion` erteilen. Der Upload füllt nur `ghse-neu`; die Live-Seite
-bleibt zunächst der alte WordPress-Bestand.
+`main`, Bestätigung `www.ghse.de`. Wenn GitHub auf eine Freigabe wartet,
+bestätigt die eingetragene Person den Lauf. Bis zur Umschaltung liefert
+All-Inkl weiterhin WordPress aus.
 
 ### Optionale Vorschau unter `neu.ghse.de`
 
-`neu.ghse.de` zeigt heute über einen Wildcard-CNAME auf IServ. Für eine
-Vorschau vor dem Cutover in KAS `neu.ghse.de` mit Ziel `ghse-neu`
-anlegen (je nach KAS-Version **Neue Domain** oder **Neue Subdomain**).
-Danach muss die IServ- oder DNS-Verwaltung der Schule einen
+`neu.ghse.de` zeigt beim Stand vom 3. Dezember 2026 auf IServ. Lege für
+die Vorschau in KAS eine Subdomain `neu.ghse.de` mit Ziel `ghse-neu` an.
+Danach muss die DNS-Verwaltung der Schule bei IServ einen
 A-Record `neu` auf die All-Inkl-IP setzen (aktuell `85.13.130.100`).
 Anschließend ein Let's-Encrypt-Zertifikat beziehen. Nach der Abnahme den
 A-Record und den KAS-Eintrag wieder entfernen.
 
-Ohne diesen DNS-Eintrag gibt es keine Vorschau vor dem Umschalten. Dann
-wird direkt nach dem KAS-Wechsel getestet und bei einem Fehler sofort
-zurückgestellt.
+Ohne diese Subdomain kannst du den Inhalt vorab auf GitHub Pages prüfen.
+Die Apache-Regeln prüfst du dann direkt nach der Umschaltung.
 
 ## 6. Cutover
 
 1. **Backup:** Dateien und Datenbank des alten WordPress-Bestands sichern
-   (FTP-Download plus phpMyAdmin-Export, zusätzlich eine Hoster-Sicherung,
+   (FTPS-Download plus phpMyAdmin-Export, zusätzlich eine Hoster-Sicherung,
    falls vorhanden).
-2. **Upload:** Workflow grün, `.ghse-staging` vorhanden,
-   `.htaccess` auf dem Server gefunden, Vorschau abgenommen oder
-   direkter Test vorbereitet.
+2. **Upload:** FTPS-Schritt erfolgreich, `.htaccess` auf dem Server
+   gefunden und Vorschau geprüft.
 3. **Webspace-Ziel:** KAS → **Domain** → Eintrag, der `www.ghse.de`
    bedient → **Bearbeiten** → **Ziel** unter **Webspace** → `ghse-neu` →
    **Speichern**. Falls KAS einen Pfad verlangt: `/ghse-neu`.
-4. **Nicht ändern:** DNS-Einträge, MX-/Mail-Einträge, IServ und den
-   Eintrag für `ghse.de` ohne www. Der Cutover ist kein DNS-Wechsel.
+4. Die Änderung betrifft nur die Webspace-Zuordnung bei All-Inkl.
+   Die DNS- und Mail-Einstellungen sowie IServ bleiben unverändert.
 5. **Sofort prüfen:**
 
    ```bash
-   curl -sI https://www.ghse.de/ | head -n 3
-   curl -sI http://www.ghse.de/ | head -n 3
-   curl -sI https://www.ghse.de/schueler/smv/ | head -n 3
-   curl -sI https://www.ghse.de/schueler/beratung/ | head -n 3
-   curl -sI https://www.ghse.de/presse/ | head -n 3
-   curl -sI https://www.ghse.de/feed/ | head -n 3
-   curl -sI https://ghse.de/iserv/ | head -n 3
+   curl -sSI https://www.ghse.de/
+   curl -sSI http://www.ghse.de/
+   curl -sSI https://www.ghse.de/schueler/smv/
+   curl -sSI https://www.ghse.de/schueler/beratung/
+   curl -sSI https://www.ghse.de/presse/
+   curl -sSI https://www.ghse.de/feed/
+   curl -sSI https://www.ghse.de/schularten/vollzeitschularten/technisches-gymnasium/
+   curl -sSI https://www.ghse.de/diese-seite-gibt-es-nicht/
+   curl -sSI https://ghse.de/iserv/
    ```
 
    Erwartet:
@@ -178,19 +173,19 @@ zurückgestellt.
    - `schueler/beratung/` → `301` auf `/beratungssystem/`
    - `presse/` → `301` auf `/news/`
    - `feed/` → `301` auf `/news/index.xml`
+   - Alter Link zum Technischen Gymnasium → `301` auf
+     `/schularten/technisches-gymnasium/`
+   - `diese-seite-gibt-es-nicht/` → `404`
    - `https://ghse.de/iserv/` → `302` auf die IServ-Anmeldung, kein
      `301` auf `www.ghse.de`
 
-6. **Bei einem Fehler:** sofort Rollback nach Abschnitt 7. Nicht erst
-   lange auf dem live geschalteten Server debuggen.
+6. Schlägt eine wichtige Prüfung der Website fehl, stelle das alte
+   Webspace-Ziel wieder her.
 
 ## 7. Rollback
 
-- **Vor dem Umschalten:** Nichts zu tun; der alte Bestand bleibt
-  unberührt.
-- **Nach dem Umschalten:** In KAS das Webspace-Ziel wieder auf den
-  alten WordPress-Ordner aus Abschnitt 2.1 setzen.
-- Der Rollback braucht keinen DNS-Wartefaktor.
+- Trage in KAS wieder das alte Webspace-Ziel ein. Den Wert hast du bei
+  der [Vorbereitung](ANLEITUNG.md#1-all-inkl-vorbereiten) notiert.
 - Die neuen Dateien bleiben in `ghse-neu`; Fehler beheben, erneut
   hochladen, wieder umstellen.
 - Die alte Datenbank und die alten Dateien erst löschen, wenn die neue
@@ -207,7 +202,7 @@ zurückgestellt.
 - [ ] `SEITE` in GitHub gesetzt
 - [ ] README-Live-Link auf `https://www.ghse.de/` umgestellt
 - [ ] optionale `neu.ghse.de`-Vorschau entfernt
-- [ ] FTP-Passwort nach dem Umzug rotiert
+- [ ] `FTP_PASSWORD` in GitHub angepasst, falls das Passwort geändert wurde
 - [ ] Backup des alten Bestands archiviert
 - [ ] GitHub-Pages-Vorschau: behalten oder deaktivieren
 
@@ -219,8 +214,6 @@ zurückgestellt.
 - Alte WordPress-Medien unter `/wp-content/` werden mit `410 Gone`
   beantwortet; die neuen Bilder liegen unter `/bilder/`.
 - `.htaccess` gilt nur für Apache/all-inkl. GitHub Pages ignoriert sie.
-- Eine Vorschau unter `neu.ghse.de` braucht einen DNS-Eintrag bei IServ.
-  Ohne ihn wird direkt nach dem KAS-Wechsel getestet.
-- Die KAS-Umstellung, die optionale DNS-Änderung für die Vorschau und
-  der FTP-Upload sind bewusst nicht automatisiert; der Workflow bereitet
-  den Upload vor und wartet auf eine manuelle Freigabe.
+- GitHub überträgt die Dateien, sobald du den Upload-Workflow manuell
+  startest und eine eventuell eingerichtete Freigabe erteilt ist. Das
+  Webspace-Ziel änderst du in KAS.

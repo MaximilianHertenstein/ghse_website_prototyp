@@ -1,357 +1,198 @@
-# Umzug nach www.ghse.de: Schritt für Schritt
+# Neue Website für www.ghse.de
 
 Stand: 3. Dezember 2026
 
-Diese Anleitung stellt die Website aus diesem Repository unter
-**https://www.ghse.de/** online. Die Adresse bleibt `www.ghse.de`.
+Die Hugo-Website aus diesem Repository ersetzt WordPress unter
+**[www.ghse.de](https://www.ghse.de/)**. Die Adresse zeigt bereits auf
+All-Inkl und bleibt gleich. Am Umschalttag änderst du im KAS, der
+technischen Verwaltung von All-Inkl, nur das **Webspace-Ziel** der Website.
 
-**Nur `www.ghse.de` wird umgestellt.** `ghse.de` ohne www,
-`ghse.de/iserv/`, die DNS-Einträge der Hauptadressen und Mail bleiben
-unverändert. Es gibt keinen DNS-Wechsel für `www.ghse.de` und `ghse.de`;
-eine TTL-Änderung ist nicht nötig.
+`ghse.de` ohne `www` bleibt bei IServ. Die IServ-Anmeldung, die
+bestehenden DNS-Einträge für `ghse.de` und `www.ghse.de` und die
+Mail-Einstellungen bleiben unverändert.
 
-## 0. Die Adressen und ihre Server
+## 1. All-Inkl vorbereiten
 
-| Adresse | Heute | Nach dem Umzug |
-| --- | --- | --- |
-| `https://www.ghse.de/` | All-Inkl, alter WordPress-Ordner | All-Inkl, Ordner `ghse-neu` |
-| `https://ghse.de/` | IServ | unverändert |
-| `https://ghse.de/iserv/` | IServ-Anmeldung | unverändert |
-| Mail `@ghse.de` | IServ (MX) | unverändert |
+### Altes Webspace-Ziel und Backup
 
-`www.ghse.de` zeigt bereits per DNS auf All-Inkl. Umgestellt wird deshalb
-nur das Feld **Ziel** unter **Webspace** im KAS. `ghse.de` ohne www zeigt
-per DNS auf IServ und bleibt dort. Die Nameserver von `ghse.de` liegen
-derzeit bei IServ. Diese Anleitung ändert keine DNS- oder MX-Einträge
-für `ghse.de` und `www.ghse.de`.
+1. Melde dich im [KAS](https://kas.all-inkl.com/) an und öffne **Domain**.
+2. Klicke beim Eintrag für `www.ghse.de` auf **Bearbeiten**. Wenn `www`
+   keinen eigenen Eintrag hat, kann der zuständige KAS-Eintrag `ghse.de`
+   heißen. Prüfe, ob sein Webspace-Ziel auf den WordPress-Ordner zeigt.
+3. Notiere den Namen des Eintrags und den bisherigen Wert im Feld
+   **Ziel** unter **Webspace**. Diesen Wert brauchst du, falls du zu
+   WordPress zurückwechselst. Lass ihn bis zur Umschaltung stehen.
+4. Lade den vollständigen WordPress-Ordner per FTPS herunter, auch
+   versteckte Dateien wie `.htaccess`.
+5. Öffne in KAS **Datenbanken**. Starte bei der WordPress-Datenbank
+   **phpMyAdmin** und wähle **Exportieren → Schnell → OK**. Bewahre die
+   SQL-Datei und die Dateisicherung außerhalb des Webspaces auf.
+   Lass Dateien und Datenbank auf dem Server liegen.
 
-## 1. Was du brauchst
+### Neuer Ordner und FTP-Zugang
 
-| Wert | Woher |
-| --- | --- |
-| KAS-Zugang | `https://kas.all-inkl.com` |
-| FTP-Host | KAS → FTP, exakt abschreiben |
-| FTP-Benutzer | KAS → FTP |
-| FTP-Passwort | beim Anlegen des FTP-Nutzers vergeben |
-| FTP-Port | `21` |
-| Zielordner | `ghse-neu` im Webspace |
-| GitHub-Adminrechte | für Environment, Variablen und Secrets |
+1. Lege in **WebFTP** oder FileZilla im Webspace-Stamm einen leeren
+   Ordner `ghse-neu` an.
+2. Lege darin über **Neue Datei** eine leere Datei namens
+   `.ghse-staging` an. Wenn WebFTP den führenden Punkt nicht zulässt,
+   lege die Datei in FileZilla an. Der Workflow sucht sie vor jedem
+   Upload im Zielordner.
+3. Wähle in KAS **FTP → Neuen FTP-Nutzer anlegen**. Trage als
+   **Beschreibung** `ghse-website-github` ein, wähle als **Pfad**
+   `ghse-neu` und vergib ein eigenes, zufälliges Passwort. Speichere
+   den Zugang.
+4. Teste den neuen Zugang in FileZilla mit dem FTP-Host aus KAS, Port
+   `21` und **explizitem FTP über TLS**. Beim Anmelden solltest du
+   direkt im Ordner mit `.ghse-staging` landen. Blende bei Bedarf
+   versteckte Dateien ein.
 
-## 2. All-Inkl vorbereiten
+### Vorschau bei All-Inkl (optional)
 
-### 2.1 Alten Stand notieren
+Unter `neu.ghse.de` kannst du die neue Website vorab bei All-Inkl prüfen.
+Ohne diese Subdomain nutzt du vorab die GitHub-Pages-Vorschau. Die
+Apache-Regeln prüfst du dann nach der Umschaltung.
 
-1. In KAS **Domain** öffnen.
-2. Den Domain-Eintrag öffnen, der `www.ghse.de` bedient (meist
-   `ghse.de`), über **Bearbeiten**.
-3. Das bisherige **Ziel** unter **Webspace** notieren. Das ist der alte
-   WordPress-Ordner. Du brauchst den Wert für den Rollback.
-4. Noch nichts ändern.
+1. Lege in KAS unter **Subdomain** den Eintrag `neu.ghse.de` mit dem
+   Webspace-Ziel `ghse-neu` an. Die Links beginnen mit `/`, deshalb braucht
+   die Vorschau eine eigene Adresse ohne `/ghse-neu/` am Ende.
+2. Bitte die Schul-IT um einen eigenen A-Eintrag `neu` bei IServ, der
+   auf dieselbe All-Inkl-IP wie `www.ghse.de` zeigt. Der Eintrag gilt
+   nur für die Vorschau.
+3. Sobald die Adresse auf All-Inkl zeigt, richte im KAS unter
+   **SSL-Schutz** ein Zertifikat für `neu.ghse.de` ein.
 
-### 2.2 Alten Bestand sichern
+## 2. GitHub einrichten
 
-1. Den alten WordPress-Ordner komplett per FTP oder FileZilla auf den
-   Rechner laden.
-2. In KAS **Datenbanken** öffnen, bei der WordPress-Datenbank
-   **phpMyAdmin** wählen, dann **Exportieren → Schnell → OK**. Die
-   SQL-Datei speichern.
-3. Prüfe im KAS, ob zusätzlich eine Sicherung des Hosters vorhanden ist.
-   Lade sie herunter, wenn möglich.
-4. Lege die Sicherung außerhalb des Servers ab.
-5. Nichts löschen.
-
-### 2.3 Eigenen Ordner `ghse-neu` anlegen
-
-1. In KAS **WebFTP** öffnen oder FileZilla mit dem normalen FTP-Zugang
-   verbinden.
-2. Im Webspace-Stamm den Ordner `ghse-neu` anlegen. Er muss ein eigener
-   Ordner sein, nicht der alte WordPress-Ordner.
-3. Den Ordner öffnen. Er darf keine alten Website-Dateien enthalten.
-4. Eine leere Datei `.ghse-staging` anlegen:
-   - WebFTP: **Neue Datei** wählen, Name `.ghse-staging`, leer speichern.
-   - FileZilla: Rechtsklick → **Neue Datei** → `.ghse-staging`.
-   - Falls WebFTP den Punkt am Anfang nicht akzeptiert, nimm FileZilla.
-5. Die Datei ist der Marker für den GitHub-Workflow. Er lädt nur hoch,
-   wenn dieser Marker im Ziel liegt. So kann er nicht versehentlich den
-   alten WordPress-Ordner überschreiben.
-6. Die Datei nicht löschen, solange der Workflow genutzt wird.
-
-### 2.4 FTP-Benutzer für GitHub anlegen
-
-1. In KAS **FTP** öffnen und **Neuen FTP-Nutzer anlegen** wählen.
-2. Beschreibung: `ghse-website-github`.
-3. Pfad: `ghse-neu` auswählen. Der Benutzer sieht nur diesen Ordner.
-4. Passwort: lang und zufällig. Sofort sicher speichern.
-5. Speichern.
-6. Host, Benutzername und Port notieren.
-7. Zugang einmal mit FileZilla testen:
-   - Host aus KAS, Port `21`
-   - Verschlüsselung **Explizites FTP über TLS**
-   - Benutzer und Passwort aus KAS
-   - Du musst die Datei `.ghse-staging` sehen. Wenn nicht, versteckte
-     Dateien einblenden und bei einem vollen Account in `ghse-neu`
-     wechseln.
-8. Falls KAS keinen eingeschränkten Pfad anbietet: Benutzer auf der
-   Account-Wurzel lassen und später `FTP_DIR=/ghse-neu/` eintragen. Der
-   Marker schützt trotzdem vor dem falschen Ziel.
-
-### 2.5 Optionale Vorschau unter `neu.ghse.de`
-
-Eine Vorschau vor dem Umschalten braucht einen DNS-Eintrag bei IServ.
-`neu.ghse.de` zeigt heute über einen Wildcard-CNAME auf IServ. All-Inkl
-kann diesen Eintrag nicht selbst anlegen.
-
-1. In KAS **Domain → Neue Domain anlegen** wählen (je nach KAS-Version
-   **Neue Subdomain**).
-2. `neu.ghse.de` ohne www eintragen, Ziel `ghse-neu`.
-3. Bei IServ einen A-Record `neu` auf die IP setzen, auf die
-   `www.ghse.de` heute zeigt (aktuell `85.13.130.100`). Das macht die
-   IServ- oder DNS-Verwaltung der Schule.
-4. Warten, bis `dig +short neu.ghse.de` diese IP zeigt.
-5. In KAS bei `neu.ghse.de` unter **SSL-Schutz** ein Let's-Encrypt-
-   Zertifikat beziehen.
-6. `https://neu.ghse.de/` öffnen.
-
-Nach der Abnahme den A-Record und den KAS-Eintrag wieder entfernen.
-
-Wenn die Schule den DNS-Eintrag nicht anlegen will: diesen Abschnitt
-überspringen und nach dem Umschalten in Abschnitt 4.3 sofort testen. Der
-Rollback ist ein KAS-Klick.
-
-Nutze nicht die All-Inkl-Übergangsdomain mit dem Zusatz `/ghse-neu/` als
-Vorschau. Die internen Links beginnen mit `/` und würden dort ins Leere
-laufen.
-
-## 3. GitHub einrichten
-
-### 3.1 Stand auf `main` bringen
-
-1. Den aktuellen Stand auf `main` pushen.
-2. Warten, bis **Actions → Website deployen** grün ist.
-3. Dieser Lauf aktualisiert nur die GitHub-Pages-Vorschau, nicht
-   `www.ghse.de`.
-
-### 3.2 Environment `produktion` anlegen
-
-1. Repository → **Settings** → **Environments**.
-2. **New environment**.
-3. Name: **`produktion`**.
-4. **Configure environment**.
-5. Unter **Required reviewers** die freigebende Person eintragen und
-   **Save protection rules** wählen.
-6. Unter **Deployment branches and tags** → **Selected branches and
-   tags** → **Add deployment branch or tag rule** → **Branch** →
-   `main` → **Add rule**.
-7. Im Environment **Environment variables** öffnen und die drei
-   Variablen anlegen:
+1. Pushe den vorgesehenen Stand auf `main`. Warte, bis unter
+   **Actions → Website deployen** die GitHub-Pages-Vorschau erfolgreich
+   gebaut wurde. Den Upload zu All-Inkl startest du in Abschnitt 3.
+2. Öffne mit Adminrechten **Settings → Environments → produktion**.
+   Wenn der Eintrag fehlt, wähle **New environment**, gib `produktion`
+   ein und klicke auf **Configure environment**.
+3. Wähle **Deployment branches and tags → Selected branches and tags**.
+   Füge über **Add deployment branch or tag rule** den Branch `main`
+   hinzu. Wenn die Schule eine Freigabe in GitHub verlangt, trage unter
+   **Required reviewers** die zuständige Person ein und speichere die
+   Schutzregel. GitHub zeigt die Option je nach Tarif und Repository an.
+4. Lege unter **Environment variables → Add variable** diese Werte an:
 
    | Name | Wert |
-   | --- | --- |
-   | `FTP_HOST` | exakt aus KAS, z. B. `w0123456.kasserver.com` |
-   | `FTP_PORT` | `21` |
-   | `FTP_DIR` | `.` oder `/ghse-neu/` |
+   | ----------- | ---------------------------------------- |
+   | `FTP_HOST` | Hostname aus KAS ohne `ftp://`, z. B. `w0123456.kasserver.com` |
+   | `FTP_PORT` | optional, Standard `21` |
+   | `FTP_DIR` | `.` (ein Punkt), wenn der FTP-Zugang auf `ghse-neu` beschränkt ist |
 
-8. Im selben Environment **Environment secrets** öffnen und die zwei
-   Secrets anlegen:
+5. Lege unter **Environment secrets → Add secret** die Zugangsdaten an:
 
    | Name | Wert |
    | --- | --- |
    | `FTP_USER` | FTP-Benutzername aus KAS |
-   | `FTP_PASSWORD` | FTP-Passwort aus KAS |
+   | `FTP_PASSWORD` | Passwort, das du für diesen Zugang vergeben hast |
 
-`FTP_DIR=.` bedeutet: Wurzel des FTP-Zugangs. Ist der Benutzer auf
-`ghse-neu` eingeschränkt, ist das der Staging-Ordner. Sieht der Benutzer
-den ganzen Account, trage `/ghse-neu/` ein. `FTP_DIR=/` ist gesperrt.
+Wenn du einen FTP-Zugang mit Zugriff auf den ganzen Webspace nutzt,
+setze `FTP_DIR` auf `/ghse-neu/`. Die Webspace-Wurzel `/` ist gesperrt.
 
-Der Workflow prüft vor dem Upload, ob `.ghse-staging` im Ziel liegt.
-Fehlt die Datei, bricht er ab. Namen exakt schreiben, Werte ohne
-Anführungszeichen und ohne `ftp://`.
+## 3. Hochladen und prüfen
 
-### 3.3 Upload starten
+1. Öffne **Actions → Website zu ghse.de veröffentlichen** und klicke auf
+   **Run workflow**.
+2. Wähle `main`, tippe zur Bestätigung `www.ghse.de` ein und klicke
+   erneut auf **Run workflow**.
+3. Wenn GitHub auf eine Freigabe wartet, wählt die eingetragene Person
+   **Review deployments → produktion → Approve and deploy**.
+4. Öffne das Job-Log. Der Produktionsbau, die Linkprüfung und der
+   Schritt **Per FTPS auf den all-inkl-Server übertragen** müssen
+   erfolgreich sein. Am Ende des Upload-Schritts muss `.htaccess`
+   in der Ausgabe stehen.
 
-1. GitHub → **Actions**.
-2. Links **Website zu ghse.de veröffentlichen** auswählen.
-3. **Run workflow**.
-4. Branch: **`main`**.
-5. Bestätigung: **`www.ghse.de`** eintippen.
-6. **Run workflow**.
-7. Falls eine Freigabe verlangt wird: **Review deployments** →
-   `produktion` → **Approve and deploy**.
+Wenn der Upload fehlschlägt, lass das alte Webspace-Ziel stehen. Fehlt
+`.ghse-staging`, prüfe den FTP-Pfad in KAS, den Wert von `FTP_DIR` und
+ob die Datei in `ghse-neu` liegt.
 
-Im Job müssen grün sein:
+### Vorschau im Browser prüfen
 
-- Produktionsbau für www.ghse.de
-- Apache-Konfiguration erzeugen
-- Umzug prüfen
-- Interne Links prüfen
-- Per FTPS auf den all-inkl-Server übertragen
-- `cls -a` findet die `.htaccess`
+Öffne [neu.ghse.de](https://neu.ghse.de/), falls eingerichtet, sonst die
+[GitHub-Pages-Vorschau](https://maximilianhertenstein.github.io/ghse_website_prototyp/).
+Prüfe am Rechner und am Smartphone die Startseite, News, Downloads und
+die Seite des Technischen Gymnasiums. Öffne ein PDF, starte ein Video
+und prüfe Bilder und Schriften. Teste die acht Gestaltungsvarianten
+und den Dunkelmodus.
 
-Wenn ein Schritt rot ist, stelle die Domain nicht um. Behebe zuerst den
-Fehler. Der Upload füllt nur `ghse-neu`; `www.ghse.de` zeigt weiter auf
-den alten WordPress-Ordner.
+Falls `neu.ghse.de` eingerichtet ist, teste dort auch `/schueler/smv/`
+(Weiterleitung auf `/smv/`) und eine nicht vorhandene Adresse.
 
-Wenn der Upload mit einer fehlenden `.ghse-staging` abbricht: Der
-FTP-Pfad zeigt nicht auf `ghse-neu`. Prüfe den Pfad des FTP-Benutzers
-und setze `FTP_DIR` passend (`.` oder `/ghse-neu/`).
+## 4. `www.ghse.de` umschalten
 
-### 3.4 Vorschau abnehmen
+### Vor dem Speichern
 
-Falls `neu.ghse.de` eingerichtet ist, `https://neu.ghse.de/` öffnen und
-prüfen:
+- [ ] Die Schule hat den Stand freigegeben und ändert den alten
+  WordPress-Auftritt ab jetzt nicht mehr.
+- [ ] Die Sicherung ist aktuell. Den KAS-Eintrag und das alte Ziel hast
+  du notiert.
+- [ ] Der FTPS-Schritt war erfolgreich, `.htaccess` ist im Ziel und du
+  hast die Vorschau geprüft.
+- [ ] `https://www.ghse.de/` ist mit gültigem Zertifikat erreichbar.
+  Kläre Zertifikatsprobleme vor der Umschaltung im KAS unter
+  **SSL-Schutz**.
 
-- Startseite
-- alle acht Gestaltungsvarianten über den Umschalter
-- Downloads
-- News
-- TG-Detailseite
-- 404-Seite, z. B. `https://neu.ghse.de/diese-seite-gibt-es-nicht/`
-- Dunkelmodus
-- Smartphone-Ansicht
-- Bilder, Schriften, PDFs und Videos
-- `https://neu.ghse.de/schueler/smv/` leitet mit 301 auf `/smv/` um
+Öffne im KAS unter **Domain** den in Abschnitt 1 notierten Eintrag.
+Wähle bei **Ziel** unter **Webspace** den Ordner `ghse-neu` (als Pfad:
+`/ghse-neu`) und klicke auf **Speichern**.
 
-Die Canonical-Adressen zeigen schon auf `https://www.ghse.de/`. Das ist
-richtig. Für die Vorschau reicht `https://neu.ghse.de/`; die spätere
-HTTPS-Regel in der `.htaccess` gilt nur für `www.ghse.de`.
+### Gleich danach testen
 
-Wenn keine Vorschau eingerichtet ist: diesen Abschnitt überspringen und
-nach dem Umschalten in Abschnitt 4.3 sofort testen.
+Öffne [www.ghse.de](https://www.ghse.de/) in einem privaten Browserfenster.
+Prüfe, ob die neue Startseite erscheint. Wiederhole die Browserprüfungen
+aus Abschnitt 3 unter `www.ghse.de` und rufe auch diese Adressen auf:
 
-## 4. Cutover
+| Adresse | Erwartetes Ergebnis |
+| ----------------------------- | ------------------------------------------- |
+| <http://www.ghse.de/> | Leitet auf `https://www.ghse.de/` weiter. |
+| [`/schueler/smv/`](https://www.ghse.de/schueler/smv/) | Leitet mit `301` auf `/smv/` weiter. |
+| [`/schueler/beratung/`](https://www.ghse.de/schueler/beratung/) | Leitet mit `301` auf `/beratungssystem/` weiter. |
+| [`/presse/`](https://www.ghse.de/presse/) | Leitet mit `301` auf `/news/` weiter. |
+| [`/feed/`](https://www.ghse.de/feed/) | Leitet mit `301` auf `/news/index.xml` weiter. |
+| [Alter Link zum Technischen Gymnasium](https://www.ghse.de/schularten/vollzeitschularten/technisches-gymnasium/) | Leitet mit `301` auf `/schularten/technisches-gymnasium/` weiter. |
+| [`/diese-seite-gibt-es-nicht/`](https://www.ghse.de/diese-seite-gibt-es-nicht/) | Zeigt die Fehlerseite mit Status `404`. |
+| <https://ghse.de/iserv/> | Öffnet weiterhin die IServ-Anmeldung. Eine Weiterleitung dorthin ist normal. |
 
-### 4.1 Letzte Vorbereitung
+Die Befehle für die Statuscodes stehen in der technischen
+[Checkliste `CUTOVER.md`](CUTOVER.md#6-cutover).
 
-1. Die Schule informieren: ab jetzt keine Änderungen mehr im alten
-   WordPress.
-2. Prüfen, dass die Sicherung aus Abschnitt 2.2 außerhalb des Servers
-   liegt.
-3. Prüfen, dass der Upload-Workflow grün ist und `.htaccess` gefunden
-   wurde.
-4. Die Vorschau abnehmen oder den direkten Test nach dem Umschalten
-   vorbereiten.
-5. Das alte Webspace-Ziel aus Abschnitt 2.1 bereithalten.
+Öffne auch [sitemap.xml](https://www.ghse.de/sitemap.xml) und
+[robots.txt](https://www.ghse.de/robots.txt). Die Sitemap muss URLs unter
+`https://www.ghse.de/` enthalten, die `robots.txt` muss auf diese Sitemap
+verweisen.
 
-Es gibt keinen DNS-Wechsel für `www.ghse.de` und `ghse.de`.
-`www.ghse.de` zeigt bereits auf All-Inkl. Eine TTL-Änderung ist nicht
-nötig.
+Wenn die Website nicht lädt oder wichtige Seiten und Downloads fehlen,
+stell das alte Webspace-Ziel wieder her (Abschnitt 5).
 
-### 4.2 Ziel für `www.ghse.de` umstellen
+## 5. Zu WordPress zurückwechseln
 
-1. KAS → **Domain**.
-2. Den Domain-Eintrag öffnen, der `www.ghse.de` bedient (meist
-   `ghse.de`), über **Bearbeiten**. Falls `www.ghse.de` einen eigenen
-   Eintrag hat, nimm diesen.
-3. **Ziel** unter **Webspace**: Ordner `ghse-neu` auswählen. Falls KAS
-   einen Pfad verlangt: `/ghse-neu`.
-4. **Speichern**.
-5. Nicht ändern: DNS-Einträge, MX- oder Mail-Einträge, den IServ-Eintrag
-   für `ghse.de` ohne www.
-6. Die Änderung wirkt in der Regel sofort, nicht erst nach einer
-   DNS-TTL.
+1. Öffne denselben KAS-Eintrag und trage im Feld **Ziel** unter
+   **Webspace** den alten Wert aus Abschnitt 1 ein.
+2. Klicke auf **Speichern** und rufe `https://www.ghse.de/` erneut in
+   einem privaten Fenster auf. Dort muss wieder WordPress erscheinen.
+3. Behebe den Fehler in `ghse-neu` und prüfe den neuen Upload, bevor du
+   erneut umschaltest.
 
-Falls KAS nur einen gemeinsamen Eintrag für `ghse.de` und `www.ghse.de`
-hat: Ändere dort das Webspace-Ziel. `ghse.de` bleibt trotzdem bei IServ,
-weil sein DNS-Eintrag auf IServ zeigt. Ändere keine DNS-Einträge.
+## 6. Nach der Abnahme
 
-### 4.3 Sofort testen
-
-Öffne `https://www.ghse.de/` in einem privaten Fenster und lade die Seite
-neu.
-
-- Startseite, alle acht Gestaltungsvarianten, Downloads, News,
-  TG-Detailseite, 404-Seite, Dunkelmodus und Smartphone-Ansicht
-- Bilder, Schriften, PDFs und Videos
-- `http://www.ghse.de/` leitet auf `https://www.ghse.de/` um
-- `https://www.ghse.de/schueler/smv/` leitet mit 301 auf `/smv/` um
-- `https://www.ghse.de/schueler/beratung/` leitet mit 301 auf
-  `/beratungssystem/` um
-- `https://www.ghse.de/presse/` leitet mit 301 auf `/news/` um
-- `https://www.ghse.de/feed/` leitet mit 301 auf `/news/index.xml` um
-- `https://www.ghse.de/schularten/vollzeitschularten/technisches-gymnasium/`
-  leitet mit 301 auf `/schularten/technisches-gymnasium/` um
-- `https://ghse.de/iserv/` zeigt weiter die IServ-Anmeldung. Eine
-  Weiterleitung zur Anmeldung ist normal.
-- `https://ghse.de/` bleibt IServ und zeigt nicht die neue Website.
-
-Wenn eine Prüfung fehlschlägt: sofort Rollback nach Abschnitt 5, dann
-den Fehler suchen. Lass die Seite nicht mit einem bekannten Fehler
-online.
-
-### 4.4 Nach dem Umschalten
-
-1. **HTTPS prüfen:** `https://www.ghse.de/` muss ein gültiges Zertifikat
-   für `www.ghse.de` zeigen. Falls nicht: KAS → Domain →
-   `www.ghse.de` → **SSL-Schutz** → Let's Encrypt beziehen.
-2. **Sitemap und robots.txt:** <https://www.ghse.de/sitemap.xml> und
-   <https://www.ghse.de/robots.txt> öffnen. Beide müssen
-   <https://www.ghse.de/> nennen.
-3. **Search Console:** Property `https://www.ghse.de/` prüfen und
-   `https://www.ghse.de/sitemap.xml` einreichen. `https://ghse.de/`
-   nicht einreichen, das ist IServ.
-4. **Metriken:** GitHub → Settings → Secrets and variables → Actions →
-   Variables → `SEITE` auf `https://www.ghse.de/` setzen. Danach
-   **Qualitäts-Metriken** manuell starten.
-5. **Vorschau aufräumen:** Falls `neu.ghse.de` genutzt wurde, den
-   A-Record bei IServ und den Eintrag in KAS entfernen.
-6. **Alten Bestand behalten:** WordPress-Dateien, Datenbank und
-   Sicherungen zwei bis vier Wochen aufbewahren.
-7. **GitHub Pages:** Nach der Abnahme entscheiden, ob die Vorschau
-   bleibt. Wenn nicht, den Workflow **Website deployen** deaktivieren
-   und die Pages-Seite in **Settings → Pages** stilllegen. Das ist der
-   einfachste Weg gegen doppelte Inhalte.
-8. **FTP-Passwort wechseln:** KAS → FTP → Benutzer → Passwort ändern.
-   Danach das Secret `FTP_PASSWORD` in GitHub aktualisieren.
-9. **Alten Bestand löschen:** erst nach mehreren Wochen stabilem
-   Betrieb und mit Zustimmung der Schule.
-
-## 5. Rollback
-
-1. KAS → **Domain**.
-2. Denselben Domain-Eintrag über **Bearbeiten** öffnen.
-3. **Ziel** unter **Webspace** wieder auf den alten WordPress-Ordner
-   aus Abschnitt 2.1 setzen.
-4. **Speichern**.
-5. `https://www.ghse.de/` in einem privaten Fenster prüfen. Die alte
-   Seite muss wieder erscheinen.
-
-Der Rollback braucht keinen DNS-Wartefaktor. IServ, DNS und Mail bleiben
-unverändert. Die neuen Dateien bleiben in `ghse-neu`; du kannst den
-Fehler beheben, erneut hochladen und wieder umstellen.
-
-## 6. Diese Fehler vermeiden
-
-- `FTP_DIR=/` eintragen.
-- In den alten WordPress-Ordner hochladen.
-- Die Datei `.ghse-staging` löschen.
-- DNS-Einträge für `ghse.de` oder `www.ghse.de` ändern.
-- MX- oder Mail-Einträge ändern.
-- Den IServ-Eintrag für `ghse.de` ohne www umstellen.
-- Die Domain umstellen, bevor der Upload grün ist.
-- `SEITE` vor dem Cutover setzen.
-- FTPS abschalten, wenn der Upload klemmt. Prüfe Host, Port, Benutzer
-  und Passwort.
-- Die Übergangsdomain mit `/ghse-neu/` als Vorschau nutzen.
-- Alte Dateien oder Sicherungen zu früh löschen.
-
-## 7. Kurzcheckliste für den Umschalttag
-
-- [ ] Sicherung von Dateien und Datenbank liegt außerhalb des Servers.
-- [ ] `.ghse-staging` liegt in `ghse-neu`.
-- [ ] Upload-Workflow ist grün; `.htaccess` wurde gefunden.
-- [ ] Vorschau getestet oder direkter Test vorbereitet.
-- [ ] Altes Webspace-Ziel notiert.
-- [ ] Nur das Webspace-Ziel für `www.ghse.de` geändert.
-- [ ] `https://www.ghse.de/` zeigt die neue Seite.
-- [ ] `http://www.ghse.de/` leitet auf HTTPS um.
-- [ ] Alte Pfade leiten mit 301 um.
-- [ ] 404-Seite funktioniert.
-- [ ] `https://ghse.de/iserv/` funktioniert weiter.
-- [ ] Sitemap und robots.txt nennen `www.ghse.de`.
-- [ ] Search Console informiert.
-- [ ] `SEITE` in GitHub gesetzt.
-- [ ] Rollback-Ziel bekannt.
-
-Die technische Fassung mit Prüfbefehlen und Hintergründen steht in
-`umzug/CUTOVER.md`. Diese Anleitung wird aus `umzug/ANLEITUNG.md` mit
-`tools/umzug-pdf.sh` erzeugt.
+1. Reiche in der Google Search Console für `https://www.ghse.de/` die
+   [Sitemap](https://www.ghse.de/sitemap.xml) ein.
+2. Setze in GitHub unter **Settings → Secrets and variables → Actions →
+   Variables** die Repository-Variable `SEITE` auf `https://www.ghse.de/`.
+   Starte unter **Actions → Qualitäts-Metriken** einen Lauf über
+   **Run workflow**.
+3. Wenn du `neu.ghse.de` genutzt hast, lass die Schul-IT den dafür
+   angelegten DNS-Eintrag entfernen. Entferne den Subdomain-Eintrag
+   in KAS. `ghse-neu` bleibt das Ziel für `www.ghse.de`.
+4. Wenn GitHub Pages nicht weiter als Vorschau dienen soll, deaktiviere
+   **Website deployen** und stelle die Vorschau unter **Settings →
+   Pages** offline.
+5. Wenn du das FTP-Passwort nach dem Umzug änderst, aktualisiere auch
+   `FTP_PASSWORD` im Environment `produktion`. Weitere manuelle
+   Workflow-Läufe schreiben in den jetzt live genutzten Ordner.
+6. Bewahre die WordPress-Dateien, Datenbank und Sicherungen zwei bis
+   vier Wochen auf. Lösche den alten Bestand erst, wenn die Website
+   stabil läuft und die Schule zugestimmt hat.

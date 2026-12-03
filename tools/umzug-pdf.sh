@@ -19,8 +19,8 @@ trap 'rm -f "$meta" "$kopf" "$text"' EXIT
 
 cat > "$meta" <<'EOF'
 ---
-title: "Umzug nach www.ghse.de"
-subtitle: "Schritt-für-Schritt-Anleitung für GitHub und All-Inkl"
+title: "Neue Website für www.ghse.de"
+subtitle: "Anleitung für GitHub und All-Inkl"
 author: "GHSE Emmendingen"
 date: "Stand: 3. Dezember 2026"
 lang: de-DE
@@ -35,7 +35,7 @@ cat > "$kopf" <<'EOF'
 \setlength{\headheight}{14pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\textcolor{ghse}{Umzug nach www.ghse.de}}
+\fancyhead[L]{\small\textcolor{ghse}{Neue Website für www.ghse.de}}
 \fancyhead[R]{\small Stand: 3. Dezember 2026}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -46,7 +46,7 @@ EOF
 # Der PDF-Titel kommt aus den Metadaten. Die H1 und die Stand-Zeile aus
 # der Markdown-Datei würden ihn im Inhaltsverzeichnis und im Text
 # wiederholen; für den Satz werden sie deshalb weggelassen.
-if [ "$(sed -n '1p' umzug/ANLEITUNG.md)" != "# Umzug nach www.ghse.de: Schritt für Schritt" ] \
+if [ "$(sed -n '1p' umzug/ANLEITUNG.md)" != "# Neue Website für www.ghse.de" ] \
   || [ -n "$(sed -n '2p' umzug/ANLEITUNG.md)" ] \
   || [ "$(sed -n '3p' umzug/ANLEITUNG.md)" != "Stand: 3. Dezember 2026" ]; then
   echo "Der Kopf von umzug/ANLEITUNG.md hat sich geändert; bitte tools/umzug-pdf.sh anpassen."
@@ -63,7 +63,6 @@ pandoc "$text" \
   --toc \
   --toc-depth=2 \
   -V documentclass=scrartcl \
-  -V classoption=titlepage=true \
   -V classoption=parskip=half \
   -V papersize=a4 \
   -V fontsize=10pt \
