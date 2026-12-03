@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Erzeugt die Apache-Konfiguration für den Umzug auf www.ghse.de.
 
+Die nackte Domain `ghse.de` gehört zu IServ (IServ-Anmeldung, Mail) und
+wird hier bewusst nicht umgeleitet. Umgestellt wird nur `www.ghse.de`.
+
 Quelle der Weiterleitungen ist `umzug/weiterleitungen.csv`. Die erzeugte
 Datei wird nur in den FTP-Bau gelegt; sie gehört bewusst nicht nach
 `static/`, damit GitHub Pages sie nicht als Datei ausliefert.
@@ -55,20 +58,17 @@ def erzeuge():
         "# Erzeugt von tools/umzug-htaccess.py aus umzug/weiterleitungen.csv.",
         "# Nicht direkt bearbeiten. Nur für den all-inkl-Umzug bestimmt;",
         "# GitHub Pages ignoriert .htaccess und liefert sie nicht aus.",
+        "# Die nackte Domain ghse.de läuft auf IServ und wird nicht angefasst.",
         "",
         "<IfModule mod_rewrite.c>",
         "  RewriteEngine On",
         "",
-        "  # 1. HTTP -> HTTPS nur für die echten ghse.de-Hosts. So entsteht",
-        "  #    kein offener Redirect über einen manipulierten Host-Header;",
-        "  #    eine Staging-Adresse bleibt daneben erreichbar.",
-        "  RewriteCond %{HTTP_HOST} ^(www\\.)?ghse\\.de$ [NC]",
+        "  # 1. HTTP -> HTTPS nur für www.ghse.de. Die nackte Domain ghse.de",
+        "  #    gehört zu IServ und wird hier absichtlich nicht umgeleitet.",
+        "  #    Eine Staging-Adresse wie neu.ghse.de bleibt daneben erreichbar.",
+        "  RewriteCond %{HTTP_HOST} ^www\\.ghse\\.de$ [NC]",
         "  RewriteCond %{HTTPS} !=on",
         "  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]",
-        "",
-        "  # 2. nackte Domain -> www.ghse.de.",
-        "  RewriteCond %{HTTP_HOST} ^ghse\\.de$ [NC]",
-        "  RewriteRule ^ https://www.ghse.de%{REQUEST_URI} [R=301,L]",
         "</IfModule>",
         "",
         "# --- Alte ghse.de-Pfade: exakte 301-Weiterleitungen ----------------------",
@@ -85,6 +85,9 @@ def erzeuge():
         "# --- WordPress-Reste und alte Archive -----------------------------------",
         "RedirectMatch 301 ^/(category|tag|author)(/.*)?$ /news/",
         "RedirectMatch 410 ^/(wp-admin|wp-includes|wp-json|wp-content|wp-login\\.php|xmlrpc\\.php)(/|$|\\?)",
+        "",
+        "# Markierungsdatei des Umzugs nicht ausliefern.",
+        "RedirectMatch 404 ^/\\.ghse-staging$",
         "",
         "# --- Sicherheits- und Cache-Kopfzeilen ----------------------------------",
         "<IfModule mod_headers.c>",
@@ -113,8 +116,8 @@ def erzeuge():
         "</FilesMatch>",
         "",
         "# Fingerprintete Dateien dürfen lange bleiben; HTML bleibt tagesaktuell.",
-        "# HSTS wird bewusst erst nach bestätigtem HTTPS gesetzt:",
-        "# Header always set Strict-Transport-Security \"max-age=31536000; includeSubDomains\"",
+        "# HSTS bleibt aus: includeSubDomains würde auch ghse.de (IServ) und",
+        "# alle Subdomains erfassen. Erst nach einer eigenen Entscheidung setzen.",
         "",
         "<IfModule mod_deflate.c>",
         "  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml",

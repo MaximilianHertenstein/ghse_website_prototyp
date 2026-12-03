@@ -131,11 +131,11 @@ softatomos.com/kane/, Domains weg) und stehen deshalb als reiner Text –
 ebenso der Sea-Shepherd-Verweis, der im Original auf den alten
 vorgelagerten Server zeigt.
 
-**Bis zur Ablöse des Originals offen:** die Migration der alten URLs
-(Weiterleitungen der ghse.de-Pfade, siehe Abschnitt 8, Punkt 7),
-vollständiger Serviceersatz (IServ bleibt als Dienst stehen) und
-Buchungssystem. Die Architektur (Hugo-Layouts, Sections,
-`.pages.yml`) lässt sich dafür ohne Umbau erweitern.
+**Für die Ablöse vorbereitet:** die Migration der alten URLs
+(`umzug/weiterleitungen.csv`, erzeugt als `.htaccess`; siehe Abschnitt 8,
+Punkt 7). Offen bleiben der vollständige Serviceersatz (IServ bleibt als
+Dienst stehen) und das Buchungssystem. Die Architektur (Hugo-Layouts,
+Sections, `.pages.yml`) lässt sich dafür ohne Umbau erweitern.
 
 ---
 
@@ -708,6 +708,7 @@ nicht verwendet werden).
 
 ```
 .github/workflows/  deploy.yml (Pages-Pipeline: Hugo-Bau + Veröffentlichung)
+                    deploy-ghse.yml (manueller Produktions-Upload nach All-Inkl)
 content/            _index.md (Landingpage), schularten/, news/, downloads/
                     und 18 Einzelseiten im Wurzelverzeichnis (Service,
                     Schüler, Rechtliches, Mint, UNESCO)
@@ -735,7 +736,9 @@ tools/              preview-server.py (Mess-Server: Keep-Alive + gzip wie GitHub
                     instagram.py (neueste Instagram-Beiträge in _index.md holen)
                     umzug-htaccess.py (Apache-Regeln für www.ghse.de erzeugen)
                     umzug-pruefen.py (Produktionsbau vor dem FTP-Upload prüfen)
-umzug/              weiterleitungen.csv (alte ghse.de-Pfade) und CUTOVER.md
+                    umzug-pdf.sh (PDF der Umzugsanleitung erzeugen)
+umzug/              weiterleitungen.csv (alte ghse.de-Pfade), ANLEITUNG.md,
+                    ANLEITUNG.pdf und CUTOVER.md
 public/             gebaute Website (nicht eingecheckt, siehe .gitignore)
 recherche/          Roh-Extrakte der Originalseite (Arbeitsstand, nicht eingecheckt)
 ```
@@ -1109,30 +1112,38 @@ damit kein neuer Deploy entsteht.
    `https://<benutzer>.github.io/<repo>/` erreichbar.
 
 **Hinweis:** `public/` liegt in der `.gitignore` – die Ausgabe entsteht immer
-frisch in der Pipeline. Einen lokalen Produktionscheck gibt es weiterhin mit
+frisch in der Pipeline. Lokal ansehen:
 `hugo && python3 -m http.server -d public 1314`.
 
 ### Umzug auf www.ghse.de
 
-Der Umzug auf den all-inkl-Server ist vorbereitet, aber nicht ausgelöst:
+Der Umzug auf den all-inkl-Server ist vorbereitet, aber nicht ausgelöst.
+**Umgestellt wird nur `www.ghse.de`.** `ghse.de` ohne www und
+`ghse.de/iserv/` laufen auf IServ; DNS- und MX-Einträge bleiben
+unverändert. Der Cutover ändert in KAS nur das Webspace-Ziel für
+`www.ghse.de`; eine TTL-Änderung ist nicht nötig.
 
 - **Produktionsbau:** `hugo --baseURL "https://www.ghse.de/" --minify --gc --cleanDestinationDir`
 - **Apache-Regeln:** `python3 tools/umzug-htaccess.py --out public/.htaccess`
-  erzeugt HTTPS-/www-Regeln, 301-Weiterleitungen der alten ghse.de-Pfade,
-  Sicherheits- und Cache-Kopfzeilen. Die Datei liegt bewusst nicht in
-  `static/`, damit GitHub Pages sie nicht ausliefert.
+  erzeugt die HTTPS-Regel für `www.ghse.de`, 301-Weiterleitungen der alten
+  ghse.de-Pfade, Sicherheits- und Cache-Kopfzeilen. Die nackte Domain
+  `ghse.de` wird bewusst nicht umgeleitet; HSTS bleibt aus. Die Datei
+  liegt nicht in `static/`, damit GitHub Pages sie nicht ausliefert.
 - **Prüfung:** `python3 tools/umzug-pruefen.py public` prüft Domain,
   Sitemap, Canonicals, Pflichtdateien und jedes Weiterleitungsziel;
   `qa/linkcheck.py public` prüft zusätzlich alle internen Links.
 - **Upload:** `.github/workflows/deploy-ghse.yml` ist ausschließlich manuell
   auslösbar, hängt am GitHub-Environment `produktion` und lädt per FTPS in
-  ein leeres Staging-Verzeichnis. Die Wurzel `/` ist gesperrt; die Domain
-  wird erst nach der Abnahme in KAS auf das Verzeichnis umgestellt.
+  ein eigenes Staging-Verzeichnis. Im Ziel muss die Markierungsdatei
+  `.ghse-staging` liegen; die Wurzel `/` ist gesperrt. Das Webspace-Ziel
+  für `www.ghse.de` wird erst nach der Abnahme in KAS auf das Verzeichnis
+  umgestellt.
 - **Weiterleitungen:** `umzug/weiterleitungen.csv` führt die kanonischen
   Altadressen aus `recherche/quellen/` und die übernommenen Presse-Meldungen
   auf die neuen Seiten. Die kleinschrittige Anleitung für GitHub und
-  All-Inkl steht in [`umzug/ANLEITUNG.md`](umzug/ANLEITUNG.md); die
-  technische Cutover-Checkliste in [`umzug/CUTOVER.md`](umzug/CUTOVER.md).
+  All-Inkl steht in [`umzug/ANLEITUNG.md`](umzug/ANLEITUNG.md) und als
+  [`umzug/ANLEITUNG.pdf`](umzug/ANLEITUNG.pdf); die technische
+  Cutover-Checkliste in [`umzug/CUTOVER.md`](umzug/CUTOVER.md).
 
 **Spätere Inhaltsänderungen** laufen ohne Git über das mit eingebundene
 [Pages CMS](https://pagescms.org): Es schreibt direkt ins Repository, der
@@ -1153,7 +1164,8 @@ Push startet die Pipeline automatisch neu.
    sind auf eigene Seiten, Anker oder die echten Dienste (WebUntis, Moodle,
    Shop, OSM, alter Nextcloud-Speicher) umgebucht; `grep -rho … ghse\.de` über
    `public/` liefert ausgeliefert nur noch `https://ghse.de/iserv/` – der
-   IServ-Dienstpfad als Dienstadresse. Auch die Hinweisblöcke „Prototyp",
+   IServ-Dienstpfad als Dienstadresse. `ghse.de` ohne www bleibt insgesamt
+   bei IServ; die Website läuft unter `www.ghse.de`. Auch die Hinweisblöcke „Prototyp",
    der „Originalseite"-Link im Fuß, der Prototyp-Hinweis unter dem
    Copyright und die Quellen-URLs der zehn Pressemeldungen sind entfernt
    (die Quellenangabe selbst bleibt als Klartext im Bildtext stehen). Vier
@@ -1177,12 +1189,15 @@ Push startet die Pipeline automatisch neu.
    – die Ablöse braucht davon nichts; Erweiterungen sind über die
    Sammlungen in `.pages.yml` ohne Umbau möglich.
 7. **Deployment zur Ablöse (vorbereitet):** Die Seite läuft weiter auf
-   GitHub Pages. Für den Umzug gibt es jetzt den manuellen Workflow
+   GitHub Pages. Für den Umzug gibt es den manuellen Workflow
    `.github/workflows/deploy-ghse.yml`: Er baut mit
    `--baseURL https://www.ghse.de/`, prüft den Stand und überträgt ihn per
    FTPS in ein Staging-Verzeichnis auf dem all-inkl-Server. Die
    Weiterleitungen der alten ghse.de-Pfade liegen in
-   `umzug/weiterleitungen.csv` und werden als `.htaccess` erzeugt. Die
-   Domain wird erst nach der Abnahme in KAS umgestellt; die vollständige
-   Reihenfolge, die GitHub-Variablen und der Rollback stehen in
+   `umzug/weiterleitungen.csv` und werden als `.htaccess` erzeugt.
+   Umgestellt wird nur `www.ghse.de`; `ghse.de` ohne www und
+   `ghse.de/iserv/` bleiben auf IServ. Die Reihenfolge, die
+   GitHub-Variablen und der Rollback stehen in
+   [`umzug/ANLEITUNG.md`](umzug/ANLEITUNG.md) (PDF:
+   [`umzug/ANLEITUNG.pdf`](umzug/ANLEITUNG.pdf)) und in
    [`umzug/CUTOVER.md`](umzug/CUTOVER.md).

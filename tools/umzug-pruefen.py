@@ -9,6 +9,8 @@ Geprüft wird:
   - jede exakte .htaccess-Weiterleitung zeigt auf eine vorhandene Seite
   - Ankerziele der Weiterleitungen existieren in der Zielseite
   - Sicherheits- und 404-Regeln sind vorhanden
+  - die nackte Domain ghse.de wird nicht umgeleitet (sie gehört zu IServ)
+  - die HTTPS-Regel für www.ghse.de ist vorhanden
 
 Aufruf:
     hugo --baseURL https://www.ghse.de/ --minify --gc
@@ -107,6 +109,10 @@ def main():
                              "X-Content-Type-Options", "Referrer-Policy"):
             if pflichtzeile not in text:
                 fehler.append(f".htaccess: Pflichtzeile fehlt: {pflichtzeile}")
+        if "HTTP_HOST} ^ghse\\.de$" in text:
+            fehler.append(".htaccess: ghse.de ohne www wird umgeleitet; der Host gehört zu IServ")
+        if "HTTP_HOST} ^www\\.ghse\\.de$" not in text:
+            fehler.append(".htaccess: HTTPS-Regel für www.ghse.de fehlt")
         for zeile in text.splitlines():
             m = re.match(r"RedirectMatch\s+(\d{3})\s+(\S+)(?:\s+(\S+))?$", zeile.strip())
             if not m:

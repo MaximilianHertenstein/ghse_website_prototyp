@@ -7,9 +7,12 @@ name: Website zu ghse.de veröffentlichen
 # Benötigte Konfiguration im GitHub-Environment "produktion":
 #   Variables: FTP_HOST, FTP_PORT (optional, Standard 21), FTP_DIR
 #   Secrets:   FTP_USER, FTP_PASSWORD
-# FTP_DIR muss ein leeres Staging-Verzeichnis sein, z. B. /ghse-neu/.
-# Die Wurzel "/" ist gesperrt, damit kein alter WordPress-Bestand überschrieben
-# oder gelöscht wird.
+# FTP_DIR ist "." wenn der FTP-Benutzer auf /ghse-neu eingeschränkt ist,
+# sonst "/ghse-neu/". Im Ziel muss die leere Markierungsdatei
+# ".ghse-staging" liegen. Die Wurzel "/" ist gesperrt, damit kein alter
+# WordPress-Bestand überschrieben oder gelöscht wird.
+# Die nackte Domain ghse.de gehört zu IServ und wird nicht angefasst;
+# umgestellt wird nur www.ghse.de.
 on:
   workflow_dispatch:
     inputs:
@@ -84,26 +87,58 @@ jobs:
           : "${FTP_USER:?Secret FTP_USER fehlt}"
           : "${FTP_PASSWORD:?Secret FTP_PASSWORD fehlt}"
           : "${FTP_DIR:?Variable FTP_DIR fehlt}"
-          FTP_DIR="${FTP_DIR%/}/"
-          if [ "$FTP_DIR" = "/" ]; then
+          FTP_PORT="${FTP_PORT:-21}"
+
+          # Nur "." (FTP-Wurzel) oder ein absoluter Pfad sind erlaubt.
+          # Ein Schrägstrich am Ende würde bei lftp den Quellordnernamen
+          # "public" anhängen; deshalb werden alle entfernt.
+          case "$FTP_DIR" in
+            .|/*) ;;
+            *)
+              echo "FTP_DIR muss '.' oder ein absoluter Pfad wie /ghse-neu/ sein."
+              exit 1
+              ;;
+          esac
+          while [ "${FTP_DIR%/}" != "$FTP_DIR" ]; do
+            FTP_DIR="${FTP_DIR%/}"
+          done
+          if [ -z "$FTP_DIR" ] || [ "$FTP_DIR" = "/" ]; then
             echo "FTP_DIR=/ ist gesperrt. Erst in ein Staging-Verzeichnis hochladen."
             exit 1
           fi
+          case "$FTP_DIR" in
+            *..*)
+              echo "FTP_DIR darf kein .. enthalten."
+              exit 1
+              ;;
+          esac
+          ZIEL="$FTP_DIR"
+
           sudo apt-get update -qq
           sudo apt-get install -y -qq lftp
           export LFTP_PASSWORD="$FTP_PASSWORD"
-          # Ohne Schrägstrich am Ziel: lftp würde sonst den Quellordnernamen
-          # "public" anhängen und nach /ghse-neu/public/ hochladen.
-          ZIEL="${FTP_DIR%/}"
-          lftp <<EOF
+
+          # cmd:fail-exit bricht den Job bei jedem lftp-Fehler ab. Die
+          # Markierungsdatei .ghse-staging verhindert, dass versehentlich
+          # der alte WordPress-Ordner beschrieben wird.
+          SKRIPT="$RUNNER_TEMP/lftp-skript"
+          {
+            cat <<'EOF'
+          set cmd:fail-exit yes
           set ftp:ssl-force true
           set ftp:ssl-protect-data true
           set ssl:verify-certificate yes
           set ftp:list-options -a
           set mirror:parallel-transfer-count 4
-          open --user "$FTP_USER" --env-password "ftp://$FTP_HOST:$FTP_PORT"
-          mkdir -p "$FTP_DIR"
-          mirror -R --verbose --parallel=4 public/ "$ZIEL"
-          cls -a "$FTP_DIR.htaccess"
-          bye
           EOF
+            printf 'open --user "%s" --env-password "ftp://%s:%s"\n' \
+              "$FTP_USER" "$FTP_HOST" "$FTP_PORT"
+            if [ "$ZIEL" != "." ]; then
+              printf 'mkdir -p "%s"\n' "$ZIEL"
+            fi
+            printf 'cls -a "%s/.ghse-staging"\n' "$ZIEL"
+            printf 'mirror -R --verbose --parallel=4 public/ "%s"\n' "$ZIEL"
+            printf 'cls -a "%s/.htaccess"\n' "$ZIEL"
+            printf 'bye\n'
+          } > "$SKRIPT"
+          lftp -f "$SKRIPT"
