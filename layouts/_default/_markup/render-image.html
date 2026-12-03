@@ -1,0 +1,8 @@
+{{- /* Pages CMS speichert Bilder aus der Mediathek als /bilder/… .
+       In der GitHub-Pages-Vorschau brauchen sie den Hugo-Basispfad. */ -}}
+{{- $quelle := .Destination -}}
+{{- if hasPrefix $quelle "/bilder/" -}}
+  {{- $quelle = strings.TrimPrefix "/" $quelle | relURL -}}
+{{- end -}}
+<img src="{{ $quelle }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
+{{- /* Kein zusätzliches Leerzeichen bei Bildern im Fließtext. */ -}}

@@ -638,69 +638,54 @@ Software".
 
 ## 4. Pages CMS einrichten
 
-Die Konfiguration liegt in [`.pages.yml`](.pages.yml) (Feldnamen entsprechen
-exakt den Front-Matter-Schlüsseln der Templates; keine Felder, die im Frontend
-nicht verwendet werden).
+Bei [Pages CMS](https://app.pagescms.org/) mit GitHub anmelden, die
+GitHub-App für dieses Repository zulassen und `main` öffnen. Pages CMS
+liest [`.pages.yml`](.pages.yml) aus dem Wurzelverzeichnis. Beim Speichern
+bleiben auch Hugo-Felder erhalten, die im Formular nicht erscheinen.
 
-1. Repository (dieser Ordner) auf GitHub/GitLab ablegen.
-2. <https://pagescms.org> öffnen → Installation/„Quick start" → Provider und
-   Repo wählen, `pages.yml` bzw. `.pages.yml` als Config-Datei angeben.
-3. Media-Quellen prüfen – sie sind bereits gesetzt:
-   * **Bilder:** `static/bilder` → geschrieben als `/bilder/…`
-   * **Dokumente:** `assets/downloads` → geschrieben als `/downloads/…`
-4. Collections (33 Stück unter `content`): **Startseite** (Einzeldatei),
-   **Schularten (Inhaltsseiten)**, **News** und **Downloads** als
-   Ordner-Sammlungen, dazu jede weitere Seite einzeln – die 28 Einzelseiten
-   im Wurzelverzeichnis von `content/`: die 16 Service- und Schülerseiten,
-   UNESCO und Erasmus+, Impressum und Datenschutz, Safer Space sowie Die
-   GHSE, Unsere Schule, MINT, Schüler/innen – Schulleben, Förderverein, BewO
-   und Praktikum. Jede Sammlung bietet
-   `title`, `description` und `body`; Studienfahrten und Projekte und
-   Software zusätzlich das `bilder`-Raster für ihre Fotoläufe. Prüfbar mit
-   jedem YAML-Parser: fehlt einer `content/*.md`-Datei eine Sammlung, kann
-   die Redaktion sie nicht bearbeiten.
+**Startseite**, **Aktuelles**, **Schularten** und **Downloads** stehen
+direkt in der Seitenleiste. Die Einleitungen für die drei Sammlungen
+liegen separat unter **Übersichtsseiten**. Einzelne Seiten findest du
+unter **Schule und Schulleben**, **Service und Formulare**, **Für
+Schülerinnen und Schüler** oder **Rechtliches**.
 
-### Redaktionsszenarien
+### Inhalte bearbeiten
 
-**Neue Nachricht anlegen**
-1. Collection *News* → „Add item" (Neu).
-2. Felder: `title` (Überschrift), `date` (z. B. `2026-10-16`), `quelle`
-   (Medium), `teaser` (1–2 Sätze), `bild` + `bildAlt` (Upload nach
-   `static/bilder`), bei weiteren Abbildungen `bild2`/`bild2Alt` und
-   `bild3`/`bild3Alt`, bei Bedarf `body`. `teaser` und `bild` sind
-   optional – fehlen sie, rendert die Meldung ohne Lead beziehungsweise
-   ohne Abbildung (wie bei „Von Pädagogik bis Physik prämiert"). Ein
-   Quellenlink (`quelle_url`) gibt es bewusst nicht mehr: die Quelle
-   erscheint als Klartext unter dem Beitrag, die Meldung steht
-   vollständig auf dieser Website.
-3. Optional: eine vergrößerte Variante `<name>-gross.<endung>` neben das Bild
-   legen – die Meldungsseite nutzt sie automatisch für `srcset` und den
-   Zoom-Link (sonst wird die eingebettete Datei verlinkt).
-4. Speichern → Hugo baut neu → die Meldung erscheint automatisch als erste
-   Karte auf der Startseite und in der News-Übersicht (Sortierung nach Datum).
+- **Meldung anlegen:** Unter **Aktuelles** einen neuen Eintrag öffnen.
+  Titel, Datum und Quelle (für eigene Meldungen z. B. `GHSE`) sind
+  Pflichtfelder. Teaser, Text, Quellenlink und bis zu drei Abbildungen
+  sind optional. Bilder im Nachrichtentext fügst du mit `/image` aus
+  der Mediathek ein. Zu einer Abbildung gehört ein Alt-Text. Die
+  Startseite zeigt die drei veröffentlichten Meldungen mit dem neuesten
+  Datum.
+- **Ein Dokument hochladen oder ersetzen:** Unter **Downloads** einen
+  Eintrag öffnen oder anlegen. Die Datei (z. B. PDF, DOC oder ZIP)
+  direkt in der Mediathek **Dokumente** ablegen und im Feld **Datei**
+  auswählen. Neue Dateien kannst du auch im Feld **Datei** hochladen.
+  Damit direkte Links zur Datei gültig bleiben, lade den Ersatz in der
+  Mediathek unter demselben Namen hoch und wähle **Replace**.
+  Pages CMS erlaubt Uploads bis 20 MB pro Datei. Größere Dateien kannst
+  du per Git direkt in `assets/downloads/` einchecken und anschließend
+  im CMS auswählen.
+  Dateigröße und Format ermittelt Hugo aus der Datei; Kategorie und
+  Reihenfolge legst du im Formular fest. Neue Kategorien ergänzt du in
+  `.pages.yml` bei `downloads → kategorie → options.values`.
+- **Schulart oder Einzelseite bearbeiten:** Im Feld **Inhalt** kannst
+  du Text, Links und Bilder bearbeiten. Bilder für ein vorhandenes
+  Raster pflegst du im Feld **Bilder im Raster**. Wechsle für Änderungen
+  an Hugo-Bausteinen wie `{{< bilder >}}` oder `{{< downloads … >}}`
+  zu **Source**. Unter **Zugehörige Downloads** verwendest du die
+  Dateinamen der Download-Einträge ohne `.md`, zum Beispiel
+  `flyer-technisches-gymnasium`.
 
-**PDF ersetzen bzw. ergänzen**
-1. Collection *Downloads* → Eintrag öffnen → Feld **Datei (PDF)** ersetzen
-   (gleicher Dateiname überschreibt die Datei in `assets/downloads/`).
-2. Titel/Beschreibung bei Bedarf anpassen; die Kategorie bestimmt die
-   Gruppierung, `weight` die Reihenfolge innerhalb der Kategorie.
-3. Format und Dateigröße erscheinen automatisch – sie werden beim Build aus
-   der Datei gelesen, ein Nachtragen ist nicht nötig.
-4. Für eine **neue** Kategorie: Wert in `.pages.yml` unter
-   `downloads → kategorie → values` ergänzen; die Gruppierung auf
-   `/downloads/` sortiert sich selbst (alphabetisch über die Verteilung).
+Pages CMS erzeugt den Dateinamen eines neuen Eintrags aus seinem Titel.
+Beim späteren Ändern des Titels bleibt der Dateiname gleich, damit Links
+gültig bleiben.
 
-**Service- oder Schülerseite bearbeiten**
-1. Die passende Sammlung öffnen (z. B. *SMV (Schüler)*,
-   *Studienfahrten (Schüler und Downloads)*, *Impressum (Rechtliches)*).
-2. `title` und `description` ergeben Überschrift und Lead der Seite,
-   `body` ist der Fließtext. Die Bausteine `{{< bild >}}` und
-   `{{< bilder >}}` bleiben darin stehen, wo sie stehen: der erste holt
-   sein Bild aus `static/bilder`, der zweite aus dem `bilder`-Raster
-   gleich im Front Matter.
-3. Beim Raster jedes Element mit Bild und Bildunterschrift füllen. Wie
-   viele Einträge ein Lauf hat, ist nirgends festgeschrieben – das Raster
-   rechnet seine Spalten aus der Anzahl.
+Ein Speichern auf `main` erzeugt einen GitHub-Commit. Der Workflow
+**Website deployen** aktualisiert daraufhin automatisch die GitHub-Pages-Vorschau.
+Für `www.ghse.de` ist der [All-Inkl-Upload](umzug/ANLEITUNG.md) ein eigener
+manueller Schritt.
 
 ---
 
@@ -730,7 +715,7 @@ assets/fonts/modern/ Familjen Grotesk für Modern
 assets/fonts/lesebuch/ Public Sans für Lesebuch
 assets/fonts/design-06/ Archivo für Wegweiser
 assets/fonts/kompass/ Sora und Figtree für Kompass
-assets/downloads/   Original-PDFs (Hugo veröffentlicht sie als /downloads/*.pdf)
+assets/downloads/   Originaldateien (Hugo veröffentlicht sie unter /downloads/)
 static/             fonts/, bilder/, favicon.svg
 tools/              preview-server.py (Mess-Server: Keep-Alive + gzip wie GitHub Pages)
                     instagram.py (neueste Instagram-Beiträge in _index.md holen)
@@ -755,11 +740,11 @@ recherche/          Roh-Extrakte der Originalseite (Arbeitsstand, nicht eingeche
   Schulart-Detailseiten und `NewsArticle` auf Meldungen. Die Pages-Pipeline
   baut mit `--minify --gc`; `keepQuotes` in `hugo.toml` erhält die
   Attribut-Anführungszeichen für `linkcheck` und `livecheck`.
-* **Front Matter ↔ CMS:** `title`, `description`, `kategorie`, `kurz`,
-  `abschluss`, `bild`, `bildAlt`, `bilder`, `bild2`, `bild2Alt`, `bild3`,
-  `bild3Alt`, `date`, `quelle`, `quelle_url`,
-  `teaser`, `beschreibung`, `datei`, `weight` – überall verwendet.
-  Nur `downloads` (verwandte Dokumente der TG-Seite) ist reines Hugo-Feld.
+* **Front Matter ↔ CMS:** Die Feldnamen in `.pages.yml` entsprechen
+  den Hugo-Inhalten. `settings.content.merge` erhält nicht bearbeitete
+  Schlüssel wie `type`. Neue Download-Einträge bekommen `build.render:
+  never`, damit sie in der Download-Liste erscheinen und keine eigene
+  HTML-Seite erhalten.
 * **Strukturierung:** Inhalte sind getrennte Markdown-Dateien mit Schlüssel-
   werten; Kategorien und Gruppen entstehen aus den Daten, nicht aus der Vorlage.
 
@@ -1145,9 +1130,9 @@ Webspace-Ziel für `www.ghse.de`; eine TTL-Änderung ist nicht nötig.
   [`umzug/ANLEITUNG.pdf`](umzug/ANLEITUNG.pdf); die technische
   Cutover-Checkliste in [`umzug/CUTOVER.md`](umzug/CUTOVER.md).
 
-**Spätere Inhaltsänderungen** laufen ohne Git über das mit eingebundene
-[Pages CMS](https://pagescms.org): Es schreibt direkt ins Repository, der
-Push startet die Pipeline automatisch neu.
+**Spätere Inhaltsänderungen:** [Pages CMS](https://pagescms.org) speichert
+ins Repository. Ein Commit auf `main` aktualisiert die GitHub-Pages-Vorschau;
+die Veröffentlichung bei All-Inkl startest du separat.
 
 ---
 
