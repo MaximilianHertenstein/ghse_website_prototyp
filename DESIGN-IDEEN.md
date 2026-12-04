@@ -326,10 +326,11 @@ Kontext, besseres `alt`.
 
 ### 5.11 Instagram (I2) — XS
 
-* Reel-Plakette (Play-Dreieck, Gelb, 44 px) auf den beiden Reel-Kacheln –
-  bewegte Inhalte sind sonst von Fotos nicht zu unterscheiden.
-* Stand-Hinweis als `hinweiszeile` („Stand: Oktober 2026 – der Feed wird
-  redaktionell aktualisiert"), statt ein Live-Versprechen zu suggerieren.
+* Reel-Plakette (Play-Dreieck, Gelb, 44 px) auf Video-Kacheln –
+  bewegte Inhalte sind sonst von Fotos nicht zu unterscheiden; der
+  automatische Feed setzt sie anhand des Medientyps.
+* Stand-Hinweis als `hinweiszeile` („Stand: Oktober 2026"), der nach dem
+  automatischen Abruf das Datum des Schnappschusses nennt.
 
 ---
 
@@ -437,7 +438,8 @@ ein Ausrufezeichen pro Seite maximal, Umlaute korrekt.
 * Höchstens zwei Musterarten und drei Schriftgrößen-Sprünge pro Band.
 * Keine Emoji als Icons; wenn Icons, dann ein kleines Inline-SVG-Set.
 * Keine Live-Embeds (Instagram, Karten, Formulare Dritter) und kein
-  Cookie-Banner als Attrappe.
+  Cookie-Banner als Attrappe. Der Instagram-Bereich lädt einen statischen
+  Feed-Schnappschuss von GitHub; eine Verbindung zu Instagram entsteht nicht.
 * Kein Carousel für Aktuelles, keine Auto-Animationen ohne
   `prefers-reduced-motion`.
 * Keine neuen Farben ohne Eintrag in `qa/kontrast.py`, kein neues

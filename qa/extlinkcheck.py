@@ -4,7 +4,7 @@
 Getrennt wird streng zwischen zwei Lagen:
 
   * nachweisbar tot  (404/410, DNS-Auflösung fehlt)  -> Fehler, Exit 1
-  * lebend, aber blockiert (503, Verbindungsabbruch bei intakter DNS)
+  * lebend, aber blockiert (400/403/429/503, Verbindungsabbruch bei intakter DNS)
                                               -> Hinweis, kein Fehler
 
 Viele Schul-, Behörden- und Verbandsseiten sperren automatisierte Zugriffe.
@@ -55,7 +55,7 @@ def pruefe(ziel):
         return "tot", (ziel, code, "Seite fehlt")
     elif not dns:
         return "tot", (ziel, code, "DNS-Aufloesung fehlt")
-    elif code == "000" or code == "503":
+    elif code in ("000", "400", "403", "429", "503"):
         return "blockiert", (ziel, code, "lebend, Zugriff gesperrt")
     return "unklar", (ziel, code, "Status pruefen")
 

@@ -1,0 +1,67 @@
+name: Instagram-Feed aktualisieren
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "tools/instagram-feed.py"
+      - ".github/workflows/instagram-feed.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-feed
+  cancel-in-progress: false
+
+jobs:
+  aktualisieren:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: WebP-Unterstützung installieren
+        run: python -m pip install --disable-pip-version-check "Pillow==13.0.0"
+
+      - name: Nur den Feed auf dem Datenbranch veröffentlichen
+        run: |
+          set -euo pipefail
+          ref=refs/heads/instagram-feed
+          arbeit=$(mktemp -d "$RUNNER_TEMP/instagram-feed.XXXXXX")
+          export GIT_INDEX_FILE="$arbeit/index"
+          eltern=()
+
+          vorhandener_ref=$(git ls-remote origin "$ref")
+          if [[ -n "$vorhandener_ref" ]]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            bisher=$(git rev-parse FETCH_HEAD)
+            if ! git cat-file -e "$bisher:feed.json" 2>/dev/null; then
+              echo "Der Branch $ref enthält keine feed.json. Bitte den Branch prüfen." >&2
+              exit 1
+            fi
+            git show "$bisher:feed.json" > "$arbeit/vorher.json"
+            git read-tree "$bisher"
+            eltern=(-p "$bisher")
+          fi
+
+          python tools/instagram-feed.py --vorher "$arbeit/vorher.json" --ausgabe "$arbeit/neu.json"
+          if cmp -s "$arbeit/vorher.json" "$arbeit/neu.json"; then
+            echo "Der veröffentlichte Feed ist bereits aktuell."
+            exit 0
+          fi
+
+          blob=$(git hash-object -w "$arbeit/neu.json")
+          git update-index --add --cacheinfo "100644,$blob,feed.json"
+          baum=$(git write-tree)
+          commit=$(git -c user.name="github-actions[bot]" \
+                       -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+                       commit-tree "$baum" "${eltern[@]}" -m "Instagram-Feed aktualisiert")
+          git push origin "$commit:$ref"

@@ -115,3 +115,22 @@ Wir klären Sie darüber auf, dass die Bereitstellung personenbezogener Daten zu
 ### 12. Bestehen einer automatisierten Entscheidungsfindung
 Als verantwortungsbewusstes Unternehmen verzichten wir auf eine automatische Entscheidungsfindung oder ein Profiling.
 Diese Datenschutzerklärung wurde durch den Datenschutzerklärungs-Generator der DGD Deutsche Gesellschaft für Datenschutz GmbH, die als Datenschutzbeauftragter tätig ist, in Kooperation mit den [Datenschutz Anwälten der Kanzlei WILDE BEUGER SOLMECKE \| Rechtsanwälte](https://www.wbs-law.de/it-recht/datenschutzrecht) erstellt.
+
+### 13. Instagram-Beiträge auf der Startseite
+
+Auf der Startseite zeigen wir die aktuellen Beiträge der GHSE auf Instagram.
+Die Beiträge werden nicht direkt von Instagram geladen, sondern als statischer
+Feed-Schnappschuss von GitHub (GitHub Inc., USA). Der Abruf erfolgt automatisch,
+sobald der Instagram-Bereich der Startseite in Sichtweite kommt. Dabei stellt Ihr
+Browser eine Verbindung zu GitHub her; GitHub verarbeitet technische
+Zugriffsdaten wie Ihre IP-Adresse. Eine Verbindung zu Instagram (Meta) wird beim
+Aufruf der Website nicht hergestellt.
+
+Die im Schnappschuss enthaltenen Bilder und Texte stammen aus dem öffentlichen
+Instagram-Profil der GHSE. Wir haben keinen Einfluss auf die Datenverarbeitung
+durch GitHub. Weitere Informationen finden Sie in der
+[Datenschutzerklärung von GitHub](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)
+und der [Datenschutzrichtlinie von Meta](https://www.facebook.com/privacy/policy/).
+
+Wenn Sie keine Verbindung zu GitHub wünschen, können Sie JavaScript in Ihrem
+Browser deaktivieren; die zuletzt veröffentlichten Karten bleiben dann sichtbar.

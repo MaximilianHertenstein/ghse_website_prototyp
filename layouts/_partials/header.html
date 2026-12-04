@@ -60,6 +60,11 @@
           {{ $seite := . }}
           {{ range site.Menus.haupt }}
             {{ $ziel := .URL }}{{ if hasPrefix $ziel "/" }}{{ $ziel = $ziel | relURL }}{{ end }}
+            {{- if and .PageRef (not .Page) }}
+              {{- errorf "Hauptmenü: Der Seitenpfad %q für %q wurde nicht gefunden." .PageRef .Name }}
+            {{- else if not $ziel }}
+              {{- errorf "Hauptmenü: %q braucht ein Linkziel oder eine gültige übergeordnete Menü-ID." .Name }}
+            {{- end }}
             {{ $aktuell := or ($seite.IsMenuCurrent "haupt" .) ($seite.HasMenuCurrent "haupt" .) }}
             {{ $name := .Name }}
             <li{{ if .Children }} class="menue__gruppe"{{ if $aktuell }} data-offen{{ end }}{{ end }}>

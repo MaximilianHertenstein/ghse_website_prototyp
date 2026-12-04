@@ -40,21 +40,13 @@ Familjen Grotesk (Hallmark-Referenz Cobalt), Lesebuch Public Sans,
 Wegweiser Archivo und Kompass Sora (Überschriften) und Figtree
 (Fließtext). Alle Schriften liegen lokal unter `assets/fonts/`.
 
-Die Instagram-Karten auf der Startseite frischt
-`python3 tools/instagram.py` auf: Es liest die neuesten Beiträge des
-Schulaccounts, legt die Bilder als WebP unter `static/bilder/` ab und
-aktualisiert die Liste `insta_beitraege` in `content/_index.md`. Für neue
-Beiträge trägt es einen Platzhalter als `bildAlt` ein und weist darauf
-zurück – die Bildbeschreibung bitte vor dem Build ergänzen (genau
-hinschauen, was zu sehen ist).
-
 ---
 
 ## 2. Seitenumfang (bewusst begrenzt)
 
 | Bereich | Umsetzung | URL |
 |---|---|---|
-| A Landingpage | Hero (Schulnamen-Badge, Abschluss-Chips), 4 Schularten, Instagram (4 Beiträge + 8 Accounts), Aktuelles (3 Meldungen + Link auf alle), Termine (9 Kalender), Service (4 Karten), Schulleben, Partner (logobreit); Berufs-/Studieninformation nur bei aktuellen Terminen (Momentan-Ausblendung, siehe §3) | `/` |
+| A Landingpage | Hero (Schulnamen-Badge, Abschluss-Chips), 4 Schularten, Instagram (Profil-Feed + 8 Accounts), Aktuelles (3 Meldungen + Link auf alle), Termine (9 Kalender), Service (4 Karten), Schulleben, Partner (logobreit); Berufs-/Studieninformation nur bei aktuellen Terminen (Momentan-Ausblendung, siehe §3) | `/` |
 | B Schularten-Übersicht | 8 Schularten, gruppiert nach Vollzeit/Teilzeit; darunter die zwei Übersichtsseiten des Originals (Vollzeit- und Teilzeitschularten) mit Kacheln | `/schularten/`, `/schularten/vollzeitschularten/`, `/schularten/teilzeitschularten/` |
 | C Detailseite Bildungsgang | Alle 8 Schularten vollständig: Einleitung, Voraussetzungen, Abschlussmöglichkeiten, weiterführende Informationen, Bilder, Downloads | `/schularten/<bildungsgang>/` |
 | D Newsbereich | Liste mit 10 echten Meldungen + Detailseiten (Zeitungsscan zoombar) | `/news/` |
@@ -151,7 +143,7 @@ Projektordner geladen und einzeln geprüft.
 | Aktuelles (5 Meldungen inkl. Abbildungen) | `https://www.ghse.de/` (Abschnitt „Aktuelles") bzw. `https://www.ghse.de/presse/<schlagzeile>/` |
 | Termine (Einleitung, 9 Kalender-Links) | `https://www.ghse.de/` (Abschnitt „Termine") → öffentliche Nextcloud-Kalender der GHSE |
 | Berufs- und Studieninformation (Startseite) | `https://www.ghse.de/` (Abschnitt „Berufs- und Studieninformation") → Einzelbeiträge; nur Einträge mit Zukunftsdatum erscheinen, die drei Aufzeichnungs-Einträge von 2024 sind ausgeblendet |
-| Instagram (Einleitung, 8 Accounts, 4 Beiträge) | `https://www.ghse.de/` (Abschnitt „Die GHSE bei Instagram") → `instagram.com/ghse_emmendingen` |
+| Instagram (Einleitung, 8 Accounts, 4 automatisch aktualisierte Beiträge) | `https://www.ghse.de/` (Abschnitt „Die GHSE bei Instagram") → `instagram.com/ghse_emmendingen` |
 | Schüler/innen – Schulleben – Lehrer/innen | `https://www.ghse.de/schueler-schulleben-lehrer/` (Aufzeichnung `recherche/quellen/schueler-schulleben-lehrer.html`) |
 | MINT | `https://www.ghse.de/mint/` (Aufzeichnung `recherche/quellen/mint.html`) |
 | Berufsinformation | `https://www.ghse.de/berufsinformation/` (Aufzeichnung `recherche/quellen/berufsinformation.html`) |
@@ -188,14 +180,17 @@ sind in Templates und CMS-Feldern abgedeckt. Startseite und Newsliste zeigen
 dieselben Beiträge; die Startseite listet die drei neuesten plus einen
 Link auf alle Meldungen.
 
-**Instagram:** Die GHSE betreibt auf ihrer Startseite einen Feed mit acht
-Accounts und vier aktuellen Beiträgen. Die Originalseite lädt diese Beiträge
-per JavaScript nach; hier liegen die vier Bilder statisch unter
-`static/bilder/insta-*.webp` (aus den öffentlichen Embed-Seiten der Beiträge
-gelesen) und werden mit der Kurzfassung der Bildunterschrift verlinkt –
-ohne Einbettung, ohne Drittanbieter-Skript. Zum Auffrischen dient
-`python3 tools/instagram.py` (Abschnitt 1); die acht Account-Links bleiben
-jederzeit aktuell.
+**Instagram:** Die Startseite zeigt vier aktuelle Beiträge von
+`@ghse_emmendingen` als Kartenraster. Im ausgelieferten HTML stehen die
+zuletzt hinterlegten Karten; sobald der Bereich in Sichtweite kommt, lädt
+der Browser einen statischen Feed-Schnappschuss von GitHub und ersetzt die
+Karten ohne Klick. Der Schnappschuss entsteht stündlich im Workflow
+`.github/workflows/instagram-feed.yml` aus dem öffentlichen Profil und
+liegt auf dem Branch `instagram-feed`; die Website wird dafür nicht neu
+gebaut. Eine Verbindung zu Instagram (Meta) entsteht beim Seitenaufruf
+nicht. Fällt der Abruf aus, bleiben die Karten aus `data/instagram.yaml`
+sichtbar. Einleitung und die acht Account-Links lassen sich in Pages CMS
+unter **Startseite** bearbeiten.
 
 **Kleinere Textkorrekturen** (dokumentiert, weil das Original fehlerhaft ist):
 „Badischen Zeitung" → „Badische Zeitung" (Quellenlabel), „Die Einjährige
@@ -643,14 +638,31 @@ GitHub-App für dieses Repository zulassen und `main` öffnen. Pages CMS
 liest [`.pages.yml`](.pages.yml) aus dem Wurzelverzeichnis. Beim Speichern
 bleiben auch Hugo-Felder erhalten, die im Formular nicht erscheinen.
 
-**Startseite**, **Aktuelles**, **Schularten** und **Downloads** stehen
-direkt in der Seitenleiste. Die Einleitungen für die drei Sammlungen
-liegen separat unter **Übersichtsseiten**. Einzelne Seiten findest du
-unter **Schule und Schulleben**, **Service und Formulare**, **Für
-Schülerinnen und Schüler** oder **Rechtliches**.
+**Hinweisleiste**, **Navigation**, **Startseite**, **Aktuelles**,
+**Schularten** und **Downloads** stehen direkt in der Seitenleiste.
+Die Einleitungen für die drei Sammlungen liegen separat unter
+**Übersichtsseiten**. Einzelne Seiten findest du unter **Schule und
+Schulleben**, **Service und Formulare**, **Für Schülerinnen und Schüler**
+oder **Rechtliches**.
 
 ### Inhalte bearbeiten
 
+- **Hinweis ganz oben anzeigen:** Unter **Hinweisleiste** den kurzen
+  Hinweistext schreiben, z. B. zu einem kurzfristigen Termin oder
+  Stellenangebot. Überschrift, Linkziel und Linkbeschriftung sind optional.
+  Aktiviere **Hinweis auf der Website anzeigen** und speichere. Nach der
+  Veröffentlichung steht die Leiste über der Navigation auf allen Seiten.
+  Zum Ausblenden schaltest du den Hinweis wieder aus; sein Text bleibt
+  zum Bearbeiten gespeichert.
+- **Menü ändern:** Unter **Navigation** einen Eintrag in **Hauptmenü**
+  oder **Schnellzugriff** öffnen. Hier bearbeitest du die Beschriftung,
+  das Ziel und die Reihenfolge. Kleinere Zahlen erscheinen auf derselben
+  Ebene zuerst. Für Unterpunkte gib bei **Unterordnen unter** die
+  Menü-ID des übergeordneten Eintrags ein, zum Beispiel `anmeldung`.
+  Hauptpunkte brauchen ein Ziel. Nutze **Interne Seite** für einen
+  Seitenpfad wie `/anmeldeformulare` und **Link oder Sprungziel** für
+  Links wie `/#termine` oder externe Adressen. Wenn du einen
+  übergeordneten Eintrag entfernst, ordne seine Unterpunkte zuerst neu zu.
 - **Meldung anlegen:** Unter **Aktuelles** einen neuen Eintrag öffnen.
   Titel, Datum und Quelle (für eigene Meldungen z. B. `GHSE`) sind
   Pflichtfelder. Teaser, Text, Quellenlink und bis zu drei Abbildungen
@@ -694,12 +706,17 @@ manueller Schritt.
 ```
 .github/workflows/  deploy.yml (Pages-Pipeline: Hugo-Bau + Veröffentlichung)
                     deploy-ghse.yml (manueller Produktions-Upload nach All-Inkl)
+                    instagram-feed.yml (stündlicher Feed-Schnappschuss auf
+                    dem Branch instagram-feed)
+config/_default/    menus.yaml (Hauptmenü und Schnellzugriff)
+data/               hinweisleiste.yaml (Hinweis oberhalb der Navigation)
+                    instagram.yaml (Ersatzkarten und Feed-Adresse)
 content/            _index.md (Landingpage), schularten/, news/, downloads/
                     und 18 Einzelseiten im Wurzelverzeichnis (Service,
                     Schüler, Rechtliches, Mint, UNESCO)
 layouts/            baseof.html, home.html, 404.html
-  _partials/        header, footer, karte-schulart, karte-news, zeile-download,
-                    stilwahl (Theme-Umschalter), theme-button,
+  _partials/        header, footer, karte-schulart, karte-news, karte-instagram,
+                    zeile-download, stilwahl (Theme-Umschalter), theme-button,
                     schriften-klar, schriften-modern, schriften-design06,
                     schriften-kompass
   news/             section.html, page.html
@@ -708,7 +725,7 @@ layouts/            baseof.html, home.html, 404.html
 assets/css/         main.css (Neo), neo-ruhig.css, klar.css, funktional.css,
                     modern.css, lesebuch.css, design-06.css, kompass.css
                     – Hugo Pipes: minify + fingerprint
-assets/js/          nav.js, video.js, design.js – Hugo Pipes: minify + fingerprint
+assets/js/          nav.js, video.js, design.js, instagram.js – Hugo Pipes: minify + fingerprint
 assets/fonts/klar/  Roboto und Poppins für Klar
 assets/fonts/funktional/ Hanken Grotesk für Funktional
 assets/fonts/modern/ Familjen Grotesk für Modern
@@ -718,7 +735,7 @@ assets/fonts/kompass/ Sora und Figtree für Kompass
 assets/downloads/   Originaldateien (Hugo veröffentlicht sie unter /downloads/)
 static/             fonts/, bilder/, favicon.svg
 tools/              preview-server.py (Mess-Server: Keep-Alive + gzip wie GitHub Pages)
-                    instagram.py (neueste Instagram-Beiträge in _index.md holen)
+                    instagram-feed.py (Feed-Schnappschuss für den Branch erzeugen)
                     umzug-htaccess.py (Apache-Regeln für www.ghse.de erzeugen)
                     umzug-pruefen.py (Produktionsbau vor dem FTP-Upload prüfen)
                     umzug-pdf.sh (PDF der Umzugsanleitung erzeugen)
@@ -911,11 +928,12 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   Schriften und Dokumente (über 5.400 Ziele gesamt, keine Fehlschläge,
   einschließlich der Sprungziele der Download-Kategorien). Die über 60 externen Links prüft `qa/extlinkcheck.py` einzeln:
   keiner ist nachweisbar tot – darunter die 9 öffentlichen Nextcloud-
-  Terminkalender, 12 Instagram-Links (8 Accounts, 4 Beiträge), BewO,
+  Terminkalender, acht Instagram-Accounts, BewO,
   Moodle, OSM, WebUntis, die alte Nextcloud-Speicherfreigabe,
   Impressum/Datenschutz und die Berufsinformations-Beiträge. Zwei Domains
-  (`bauen-hat-zukunft.de`, `berufe-lexikon.de`) sperren die Messumgebung
-  und werden deshalb als „lebend, aber gesperrt" geführt; ein dritter Link,
+  (`bauen-hat-zukunft.de`, `berufe-lexikon.de`) und die
+  Meta-Datenschutzseite sperren die Messumgebung und werden deshalb als
+  „lebend, aber gesperrt" geführt; ein weiterer Link,
   `softatomos.com/kane/` (Projektseite von VplanTouch), zeigt ins Leere und
   steht deshalb als Klartext im Text, nicht als Link.
 * UI-Texte: Bei neuen Labels, Buttons, Überschriften und Alt-Texten den
@@ -945,7 +963,7 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   dokumentierten Gründen für 44c/79/77 gewaivert. `qa/layout.py` meldet
   0 Befunde (auch die Ankersprünge unter Sprungleiste und Kopf),
   `qa/reflow.py` 902 Kombinationen ohne Überlauf, `qa/themes.py`
-  8 × 5 × 5 ohne Befund, `qa/linkcheck.py` 6016 Ziele ohne Fehlschlag.
+  8 × 5 × 5 ohne Befund, `qa/linkcheck.py` 5973 Ziele ohne Fehlschlag.
   Lighthouse-Accessibility hell: 100; axe-core im Dunkelmodus: 0
   Verstöße auf Startseite, Downloads und TG-Detailseite.
 * Worttreue gegen die Vorlage: alle Seiten mit eigener Quelle werden Wort für
@@ -1156,21 +1174,19 @@ die Veröffentlichung bei All-Inkl startest du separat.
    (die Quellenangabe selbst bleibt als Klartext im Bildtext stehen). Vier
    tote Original-Links stehen jetzt als Klartext: der Kultusportal-Deeplink,
    zwei km-bw-Deeplinks und ein Twitter-Status; `qa/extlinkcheck.py` meldet
-   damit keine nachweisbar toten Ziele mehr (zwei Ziele sind nur
+   damit keine nachweisbar toten Ziele mehr (drei Ziele sind nur
    bot-gesperrt).
-4. **Kein Tracking (entschieden):** Kein Analytics, kein Consent-Modul —
-   ohne Tracking ist keine Einwilligung nötig; der Kopf bleibt dadurch
-   auch schneller. Falls die Schule später doch Analysen will, ist der
-   Punkt wieder offen.
-5. **Instagram-Feed ist ein Standbild:** Der Abschnitt zeigt vier konkrete
-   Beiträge mit lokalen Bildern statt eines Live-Feeds. Zum Auffrischen
-   dient `python3 tools/instagram.py` (neueste Beiträge holen, Bilder als
-   WebP ablegen, `insta_beitraege` in `_index.md` ersetzen; neue
-   Bildbeschreibungen ergänzt der Hinweis in Abschnitt 1). Beschluss: das
-   Skript bleibt der Weg — zu klären ist noch, wer es bei der GHSE
-   regelmäßig (z. B. monatlich) ausführt.
+4. **Kein Analytics:** Beim Aufruf der Website wird keine Verbindung zu
+   Instagram aufgebaut. Der Instagram-Bereich lädt einen statischen
+   Feed-Schnappschuss von GitHub, sobald er in Sichtweite kommt; die
+   Bilder sind in der Datei eingebettet.
+5. **Instagram-Feed:** Ein stündlicher GitHub-Actions-Job liest das
+   öffentliche Profil, erzeugt vier Karten mit eingebetteten WebP-Bildern
+   und veröffentlicht sie auf dem Branch `instagram-feed`. Die Website
+   baut dafür nicht neu. Fällt der Job aus, bleiben die zuletzt
+   veröffentlichten Karten stehen.
 6. **Bewusst nicht gebaut:** kein Taxonomie-/Blog-System, kein
-   Pagination-Layout, keine Social-Media-Einbettung, kein SVG-Sprite-Katalog
+   Pagination-Layout, kein SVG-Sprite-Katalog
    – die Ablöse braucht davon nichts; Erweiterungen sind über die
    Sammlungen in `.pages.yml` ohne Umbau möglich.
 7. **Deployment zur Ablöse (vorbereitet):** Die Seite läuft weiter auf

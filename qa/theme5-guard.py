@@ -11,13 +11,13 @@ Varianten brauchen dort je einen zusätzlichen `[[params.designs]]`-Block.
 Geprüft wird deshalb semantisch – alle Einträge außer `params.designs`
 müssen gleich bleiben, die ersten vier Designs müssen unverändert und in
 derselben Reihenfolge stehen, und danach dürfen nur `lesebuch`, `design-06`,
-`neo-ruhig` und `kompass` folgen.
+`neo-ruhig` und `kompass` folgen. Die Redaktion pflegt die Menüs inzwischen
+in `config/_default/menus.yaml`.
 
 Aufruf:
     python3 qa/theme5-guard.py            # prüfen
     python3 qa/theme5-guard.py --neu      # Schutzstand schreiben (nur vor Theme 5)
 """
-import copy
 import hashlib
 import json
 import subprocess
@@ -33,10 +33,18 @@ ZUSATZ_NACH_THEME5 = "design-06"
 ZUSATZ_NACH_DESIGN6 = "neo-ruhig"
 KOMPASS = "kompass"
 
-# Vom Auftraggeber freigegeben: deutscher 404-Titel in baseof.html und
-# der echte Zielpfad für die Menügruppe „Schüler“. Nur diese neuen Werte
-# sind zugelassen; jede weitere Änderung schlägt fehl.
-AUSNAHMEN = {"layouts/baseof.html": "ad77a9316aacff617680dd9603b4e7c3b27098a344e03e1dc70f9511e43e13b9"}
+# Freigegeben: 404-Titel, Instagram-Feed und die redaktionelle Kopfnavigation
+# mit Hinweisleiste.
+# Nur diese Hashes weichen vom ursprünglichen Schutzstand ab.
+AUSNAHMEN = {
+    "layouts/baseof.html": "a04be92df89e852f200b15a4bcb4f0a317091d170e282c44dd4739b38dbed439",
+    "layouts/_partials/header.html": "c84ffe1563fe738bb76396dc00cd30e70ffcb1f29f46c545a3cee9ee20a8d753",
+    "layouts/_partials/menue.html": "86a6fa73582e04da2e1eb374cc654e58f28a324d5484b73837bab42cb0b87b95",
+    "assets/css/main.css": "7303e23dfa9d6fa95cc4c2789509f685173566e61f3f4aca82c4f932513ce62c",
+    "content/_index.md": "83041af2cd03deb692e891631d2630e19648597b17ceb95ccb9666f31e5fa265",
+    "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
+    "layouts/home.html": "e3279722d56009b828a2e1cf36156643d81be8a3fa3fefc2d9ae46bb50f8ac61",
+}
 
 # Beim Umzug entfernt: vier versehentlich eingecheckte Hugo-Ausgaben unter
 # content/public/ (localhost-Sitemap/RSS, keine Inhalte).
@@ -83,12 +91,9 @@ def snapshot():
 
 
 def ohne_freigegebene_aenderungen(daten):
-    kopie = copy.deepcopy(ohne_designs(daten))
+    kopie = ohne_designs(daten)
     # Vom Auftraggeber freigegeben: Klar ist jetzt der Einstieg.
     kopie["params"]["design"] = "klar"
-    for eintrag in kopie.get("menus", {}).get("haupt", []):
-        if eintrag.get("identifier") == "schueler" and eintrag.get("pageRef") == "/smv":
-            eintrag.pop("pageRef", None)
     return kopie
 
 
@@ -112,6 +117,7 @@ def pruefen():
             fehler.append(f"geändert: {pfad}")
 
     alt = tomllib.loads(daten["hugo_toml"])
+    alt.pop("menus", None)  # Nach config/_default/menus.yaml verschoben.
     neu = tomllib.loads((BASIS / "hugo.toml").read_text(encoding="utf-8"))
     alt_designs = alt.get("params", {}).get("designs", [])
     neu_designs = neu.get("params", {}).get("designs", [])

@@ -1,4 +1,4 @@
-# Pages CMS: Die Feldnamen entsprechen dem Front Matter von Hugo.
+# Pages CMS: Die Feldnamen entsprechen den Inhalts- und Konfigurationsdateien von Hugo.
 settings:
   content:
     merge: true # Technische Felder wie type und nicht bearbeitete Daten erhalten.
@@ -59,8 +59,108 @@ components:
       - name: name
         label: Bildunterschrift (optional)
         type: string
+  redaktionslink:
+    label: Linkziel
+    type: string
+    pattern:
+      regex: '^(?:/(?!/)[^\\\s]*|https://[^\\\s]+|mailto:[^\\\s]+)$'
+      message: Gib einen Seitenpfad mit /, eine HTTPS-Adresse oder einen mailto-Link ein.
+  menuebezeichnung:
+    label: Beschriftung
+    type: string
+    required: true
+  menuereihenfolge:
+    label: Reihenfolge
+    description: Kleinere Zahlen erscheinen auf derselben Menüebene zuerst.
+    type: number
+    required: true
+    options: { step: 1 }
 
 content:
+  - name: hinweisleiste
+    label: Hinweisleiste
+    type: file
+    path: data/hinweisleiste.yaml
+    operations: false
+    fields:
+      - name: aktiv
+        label: Hinweis auf der Website anzeigen
+        description: Der Hinweis erscheint mit ausgefülltem Text über der Navigation auf allen Seiten.
+        type: boolean
+        default: false
+      - name: titel
+        label: Überschrift (optional)
+        type: string
+        options: { maxlength: 60 }
+      - name: text
+        label: Hinweistext
+        description: Ein kurzer Hinweis reicht. Einzelheiten kannst du verlinken.
+        type: text
+        options: { maxlength: 280 }
+      - name: url
+        component: redaktionslink
+        label: Linkziel (optional)
+        description: Zum Beispiel /#termine oder eine vollständige HTTPS-Adresse.
+      - name: linktext
+        label: Linkbeschriftung (optional)
+        description: Ohne eigene Beschriftung steht dort «Details zum Hinweis».
+        type: string
+        options: { maxlength: 45 }
+
+  - name: navigation
+    label: Navigation
+    type: file
+    path: config/_default/menus.yaml
+    operations: false
+    fields:
+      - name: haupt
+        label: Hauptmenü
+        description: Die sichtbare Reihenfolge legst du über die Zahlen im Feld «Reihenfolge» fest.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} ({identifier})"
+        fields:
+          - { name: name, component: menuebezeichnung }
+          - name: identifier
+            label: Menü-ID
+            description: Eindeutiger Kurzname, z. B. schule. Beim Ändern der Beschriftung bleibt die Menü-ID gleich.
+            type: string
+            required: true
+            pattern:
+              regex: '^[a-z][a-z0-9-]*$'
+              message: Beginne mit einem Kleinbuchstaben. Verwende Kleinbuchstaben, Zahlen und Bindestriche.
+          - name: parent
+            label: Unterordnen unter (Menü-ID)
+            description: Leer für einen Hauptpunkt. Für einen Unterpunkt gib die Menü-ID des übergeordneten Eintrags ein.
+            type: string
+            pattern: '^[a-z][a-z0-9-]*$'
+          - name: pageRef
+            label: Interne Seite
+            description: Seitenpfad, z. B. /anmeldeformulare. Für einen Sprung zu einem Abschnitt verwende stattdessen «Link oder Sprungziel».
+            type: string
+            pattern:
+              regex: '^/(?!/)[^?#\\\s]*$'
+              message: Gib einen Seitenpfad mit / und ohne # oder ? ein.
+          - name: url
+            component: redaktionslink
+            label: Link oder Sprungziel
+            description: Für einen externen Link oder z. B. /#termine. Bei einer Zwischenüberschrift im Untermenü bleiben beide Zielfelder leer.
+          - { name: weight, component: menuereihenfolge }
+      - name: schnell
+        label: Schnellzugriff
+        description: Links in der oberen Kopfleiste und im mobilen Menü.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - { name: name, component: menuebezeichnung }
+          - { name: url, component: redaktionslink, required: true }
+          - { name: weight, component: menuereihenfolge }
+
   - name: startseite
     label: Startseite
     type: file
@@ -157,27 +257,6 @@ content:
       - name: insta_text
         label: Instagram – Einleitung
         type: text
-      - name: insta_beitraege
-        label: Instagram-Beiträge
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{text}"
-        fields:
-          - name: bild
-            component: bilddatei
-            required: true
-          - name: bildAlt
-            label: Bildbeschreibung (Alt-Text)
-            type: string
-          - name: text
-            label: Bildunterschrift (Kurzfassung)
-            type: text
-          - name: url
-            label: Link zum Beitrag
-            type: string
-            required: true
       - name: insta_kanaele
         label: Weitere Instagram-Accounts
         type: object

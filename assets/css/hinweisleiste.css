@@ -1,0 +1,37 @@
+.hinweisleiste {
+  background: #f6dc56;
+  color: #222d71;
+}
+
+.hinweisleiste__innen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.5rem;
+  padding-block: 0.65rem;
+  line-height: 1.45;
+}
+
+.hinweisleiste__text {
+  flex: 1 1 30rem;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.hinweisleiste__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  max-width: 100%;
+  color: inherit;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hinweisleiste__link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

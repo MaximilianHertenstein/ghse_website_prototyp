@@ -57,11 +57,16 @@ def main():
         if not (basis / name).is_file():
             fehler.append(f"Pflichtdatei fehlt: {name}")
 
+    # Nur lokale Verweise auf den GitHub-Pages-Unterpfad sind ein Fehler.
+    # Die Feed-Adresse auf raw.githubusercontent.com enthält den
+    # Repository-Namen als Teil ihres Pfads und ist ausdrücklich erlaubt.
     verboten = [
         "localhost:1313",
         "127.0.0.1",
         "maximilianhertenstein.github.io",
-        "/ghse_website_prototyp/",
+        '="/ghse_website_prototyp/',
+        "='/ghse_website_prototyp/",
+        "url(/ghse_website_prototyp/",
         "http://www.ghse.de",
         "http://ghse.de",
     ]

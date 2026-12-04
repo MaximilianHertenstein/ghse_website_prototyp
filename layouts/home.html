@@ -63,6 +63,7 @@
 
 <section class="band band--papier" aria-labelledby="home-insta">
   <div class="container">
+    {{- $instagram := readFile "data/instagram.yaml" | transform.Unmarshal }}
     <div class="kopfzeile">
       <div>
         <h2 id="home-insta">Die GHSE bei Instagram</h2>
@@ -70,31 +71,15 @@
       <a class="btn btn--geist-blau" href="https://www.instagram.com/ghse_emmendingen/">ghse_emmendingen folgen</a>
     </div>
     <p class="band__einleitung">{{ .Params.insta_text }}</p>
-    <ul class="instaraster">
-
-      {{ range .Params.insta_beitraege }}
-      <li class="instabeitrag">
-        <a class="instabeitrag__link" href="{{ .url }}">
-          <figure class="instabeitrag__bild">
-            <img src="{{ .bild | strings.TrimPrefix "/" | relURL }}" alt="{{ .bildAlt }}" loading="lazy" decoding="async">
-            {{- if in .url "/reel/" }}
-            <span class="instabeitrag__plakette">
-              <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5 20 12 7 19.5z"/></svg>
-              <span class="verborgen">Video (Reel)</span>
-            </span>
-            {{- end }}
-          </figure>
-          <div class="instabeitrag__koerper">
-            <p class="meta"><span aria-hidden="true">@</span>ghse_emmendingen</p>
-            <p class="instabeitrag__text">{{ .text }}</p>
-            <span class="karte__aktion">Beitrag ansehen <span aria-hidden="true">↗</span></span>
-          </div>
-        </a>
-      </li>
-      {{ end }}
+    <ul class="instaraster" data-instagram-feed="{{ $instagram.feed_url }}">
+      {{- range $instagram.beitraege }}
+        {{ partial "karte-instagram.html" . }}
+      {{- end }}
     </ul>
-
-    <p class="hinweiszeile">Stand: Oktober 2026. Die Beiträge werden redaktionell aktualisiert, nicht automatisch nachgeladen.</p>
+    <p class="hinweiszeile" id="instagram-stand" aria-live="polite">Stand: {{ $instagram.stand }}. Die neuesten Beiträge werden automatisch geladen.</p>
+    <template id="instagram-kartenvorlage">
+      {{ partial "karte-instagram.html" (dict "video" true) }}
+    </template>
     <h3 class="konten__titel">Weitere Accounts</h3>
     <ul class="konten">
       {{ range .Params.insta_kanaele }}
@@ -103,6 +88,8 @@
     </ul>
   </div>
 </section>
+{{- $instaSkript := resources.Get "js/instagram.js" | minify | fingerprint }}
+<script src="{{ $instaSkript.RelPermalink }}" integrity="{{ $instaSkript.Data.Integrity }}" defer></script>
 
 {{- $meldungen := first 3 (sort (where site.RegularPages "Section" "news") "Date" "desc") -}}
 {{- with $meldungen }}

@@ -69,25 +69,7 @@ insta_kanaele:
     beschreibung: "Der Account der SMV"
     url: "https://www.instagram.com/ghse_smv/"
 
-# Vier aktuelle Beiträge des Schaccounts (Bilder lokal abgelegt, Text = Kurzfassung der Bildunterschrift)
-insta_beitraege:
-  - bild: "/bilder/insta-DfusS3QpuoH.webp"
-    bildAlt: "Großer Chor in rotem Licht auf der Bühne des Theater Freiburg, davor einzelne Darsteller; Text im Bild: „Du gehst mit deinem Musikkurs ins Theater Freiburg und plötzlich landest du mitten auf der Bühne.“"
-    text: "Was für ein bunter Abend im @theater_freiburg!"
-    url: "https://www.instagram.com/p/DfusS3QpuoH/"
-  - bild: "/bilder/insta-DfoqHnFEe11.webp"
-    bildAlt: "Vollbesetzter Hörsaal beim Studieninfotag, gesehen von hinten; blaue Grafik mit der Frage „Und nach dem Abi…?“"
-    text: "Und nach dem Abi?"
-    url: "https://www.instagram.com/p/DfoqHnFEe11/"
-  - bild: "/bilder/insta-DfbmFAsEegT.webp"
-    bildAlt: "Gesprächsrunde an einem Tisch in einem hellen Raum; ein Mann spricht, daneben das gelbe Zitat „Wir weigern uns, Feinde zu sein. Wir weigern uns zu hassen.“ von Daoud Nassar mit Friedenstaube."
-    text: "„Wir weigern uns, Feinde zu sein. Wir weigern uns zu hassen.“"
-    url: "https://www.instagram.com/p/DfbmFAsEegT/"
-  - bild: "/bilder/insta-DfVNAQWpR_F.webp"
-    bildAlt: "Gruppe Jugendlicher mit gelben Schutzhelmen in einem Waldstück; gelbe Grafik mit dem Text „Recap: Palästina-Austausch an den GHSE“."
-    text: "Was für eine unvergessliche Zeit!"
-    url: "https://www.instagram.com/p/DfVNAQWpR_F/"
-# Bilderbereich „Schüler/innen – Schulleben – Lehrer/innen"
+# Bilderbereich „Schüler/innen – Schulleben – Lehrer/innen“
 schulleben_text: "Alles, was rund um die GHSE passiert: Schulleben, Angebote für Schülerinnen und Schüler und die Seiten der Lehrer/innen."
 schulleben_url: "/schulleben/"
 schulleben_bilder:

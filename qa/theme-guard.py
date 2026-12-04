@@ -18,9 +18,18 @@ from pathlib import Path
 BASIS = Path(__file__).resolve().parent.parent
 BASELINE = Path(__file__).resolve().parent / "theme-baseline.json"
 
-# Vom Auftraggeber freigegeben: deutscher 404-Titel in baseof.html.
-# Nur dieser neue Hash ist zugelassen; jede weitere Änderung schlägt fehl.
-AUSNAHMEN = {"layouts/baseof.html": "ad77a9316aacff617680dd9603b4e7c3b27098a344e03e1dc70f9511e43e13b9"}
+# Freigegeben: 404-Titel, Instagram-Feed und die redaktionelle Kopfnavigation
+# mit Hinweisleiste.
+# Nur diese Hashes weichen vom ursprünglichen Schutzstand ab.
+AUSNAHMEN = {
+    "layouts/baseof.html": "a04be92df89e852f200b15a4bcb4f0a317091d170e282c44dd4739b38dbed439",
+    "layouts/_partials/header.html": "c84ffe1563fe738bb76396dc00cd30e70ffcb1f29f46c545a3cee9ee20a8d753",
+    "layouts/_partials/menue.html": "86a6fa73582e04da2e1eb374cc654e58f28a324d5484b73837bab42cb0b87b95",
+    "assets/css/main.css": "7303e23dfa9d6fa95cc4c2789509f685173566e61f3f4aca82c4f932513ce62c",
+    "content/_index.md": "83041af2cd03deb692e891631d2630e19648597b17ceb95ccb9666f31e5fa265",
+    "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
+    "layouts/home.html": "e3279722d56009b828a2e1cf36156643d81be8a3fa3fefc2d9ae46bb50f8ac61",
+}
 
 # Beim Umzug entfernt: vier versehentlich eingecheckte Hugo-Ausgaben unter
 # content/public/ (localhost-Sitemap/RSS, keine Inhalte). Die Dateien werden

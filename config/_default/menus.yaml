@@ -1,0 +1,314 @@
+# In Pages CMS unter «Navigation» bearbeitbar. Die Reihenfolge gilt je Menüebene.
+haupt:
+  - identifier: schule
+    name: Unsere Schule
+    pageRef: /unsere-schule
+    weight: 10
+  # Unterpunkte ohne Ziel dienen als Zwischenüberschriften.
+  - identifier: schule-ueber
+    parent: schule
+    name: Über uns
+    weight: 11
+  - identifier: die-ghse
+    parent: schule-ueber
+    name: Die GHSE
+    pageRef: /die-ghse
+    weight: 12
+  - identifier: leitbild
+    parent: schule-ueber
+    name: Leitbild
+    url: /unsere-schule/#unser-leitbild
+    weight: 13
+  - identifier: schulleitung
+    parent: schule-ueber
+    name: Schulleitungsteam
+    url: /unsere-schule/#schulleitung
+    weight: 14
+  - identifier: foerderverein
+    parent: schule-ueber
+    name: Förderverein
+    pageRef: /foerderverein
+    weight: 15
+  - identifier: organigramm
+    parent: schule-ueber
+    name: Organigramm
+    url: /unsere-schule/#organisation-der-schule
+    weight: 16
+  - identifier: anfahrt
+    parent: schule-ueber
+    name: Anfahrt
+    pageRef: /anfahrt
+    weight: 17
+  - identifier: impressum
+    parent: schule-ueber
+    name: Impressum und Datenschutz
+    pageRef: /impressum
+    weight: 18
+  - identifier: schulleben
+    parent: schule-ueber
+    name: Schülerinnen, Schulleben, Lehrerinnen
+    pageRef: /schulleben
+    weight: 19
+  - identifier: presse
+    parent: schule-ueber
+    name: Presse
+    pageRef: /news
+    weight: 20
+  - identifier: schule-orga
+    parent: schule
+    name: Organisatorisches
+    weight: 21
+  - identifier: kalender
+    parent: schule-orga
+    name: Kalender
+    url: /#termine
+    weight: 22
+  - identifier: fachgruppen
+    parent: schule-orga
+    name: Fachgruppen
+    pageRef: /fachgruppen
+    weight: 23
+  - identifier: sekretariat
+    parent: schule-orga
+    name: Sekretariat
+    url: /unsere-schule/#sekretariat
+    weight: 24
+  - identifier: termine-bloecke
+    parent: schule-orga
+    name: Termine und Blockpläne
+    url: /downloads/#dl-termine--blockpläne
+    weight: 25
+  - identifier: praktikum
+    parent: schule-orga
+    name: Praktikum für Studierende
+    pageRef: /praktikum-fuer-studierende
+    weight: 26
+
+  - identifier: schularten
+    name: Schularten
+    pageRef: /schularten
+    weight: 30
+  - identifier: schularten-teilzeit
+    parent: schularten
+    name: Teilzeitschularten
+    weight: 31
+  - identifier: berufsschule
+    parent: schularten-teilzeit
+    name: Berufsschule
+    pageRef: /schularten/berufsschule
+    weight: 32
+  - identifier: pflege
+    parent: schularten-teilzeit
+    name: Pflege
+    pageRef: /schularten/pflege
+    weight: 33
+  - identifier: schularten-vollzeit
+    parent: schularten
+    name: Vollzeitschularten
+    weight: 34
+  - identifier: tg
+    parent: schularten-vollzeit
+    name: Technisches Gymnasium
+    pageRef: /schularten/technisches-gymnasium
+    weight: 35
+  - identifier: sogy
+    parent: schularten-vollzeit
+    name: Sozialwissenschaftliches Gymnasium
+    pageRef: /schularten/sozialwissenschaftliches-gymnasium
+    weight: 36
+  - identifier: ita
+    parent: schularten-vollzeit
+    name: 2-jähriges Berufskolleg für Informationstechnische Assistenten
+    pageRef: /schularten/berufskolleg-informationstechnische-assistenten
+    weight: 37
+  - identifier: bfs2
+    parent: schularten-vollzeit
+    name: 2-jährige Berufsfachschulen
+    pageRef: /schularten/zweijahrige-berufsfachschulen
+    weight: 38
+  - identifier: bfs1
+    parent: schularten-vollzeit
+    name: 1-jährige Berufsfachschulen
+    pageRef: /schularten/einjahrige-berufsfachschulen
+    weight: 39
+  - identifier: bv
+    parent: schularten-vollzeit
+    name: Berufsvorbereitung
+    pageRef: /schularten/berufsvorbereitende-schularten
+    weight: 40
+
+  - identifier: schueler
+    name: Schüler
+    pageRef: /smv
+    weight: 50
+  - identifier: smv
+    parent: schueler
+    name: SMV
+    pageRef: /smv
+    weight: 51
+  - identifier: schulsanitaet
+    parent: schueler
+    name: Schulsanitätsdienst
+    pageRef: /schulsanitaetsdienst
+    weight: 52
+  - identifier: vertretungsplan
+    parent: schueler
+    name: Vertretungsplan
+    pageRef: /vertretungsplan
+    weight: 53
+  - identifier: beratung
+    parent: schueler
+    name: Beratungssystem
+    pageRef: /beratungssystem
+    weight: 54
+  - identifier: schulsozialarbeit
+    parent: schueler
+    name: Schulsozialarbeit
+    pageRef: /schulsozialarbeit
+    weight: 55
+  - identifier: saferspace
+    parent: schueler
+    name: Safer Space
+    pageRef: /saferspace
+    weight: 56
+  - identifier: avdual
+    parent: schueler
+    name: AV-Dual Begleitung
+    pageRef: /av-dual-begleitung
+    weight: 57
+  - identifier: moodle
+    parent: schueler
+    name: Moodle
+    url: https://04102015300.moodle.bw.schule/
+    weight: 58
+  - identifier: nextcloud
+    parent: schueler
+    name: Nextcloud
+    pageRef: /nextcloud
+    weight: 59
+  - identifier: besserghse
+    parent: schueler
+    name: besser@ghse
+    pageRef: /besser-ghse
+    weight: 60
+  - identifier: oberstufe
+    parent: schueler
+    name: Oberstufeninformationen
+    pageRef: /oberstufeninformationen
+    weight: 61
+  - identifier: berufsinformation
+    parent: schueler
+    name: Berufsinformation
+    pageRef: /berufsinformation
+    weight: 62
+  - identifier: studienfahrten
+    parent: schueler
+    name: Studienfahrten
+    pageRef: /studienfahrten
+    weight: 63
+
+  - identifier: unesco
+    name: UNESCO
+    pageRef: /unesco
+    weight: 70
+  - identifier: unesco-aktivitaeten
+    parent: unesco
+    name: Unesco Aktivitäten
+    pageRef: /unesco-aktivitaeten
+    weight: 71
+  - identifier: unesco-projektschule
+    parent: unesco
+    name: Was heißt UNESCO Projektschule?
+    url: /unesco
+    weight: 72
+  - identifier: schulbienen
+    parent: unesco
+    name: Schulbienen
+    pageRef: /schulbienen
+    weight: 73
+
+  - identifier: downloads
+    name: Downloads
+    pageRef: /downloads
+    weight: 80
+  - identifier: dl-flyer
+    parent: downloads
+    name: Flyer
+    url: /downloads/#dl-flyer--schularten
+    weight: 81
+  - identifier: dl-ipad
+    parent: downloads
+    name: iPad-Leihe
+    url: /downloads/#dl-formulare--hausordnung
+    weight: 82
+  - identifier: dl-termine
+    parent: downloads
+    name: Termine und Blockpläne
+    url: /downloads/#dl-termine--blockpläne
+    weight: 83
+  - identifier: dl-hausordnung
+    parent: downloads
+    name: Hausordnung
+    url: /downloads/#dl-formulare--hausordnung
+    weight: 84
+  - identifier: dl-oberstufe
+    parent: downloads
+    name: Oberstufeninformationen
+    url: /downloads/#dl-oberstufe--abitur
+    weight: 85
+  - identifier: dl-projekte
+    parent: downloads
+    name: Projekte/Software
+    pageRef: /projekte-und-software
+    weight: 86
+  - identifier: dl-studienfahrten
+    parent: downloads
+    name: Studienfahrten
+    pageRef: /studienfahrten
+    weight: 87
+
+  - identifier: anmeldung
+    name: Anmeldung
+    pageRef: /anmeldeformulare
+    weight: 90
+  - identifier: anmeldung-bewo
+    parent: anmeldung
+    name: für Berufliches Gymnasium, BK und 2BF (BewO)
+    pageRef: /bewo
+    weight: 91
+  - identifier: anmeldung-sonst
+    parent: anmeldung
+    name: für alle anderen Schularten
+    pageRef: /anmeldeformulare
+    weight: 92
+  - identifier: anmeldung-infoveranstaltung
+    parent: anmeldung
+    name: Infoveranstaltung
+    pageRef: /infoveranstaltung
+    weight: 93
+
+  - identifier: mint
+    name: MINT
+    pageRef: /mint
+    weight: 100
+  - identifier: erasmus
+    name: Erasmus+
+    pageRef: /erasmus
+    weight: 110
+
+schnell:
+  - name: Shop
+    url: https://ghse.fan12.de/
+    weight: 35
+  - name: Krankmelden
+    url: https://ghse.webuntis.com/WebUntis/?school=ghse
+    weight: 10
+  - name: Stundenplan
+    url: https://ghse.webuntis.com/WebUntis/?school=ghse
+    weight: 15
+  - name: Mail
+    url: mailto:poststelle@ghse.de
+    weight: 20
+  - name: Anfahrt
+    url: https://www.openstreetmap.org/directions?route=%3B48.11568%2C7.86042
+    weight: 30

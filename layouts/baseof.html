@@ -1,3 +1,6 @@
+{{- $hinweis := readFile "data/hinweisleiste.yaml" | transform.Unmarshal -}}
+{{- $hinweistext := strings.TrimSpace ($hinweis.text | default "") -}}
+{{- $zeigeHinweis := and $hinweis.aktiv $hinweistext -}}
 <!doctype html>
 <html lang="de">
 <head>
@@ -95,10 +98,26 @@
   <link rel="stylesheet" href="{{ $designCss.RelPermalink }}" integrity="{{ $designCss.Data.Integrity }}" data-design-css="{{ $design.id }}">
   {{- end }}
   {{- end }}
+  {{- if $zeigeHinweis }}
+    {{- $hinweisCss := resources.Get "css/hinweisleiste.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $hinweisCss.RelPermalink }}" integrity="{{ $hinweisCss.Data.Integrity }}">
+  {{- end }}
   {{ partial "jsonld.html" . }}
 </head>
 <body>
   <a class="sprungmarke" href="#inhalt">Direkt zum Inhalt</a>
+  {{- if $zeigeHinweis }}
+  <aside class="hinweisleiste" aria-label="Aktueller Hinweis">
+    <div class="container hinweisleiste__innen">
+      <p class="hinweisleiste__text">{{ with $hinweis.titel }}<strong>{{ . }}</strong> {{ end }}{{ $hinweistext }}</p>
+      {{- with $hinweis.url }}
+        {{- $ziel := . }}
+        {{- if hasPrefix $ziel "/" }}{{ $ziel = strings.TrimPrefix "/" $ziel | relURL }}{{ end }}
+        <a class="hinweisleiste__link" href="{{ $ziel }}">{{ $hinweis.linktext | default "Details zum Hinweis" }}</a>
+      {{- end }}
+    </div>
+  </aside>
+  {{- end }}
   {{ partial "header.html" . }}
   <main id="inhalt">
     {{ block "inhalt" . }}{{ end }}

@@ -263,7 +263,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 h2[id^="dl-"] {
-  scroll-margin-top: calc(var(--kopfhoehe) + 10rem);
+  scroll-margin-top: calc(var(--kopfhoehe) + 11.5rem);
 }
 
 @media (max-width: 640px) {
@@ -690,6 +690,7 @@ h2[id^="dl-"] {
 
 .leiste__schnell {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.25rem;
 }
 
@@ -887,6 +888,21 @@ h2[id^="dl-"] {
 }
 
 @media (min-width: 1200px) {
+  .kopf__ende,
+  .menue,
+  .menue > ul {
+    min-width: 0;
+  }
+  .menue > ul {
+    flex-wrap: wrap;
+  }
+  .menue > ul > li {
+    max-width: 100%;
+  }
+  .menue > ul > li > a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
   .menue__gruppe {
     position: relative;
   }

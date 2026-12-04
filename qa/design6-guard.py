@@ -4,18 +4,16 @@
 Der Schutzstand wurde nach den vom Auftraggeber freigegebenen
 Bestands-Fixes (deutscher 404-Titel, echter Zielpfad der Menügruppe
 „Schüler“) und der Lesebuch-Kopfleiste aus dem Arbeitsbaum erzeugt
-(`--neu`) und wird danach nur noch geprüft. Für den später freigegebenen
-Wechsel von Lesebuch auf Public Sans ohne Serifenschrift stehen die drei
-betroffenen Dateien als feste Ausnahmen im Code. Er umfasst jede Datei unter `assets/`, `layouts/`, `content/` und
-`static/` – also auch die CSS-Dateien, Schriften, Vorschaubilder, alle fünf
-bestehenden Designs und die Design-6-Dateien.
+(`--neu`) und wird danach nur noch geprüft. Er umfasst jede Datei unter
+`assets/`, `layouts/`, `content/` und `static/`. Später freigegebene
+Änderungen sind als feste Ausnahmen eingetragen.
 
 `hugo.toml` ist nicht byte-gleich geschützt: Design 6, Neo Ruhig und
 Kompass brauchen dort je einen zusätzlichen `[[params.designs]]`-Block.
 Geprüft wird deshalb semantisch – alle Einträge außer `params.designs`
 müssen gleich bleiben, die bestehenden Designs müssen unverändert und in
 derselben Reihenfolge stehen, und danach dürfen `neo-ruhig` und `kompass`
-folgen. Der Aufruf vor der Implementierung akzeptiert auch noch fünf Designs.
+folgen. Die Redaktion pflegt die Menüs in `config/_default/menus.yaml`.
 
 Aufruf:
     python3 qa/design6-guard.py            # prüfen
@@ -36,12 +34,20 @@ ZUSATZ_NACH_DESIGN6 = "neo-ruhig"
 KOMPASS = "kompass"
 ERWARTETE_DESIGNS = ["neobrutalismus", "klar", "funktional", "modern", "lesebuch"]
 
-# Vom Auftraggeber freigegeben: Lesebuch verwendet keine Serifenschrift mehr.
-# Nur diese drei Dateien dürfen gegenüber dem Schutzstand abweichen.
+# Freigegeben: Lesebuch mit Public Sans, Instagram-Feed und die redaktionelle
+# Kopfnavigation mit Hinweisleiste.
+# Nur diese Hashes weichen vom ursprünglichen Schutzstand ab.
 AUSNAHMEN = {
     "assets/css/lesebuch.css": "a7a8cf01ed5e2d478eee31a8b47d1dddd3ad1e721f51d7cfd6e322fdb3aa2109",
     "layouts/_partials/schriften-lesebuch.html": "cc36d16502822e45ab6e1469a080022d72350c257ea25dfb05a0b8eecd440958",
     "static/bilder/themes/lesebuch.webp": "a6fb5c6aabba59c9152466bf67d4d51354b9db28c420b06cf485c3942db5efbb",
+    "assets/css/main.css": "7303e23dfa9d6fa95cc4c2789509f685173566e61f3f4aca82c4f932513ce62c",
+    "content/_index.md": "83041af2cd03deb692e891631d2630e19648597b17ceb95ccb9666f31e5fa265",
+    "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
+    "layouts/home.html": "e3279722d56009b828a2e1cf36156643d81be8a3fa3fefc2d9ae46bb50f8ac61",
+    "layouts/baseof.html": "a04be92df89e852f200b15a4bcb4f0a317091d170e282c44dd4739b38dbed439",
+    "layouts/_partials/header.html": "c84ffe1563fe738bb76396dc00cd30e70ffcb1f29f46c545a3cee9ee20a8d753",
+    "layouts/_partials/menue.html": "86a6fa73582e04da2e1eb374cc654e58f28a324d5484b73837bab42cb0b87b95",
 }
 
 # Beim Umzug entfernt: vier versehentlich eingecheckte Hugo-Ausgaben unter
@@ -107,6 +113,7 @@ def pruefen():
             fehler.append(f"geändert: {pfad}")
 
     alt = tomllib.loads(daten["hugo_toml"])
+    alt.pop("menus", None)  # Nach config/_default/menus.yaml verschoben.
     neu = tomllib.loads((BASIS / "hugo.toml").read_text(encoding="utf-8"))
     alt_designs = alt.get("params", {}).get("designs", [])
     neu_designs = neu.get("params", {}).get("designs", [])

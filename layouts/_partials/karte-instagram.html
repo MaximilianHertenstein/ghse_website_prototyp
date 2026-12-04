@@ -1,0 +1,18 @@
+<li class="instabeitrag">
+  <a class="instabeitrag__link"{{ with .url }} href="{{ . }}"{{ end }}>
+    <figure class="instabeitrag__bild">
+      <img{{ with .bild }} src="{{ . | strings.TrimPrefix "/" | relURL }}"{{ end }} alt="{{ .bildAlt | default "Instagram-Beitrag von @ghse_emmendingen" }}" loading="lazy" decoding="async">
+      {{- if or .video (and .url (in .url "/reel/")) }}
+      <span class="instabeitrag__plakette">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5 20 12 7 19.5z"/></svg>
+        <span class="verborgen">Video</span>
+      </span>
+      {{- end }}
+    </figure>
+    <div class="instabeitrag__koerper">
+      <p class="meta"><span aria-hidden="true">@</span>ghse_emmendingen</p>
+      <p class="instabeitrag__text">{{ .text }}</p>
+      <span class="karte__aktion">Beitrag ansehen <span aria-hidden="true">↗</span></span>
+    </div>
+  </a>
+</li>
