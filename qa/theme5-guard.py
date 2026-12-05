@@ -43,7 +43,7 @@ AUSNAHMEN = {
     "assets/css/main.css": "7303e23dfa9d6fa95cc4c2789509f685173566e61f3f4aca82c4f932513ce62c",
     "content/_index.md": "83041af2cd03deb692e891631d2630e19648597b17ceb95ccb9666f31e5fa265",
     "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
-    "layouts/home.html": "7c275ec77cc21493546f2170644031a467d31c4e7b17004e7fbff20687f2b935",
+    "layouts/home.html": "ef71a571ecfcc59dcebb6a68ff5e5e6137e0c8347dc12540594965ecc16320f6",
     # Downloads in den Schularten verweisen jetzt über CMS-Referenzpfade.
     "content/schularten/berufskolleg-informationstechnische-assistenten.md": "0073cd880cb65dafb3f14b5f9c4740b92e8739b2721f4a23915f4b508b5bcb8b",
     "content/schularten/berufsschule.md": "fd727129dbd8de86d269d50506d3901f837d9dfe8aed8429d8cf2a4d630484c2",

@@ -353,7 +353,7 @@ content:
     operations:
       rename: false
     view:
-      fields: [title, date, publishDate, quelle, draft]
+      fields: [title, date, publishDate, featured, quelle, draft]
       search: [title, quelle, teaser]
       sort: [date, title]
       default: { sort: date, order: desc }
@@ -374,6 +374,11 @@ content:
         default: ""
         options:
           format: yyyy-MM-dd
+      - name: featured
+        label: Auf der Startseite hervorheben
+        description: Hervorgehobene Meldungen erscheinen zuerst auf der Startseite, unabhängig vom Datum.
+        type: boolean
+        default: false
       - name: quelle
         label: Quelle (z. B. GHSE oder Zeitung)
         type: string

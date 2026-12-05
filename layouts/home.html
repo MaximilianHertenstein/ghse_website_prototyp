@@ -94,7 +94,23 @@
 {{- $instaSkript := resources.Get "js/instagram.js" | minify | fingerprint }}
 <script src="{{ $instaSkript.RelPermalink }}" integrity="{{ $instaSkript.Data.Integrity }}" defer></script>
 
-{{- $meldungen := first 3 (sort (where site.RegularPages "Section" "news") "Date" "desc") -}}
+{{- $alle := sort (where site.RegularPages "Section" "news") "Date" "desc" -}}
+{{- $hervorgehoben := slice -}}
+{{- $rest := slice -}}
+{{- range $alle -}}
+  {{- if .Params.featured -}}
+    {{- $hervorgehoben = $hervorgehoben | append . -}}
+  {{- else -}}
+    {{- $rest = $rest | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $meldungen := $hervorgehoben -}}
+{{- range $rest -}}
+  {{- if lt (len $meldungen) 3 -}}
+    {{- $meldungen = $meldungen | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $meldungen = first 3 $meldungen -}}
 {{- with $meldungen }}
 
 <section class="band band--papier" aria-labelledby="home-news">
