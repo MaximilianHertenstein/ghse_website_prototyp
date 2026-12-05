@@ -44,7 +44,7 @@ AUSNAHMEN = {
     "assets/css/main.css": "7303e23dfa9d6fa95cc4c2789509f685173566e61f3f4aca82c4f932513ce62c",
     "content/_index.md": "83041af2cd03deb692e891631d2630e19648597b17ceb95ccb9666f31e5fa265",
     "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
-    "layouts/home.html": "e3279722d56009b828a2e1cf36156643d81be8a3fa3fefc2d9ae46bb50f8ac61",
+    "layouts/home.html": "7c275ec77cc21493546f2170644031a467d31c4e7b17004e7fbff20687f2b935",
     "layouts/baseof.html": "fe6c96629daac1313f07088bff1c05875a3fecdd35a69052aa445ced2eec8bf5",
     "layouts/_partials/header.html": "c84ffe1563fe738bb76396dc00cd30e70ffcb1f29f46c545a3cee9ee20a8d753",
     "layouts/_partials/menue.html": "86a6fa73582e04da2e1eb374cc654e58f28a324d5484b73837bab42cb0b87b95",

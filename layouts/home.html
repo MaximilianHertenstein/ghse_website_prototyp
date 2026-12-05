@@ -1,4 +1,5 @@
 {{ define "inhalt" }}
+{{- $heute := now.Format "2006-01-02" -}}
 <section class="hero" aria-labelledby="hero-titel">
   <div class="container hero__innen">
     <div class="hero__text">
@@ -8,6 +9,7 @@
 
       {{- with .Params.naechster_termin }}
         {{- if and .titel .datum .url }}
+          {{- if ge ((time.AsTime .datum).Format "2006-01-02") $heute }}
           <a class="hero__ticket" href="{{ .url }}">
             <span class="hero__ticket-datum"><time datetime="{{ .datum }}">{{ .datum | time.Format "02.01.2006" }}</time></span>
             <span class="hero__ticket-text">
@@ -15,6 +17,7 @@
               <span class="hero__ticket-titel">{{ .titel }}{{ with .ort }} <span aria-hidden="true">·</span> {{ . }}{{ end }}</span>
             </span>
           </a>
+          {{- end }}
         {{- end }}
       {{- end }}
       {{- /* Die Abschluss-Chips sehen wie Knöpfe aus – also verlinken sie auf

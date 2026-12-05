@@ -216,7 +216,7 @@ content:
         required: true
       - name: naechster_termin
         label: Nächster Termin im Kopfbereich (optional)
-        description: Der Termin erscheint, sobald Bezeichnung, Datum und Link ausgefüllt sind.
+        description: Der Termin erscheint, sobald Bezeichnung, Datum und Link ausgefüllt sind, und verschwindet nach seinem Datum automatisch.
         type: object
         fields:
           - name: titel
@@ -353,7 +353,7 @@ content:
     operations:
       rename: false
     view:
-      fields: [title, date, quelle, draft]
+      fields: [title, date, publishDate, quelle, draft]
       search: [title, quelle, teaser]
       sort: [date, title]
       default: { sort: date, order: desc }
@@ -362,8 +362,16 @@ content:
         component: seitentitel
       - name: date
         label: Datum
+        description: Datum der Meldung; bestimmt die Reihenfolge in der Liste. Ein zukünftiges Datum hält die Meldung ebenfalls zurück.
         type: date
         required: true
+        options:
+          format: yyyy-MM-dd
+      - name: publishDate
+        label: Veröffentlichen am (optional)
+        description: Frühester Veröffentlichungszeitpunkt. Leer lassen für sofort; zukünftige Meldungen erscheinen beim täglichen Bau.
+        type: date
+        default: ""
         options:
           format: yyyy-MM-dd
       - name: quelle
