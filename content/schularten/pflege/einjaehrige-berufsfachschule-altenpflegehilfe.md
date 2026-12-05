@@ -1,7 +1,6 @@
 ---
 title: "Einjährige Berufsfachschule Altenpflegehilfe (1BFAH)"
 description: "Die einjährige Berufsfachschule Altenpflegehilfe an den GHSE Emmendingen: 850 Stunden Praxis in der Altenpflege, 720 Stunden Unterricht, Hauptschulabschluss und Sprachniveau B1."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 karte: "nein"   # Untertafel der Pflege: eigene Seite, keine Karte auf der Übersicht
 bild: "/bilder/pflege-1bfah.webp"

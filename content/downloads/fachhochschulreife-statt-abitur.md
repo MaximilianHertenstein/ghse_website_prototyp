@@ -4,6 +4,4 @@ beschreibung: "Fachhochschulreifeverordnung Gymnasien (FHSRGymVO) vom 17. Mai 20
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/fachhochschulreife-statt-abitur.pdf"
 weight: 130
-build:
-  render: never
 ---

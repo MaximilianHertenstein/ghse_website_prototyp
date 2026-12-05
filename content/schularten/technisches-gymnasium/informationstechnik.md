@@ -1,7 +1,6 @@
 ---
 title: "TG Informationstechnik"
 description: "Das Profil Informationstechnik am Technischen Gymnasium der GHSE Emmendingen: informationstechnisches Grundlagenwissen und die Allgemeine Hochschulreife."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel des TG: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/tg-it-11.webp"

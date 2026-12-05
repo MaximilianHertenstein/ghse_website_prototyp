@@ -4,7 +4,7 @@
    Dropdowns und Inhalte. Das Aussehen ist eine Modernisierung des bestehenden
    GHSE-Auftritts: Marineblau, GHSE-Blau, Gelb und Orange, weiße Karten auf
    hellem Blau, Familjen Grotesk, weiche Schatten.
-   Beschreibung, Regeln und QA-Checkliste: modern-DESIGN.md.
+   Beschreibung und Regeln: DESIGN.md.
 
    Technik: Die Datei wird auf jeder Seite mitgeladen und wirkt nur unter
    :root[data-design="modern"]; die Wahl trifft der Umschalter (design.js,

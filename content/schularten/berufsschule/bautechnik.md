@@ -1,7 +1,6 @@
 ---
 title: "Bautechnik"
 description: "Ausbildungsberufe im Bereich der Bautechnik an der Berufsschule der GHSE Emmendingen: Maurer, Betonbauer, Zimmerer, Stukkateur, Fliesen-, Platten- und Mosaikleger, Straßenbauer, Estrichleger sowie Wärme-, Kälte- und Schallschutzisolierer."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 kurz: "Die Ausbildung in der Schule erfolgt im Blockunterricht; unterrichtet wird bei uns nur im 1. Lehrjahr."
 bild: "/bilder/bsb-bsrollierendbau.webp"

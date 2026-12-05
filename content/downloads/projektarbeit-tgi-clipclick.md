@@ -4,6 +4,4 @@ beschreibung: "ClipClick, das Stop-Motion-Animationsfilmstudio als Projektarbeit
 kategorie: "Projekte & Software"
 datei: "/downloads/projektarbeit-tgi-clipclick.zip"
 weight: 10
-build:
-  render: never
 ---

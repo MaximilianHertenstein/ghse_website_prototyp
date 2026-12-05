@@ -4,7 +4,7 @@
    Dropdowns und Inhalte. Das Aussehen folgt einem konsequenten funktionalen
    Minimalismus: Weiß, Schwarz, Hanken Grotesk, GHSE-Logofarben nur als Akzent,
    keine Schatten und keine Rundungen.
-   Beschreibung, Regeln und QA-Checkliste: funktional-DESIGN.md.
+   Beschreibung und Regeln: DESIGN.md.
 
    Technik: Die Datei wird auf jeder Seite mitgeladen und wirkt nur unter
    :root[data-design="funktional"]; die Wahl trifft der Umschalter (design.js,

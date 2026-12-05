@@ -4,6 +4,4 @@ beschreibung: "Eckdaten und Schritte des Bewerbungsverfahrens Online (BewO) im J
 kategorie: "Formulare & Hausordnung"
 datei: "/downloads/ablaufplan-bewo.pdf"
 weight: 20
-build:
-  render: never
 ---

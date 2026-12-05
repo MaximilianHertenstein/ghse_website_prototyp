@@ -6,7 +6,7 @@ Die Variante erbt Neo Ruhig und ändert nur den Hero:
   - jeder Selektor beginnt mit :root[data-design="neo-ruhig-blau"]
   - keine Drehung, keine Neigung, keine Fremdreferenz
   - der Hero steht auf GHSE-Blau, die Schrift auf Weiß
-  - hugo.toml registriert die Variante und ihre CSS-Datei
+  - Konfiguration registriert die Variante und ihre CSS-Datei
 
 Aufruf:  python3 qa/neo-ruhig-blau-isolation.py
 Exit 1 bei jedem Befund.
@@ -18,6 +18,7 @@ from pathlib import Path
 BASIS = Path(__file__).resolve().parent.parent
 CSS = BASIS / "assets/css/neo-ruhig-blau.css"
 HUGO = BASIS / "hugo.toml"
+PARAMS = BASIS / "config/_default/params.toml"
 PRAEFIX = ':root[data-design="neo-ruhig-blau"]'
 
 
@@ -57,14 +58,14 @@ def main():
     if "transform: none" not in text:
         fehler.append("Begradigung der Neo-Flächen fehlt")
 
-    if not HUGO.exists():
-        fehler.append("hugo.toml fehlt")
+    if not HUGO.exists() or not PARAMS.exists():
+        fehler.append("Konfiguration (hugo.toml/params.toml) fehlt")
     else:
-        ht = HUGO.read_text(encoding="utf-8")
+        ht = HUGO.read_text(encoding="utf-8") + PARAMS.read_text(encoding="utf-8")
         if 'id = "neo-ruhig-blau"' not in ht:
-            fehler.append("hugo.toml registriert neo-ruhig-blau nicht")
+            fehler.append("Konfiguration registriert neo-ruhig-blau nicht")
         if 'css = "css/neo-ruhig-blau.css"' not in ht:
-            fehler.append("hugo.toml verweist nicht auf neo-ruhig-blau.css")
+            fehler.append("Konfiguration verweist nicht auf neo-ruhig-blau.css")
 
     regeln_anzahl = len(regeln(text))
     print(f"Neo-Ruhig-Blau-Isolation: {regeln_anzahl} Regeln geprüft")

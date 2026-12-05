@@ -1,7 +1,6 @@
 ---
 title: "Sozialwissenschaftliches Gymnasium (SG)"
 description: "Das Sozialwissenschaftliche Gymnasium der GHSE Emmendingen als Berufliches Gymnasium: allgemeine Hochschulreife in der dreijährigen Aufbauform, als sechsjährige Variante ab Klasse 8 und als dreijährige Variante mit Profilfach Pädagogik und Psychologie."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 kurz: "Berufliches Gymnasium im Profil Soziales, Gesundheit und Pädagogik – allgemeine Hochschulreife in drei oder sechs Jahren."
 abschluss: "Allgemeine Hochschulreife (Abitur), bundesweit anerkannt"

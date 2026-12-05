@@ -4,6 +4,4 @@ beschreibung: "Schritt-für-Schritt-Anleitung zur Einrichtung der iPad-Leihgerä
 kategorie: "Formulare & Hausordnung"
 datei: "/downloads/ipad-leihgeraete-einrichtung.pdf"
 weight: 40
-build:
-  render: never
 ---

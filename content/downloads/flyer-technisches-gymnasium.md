@@ -4,6 +4,4 @@ beschreibung: "Ziel, Stundentafel und Voraussetzungen des Technischen Gymnasiums
 kategorie: "Flyer & Schularten"
 datei: "/downloads/flyer-tg.pdf"
 weight: 10
-build:
-  render: never
 ---

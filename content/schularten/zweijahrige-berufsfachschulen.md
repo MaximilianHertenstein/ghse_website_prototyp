@@ -1,7 +1,6 @@
 ---
 title: "Zweijährige Berufsfachschulen"
 description: "Die zweijährigen Berufsfachschulen der GHSE Emmendingen in Metalltechnik, Elektrotechnik, Hauswirtschaft und Ernährung sowie Gesundheit und Pflege – jeweils mit Erwerb der Fachschulreife."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 kurz: "Zwei Jahre Berufsfachschule: Defizite aufarbeiten, berufliche Grundbildung erwerben und die Fachschulreife bekommen."
 abschluss: "Fachschulreife (Mittlerer Bildungsabschluss)"

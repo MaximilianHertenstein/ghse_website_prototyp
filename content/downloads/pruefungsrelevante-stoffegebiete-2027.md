@@ -4,6 +4,4 @@ beschreibung: "Prüfungsrelevante Stoffegebiete der Abiturprüfung 2027 am Beruf
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/pruefungsrelevante-stoffegebiete-2027.pdf"
 weight: 120
-build:
-  render: never
 ---

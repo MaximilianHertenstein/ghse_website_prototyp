@@ -5,11 +5,11 @@
 /* Hallmark · waive 83 · own GHSE photographs, gemessen 17 % der Fläche unter dem Hero · sloplint teilt durch den 211-px-Rücken-Container */
 /* Hallmark · answered F7 · eine 1-px-Kante trägt Leseseite, Notizen und Formulare; Unterschiede macht die Schrift, nicht der Kasten */
 /* GHSE „Lesebuch“: eigenständige fünfte Variante. Jede Regel ist auf
-   :root[data-design="lesebuch"] begrenzt; die vier bestehenden Varianten
-   lesen keine dieser Deklarationen. */
+   :root[data-design="lesebuch"] begrenzt; die übrigen Varianten lesen
+   keine dieser Deklarationen. */
 
 /* Farben als Token am :root. Die Namen --lb-* gehören nur dieser Variante;
-   die vier bestehenden Varianten lesen sie nicht. */
+   die übrigen Varianten lesen sie nicht. */
 :root {
   /* Papier und Tinte: kühles Graugrün, kein Creme. */
   --lb-papier: #e3e5dd;

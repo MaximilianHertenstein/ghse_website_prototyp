@@ -1,7 +1,6 @@
 ---
 title: "Gesundheit und Pflege (2BFP)"
 description: "Die zweijährige Berufsfachschule Gesundheit und Pflege an der GHSE Emmendingen: berufliche Grundbildung im Pflegebereich mit dem Ziel Fachschulreife."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel der zweijährigen Berufsfachschule: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/2bfp-4.webp"

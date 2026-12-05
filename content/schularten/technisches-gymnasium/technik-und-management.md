@@ -1,7 +1,6 @@
 ---
 title: "TG Technik und Management"
 description: "Das Profil Technik und Management am Technischen Gymnasium der GHSE Emmendingen: Technik mit betriebswirtschaftlichen Grundlagen und der Allgemeinen Hochschulreife."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel des TG: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/tg-tm-10.webp"

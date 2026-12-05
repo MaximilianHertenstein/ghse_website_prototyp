@@ -4,6 +4,4 @@ beschreibung: "Wochenplan für das Schuljahr 2026/2027, 1. Halbjahr (Version 2) 
 kategorie: "Termine & Blockpläne"
 datei: "/downloads/wochenplan-2026-27.pdf"
 weight: 10
-build:
-  render: never
 ---

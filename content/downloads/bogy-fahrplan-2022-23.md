@@ -4,6 +4,4 @@ beschreibung: "BOGY-Fahrplan 2022/23 mit den Terminen des Berufsorientierungspro
 kategorie: "Termine & Blockpläne"
 datei: "/downloads/bogy-fahrplan-2022-23.pdf"
 weight: 50
-build:
-  render: never
 ---

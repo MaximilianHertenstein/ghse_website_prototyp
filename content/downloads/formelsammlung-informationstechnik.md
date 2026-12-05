@@ -4,6 +4,4 @@ beschreibung: "Formelsammlung für die Abiturprüfung Informationstechnik ab 202
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/formelsammlung-informationstechnik.pdf"
 weight: 160
-build:
-  render: never
 ---

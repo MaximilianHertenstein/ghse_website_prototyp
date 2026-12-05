@@ -4,6 +4,4 @@ beschreibung: "Korrektur- und Bewertungshinweise des Kultusministeriums zum Abit
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/korrektur-und-bewertungshinweise-abitur.pdf"
 weight: 90
-build:
-  render: never
 ---

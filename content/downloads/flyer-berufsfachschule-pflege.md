@@ -4,6 +4,4 @@ beschreibung: "Stundentafel und Ziel der zweijährigen Berufsfachschule Pflege (
 kategorie: "Flyer & Schularten"
 datei: "/downloads/flyer-2bfp.pdf"
 weight: 40
-build:
-  render: never
 ---

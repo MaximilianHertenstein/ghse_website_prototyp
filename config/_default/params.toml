@@ -1,0 +1,72 @@
+schulname = "Gewerbliche und Hauswirtschaftlich-Sozialpflegerische Schulen Emmendingen"
+kurzform = "GHSE Emmendingen"
+beschreibung = "Vom Hauptschulabschluss bis zum Abitur: Berufsschule, Pflege, Gymnasien, Berufskolleg und Berufsfachschulen unter einem Dach."
+strasse = "Jahnstr. 12-14"
+ort = "79312 Emmendingen"
+telefon = "07641 465 100"
+telefonLink = "+497641465100"
+fax = "07641 465 199"
+mail = "poststelle@ghse.de"
+
+# Einstieg ohne gespeicherte Wahl. ?design=<id> und der Umschalter wechseln
+# die Variante; Neo steht in main.css, alle anderen haben eine eigene CSS-Datei.
+design = "klar"
+
+[[designs]]
+id = "neobrutalismus"
+name = "Neobrutalismus"
+kurz = "Neo"
+
+[[designs]]
+id = "klar"
+name = "Klar"
+kurz = "Klar"
+css = "css/klar.css"
+fonts = "schriften-klar.html"
+
+[[designs]]
+id = "funktional"
+name = "Funktional"
+kurz = "Funktional"
+css = "css/funktional.css"
+fonts = "schriften-funktional.html"
+
+[[designs]]
+id = "modern"
+name = "Modern"
+kurz = "Modern"
+css = "css/modern.css"
+fonts = "schriften-modern.html"
+
+[[designs]]
+id = "lesebuch"
+name = "Lesebuch"
+kurz = "Lesebuch"
+css = "css/lesebuch.css"
+fonts = "schriften-lesebuch.html"
+
+[[designs]]
+id = "design-06"
+name = "Wegweiser"
+kurz = "Wegw."
+css = "css/design-06.css"
+fonts = "schriften-design06.html"
+
+[[designs]]
+id = "neo-ruhig"
+name = "Neo Ruhig"
+kurz = "Neo Ruhig"
+css = "css/neo-ruhig.css"
+
+[[designs]]
+id = "neo-ruhig-blau"
+name = "Neo Ruhig Blau"
+kurz = "Neo Ruhig Blau"
+css = "css/neo-ruhig-blau.css"
+
+[[designs]]
+id = "kompass"
+name = "Kompass"
+kurz = "Kompass"
+css = "css/kompass.css"
+fonts = "schriften-kompass.html"

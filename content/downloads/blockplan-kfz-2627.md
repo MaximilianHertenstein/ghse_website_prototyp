@@ -4,6 +4,4 @@ beschreibung: "Unterrichtsorganisation Schuljahr 2026/27 für den Bereich Kraftf
 kategorie: "Termine & Blockpläne"
 datei: "/downloads/blockplan-kfz-2627.pdf"
 weight: 40
-build:
-  render: never
 ---

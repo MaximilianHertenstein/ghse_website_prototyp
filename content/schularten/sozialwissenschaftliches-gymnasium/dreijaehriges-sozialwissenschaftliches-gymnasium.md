@@ -1,7 +1,6 @@
 ---
 title: "3-jähriges Sozialwissensch. Gymnasium"
 description: "Das dreijährige Sozialwissenschaftliche Gymnasium der GHSE Emmendingen: Profilfach Pädagogik und Psychologie, allgemeine Hochschulreife nach der 13. Klasse und die direkte Vorbereitung auf soziale Berufe."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel des SG: eigene Seite, keine Karte auf der Übersicht
 bild: "/bilder/schularten/sg-3-2.webp"

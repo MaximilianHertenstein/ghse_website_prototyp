@@ -1,7 +1,6 @@
 ---
 title: "Holztechnik (1BFZ)"
 description: "Die einjährige Berufsfachschule Holztechnik an der GHSE Emmendingen: das erste Lehrjahr der Schreinerausbildung mit praktischer Abschlussprüfung."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel der einjährigen Berufsfachschule: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/1bfz-1.webp"

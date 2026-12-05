@@ -8,7 +8,7 @@ Prüft, dass die neue CSS-Datei die fünf Bestandsdesigns nicht berühren kann:
   - @keyframes heißen d6-… (falls vorhanden)
   - keine @import-, http(s)- oder url()-Fremdreferenzen
   - die vier GHSE-Originalfarben stehen unverändert in der Datei
-  - Schrift-Partial und hugo.toml verweisen auf die neuen Dateien
+  - Schrift-Partial und Konfiguration verweisen auf die neuen Dateien
   - die bestehenden Schriftfamilien werden nicht überschrieben
 
 Aufruf:  python3 qa/design6-isolation.py
@@ -22,6 +22,7 @@ BASIS = Path(__file__).resolve().parent.parent
 CSS = BASIS / "assets/css/design-06.css"
 SCHRIFT = BASIS / "layouts/_partials/schriften-design06.html"
 HUGO = BASIS / "hugo.toml"
+PARAMS = BASIS / "config/_default/params.toml"
 PRAEFIX = ':root[data-design="design-06"]'
 ERLAUBTE_AT = {"@media", "@supports", "@print", "@page"}
 ORIGINALFARBEN = {"#222d71", "#006ab4", "#ee7330", "#f6dc56"}
@@ -107,16 +108,16 @@ def main():
         if "archivo-var-latin.woff2" not in st:
             fehler.append("Schrift-Partial verweist nicht auf die Archivo-Datei")
 
-    if not HUGO.exists():
-        fehler.append("hugo.toml fehlt")
+    if not HUGO.exists() or not PARAMS.exists():
+        fehler.append("Konfiguration (hugo.toml/params.toml) fehlt")
     else:
-        ht = HUGO.read_text(encoding="utf-8")
+        ht = HUGO.read_text(encoding="utf-8") + PARAMS.read_text(encoding="utf-8")
         if 'id = "design-06"' not in ht:
-            fehler.append("hugo.toml registriert design-06 nicht")
+            fehler.append("Konfiguration registriert design-06 nicht")
         if 'css = "css/design-06.css"' not in ht:
-            fehler.append("hugo.toml verweist nicht auf design-06.css")
+            fehler.append("Konfiguration verweist nicht auf design-06.css")
         if 'fonts = "schriften-design06.html"' not in ht:
-            fehler.append("hugo.toml verweist nicht auf das Schrift-Partial")
+            fehler.append("Konfiguration verweist nicht auf das Schrift-Partial")
 
     print(f"Design-6-Isolation: {len(preludes(text))} Regel-Preludes geprüft")
     if fehler:

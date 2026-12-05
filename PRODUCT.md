@@ -26,14 +26,14 @@ Keine andere Schule der Region führt gewerbliche, hauswirtschaftliche, sozialpf
 - Schularten gliedern sich in Vollzeit- und Teilzeitschularten; die Berufsschule führt fünf Fachbereiche, die Pflege fünf Richtungen, die Gymnasien mehrere Laufbahnen.
 - Inhalte stammen aus dem bestehenden Auftritt und werden redaktionell über Pages CMS gepflegt. Bilder sind echte GHSE-Aufnahmen, keine Stockmotive. Texte werden nicht neu erfunden.
 - Die Website ist statisch mit Hugo gebaut und wird über GitHub Pages veröffentlicht. Es gibt keine Serverlogik, keine Anmeldung und keine Datenbank.
-- Sechs Gestaltungsvarianten derselben Seiten und derselben URLs; die Auswahl ist eine reine Darstellungswahl und wird im Browser gespeichert.
+- Neun Gestaltungsvarianten derselben Seiten und derselben URLs; die Auswahl ist eine reine Darstellungswahl und wird im Browser gespeichert.
 
 ## Capabilities and Constraints
 
-- Hugo 0.169 mit gemeinsamen Layouts und Partials; Inhalte, URLs, Navigation, Formulare und Verlinkungen bleiben unverändert.
-- Designvarianten werden über `params.designs` in `hugo.toml` registriert, über `data-design` am `<html>` aktiviert und über `localStorage` (`ghse-design`) sowie `?design=<id>` gewählt. Die Standardauswahl bleibt `funktional`.
-- Neue Variante als zusätzliche CSS-Datei, deren Regeln ausschließlich unter `:root[data-design="design-06"]` stehen; Hell- und Dunkelmodus müssen vollständig definiert sein.
-- Keine Änderung an den fünf bestehenden Designs, ihren CSS-Dateien, Layouts, Inhalten oder Assets.
+- Hugo 0.166 mit gemeinsamen Layouts und Partials; Inhalte, URLs, Navigation und Verlinkungen bleiben unverändert.
+- Designvarianten werden über `designs` in `config/_default/params.toml` registriert, über `data-design` am `<html>` aktiviert und über `localStorage` (`ghse-design`) sowie `?design=<id>` gewählt. Die Standardauswahl ist `klar`.
+- Neue Variante als zusätzliche CSS-Datei, deren Regeln ausschließlich unter `:root[data-design="<id>"]` stehen; Hell- und Dunkelmodus müssen vollständig definiert sein.
+- Keine Änderung an den bestehenden Designs, ihren CSS-Dateien, Layouts, Inhalten oder Assets.
 - Schriften selbst hosten, keine externen Font-CDNs; Ladeverhalten und Fallbacks beachten.
 - Ziel: WCAG 2.2 AA, Tastaturbedienbarkeit, sichtbare Fokuszustände, mindestens 24 × 24 px große Ziele (44 px für primäre Aktionen), kein horizontaler Überlauf von 320 bis 1440 px.
 - Keine erfundenen Inhalte, Zahlen, Zitate oder Partner; keine neuen kommerziellen Versprechen.
@@ -50,7 +50,7 @@ Keine andere Schule der Region führt gewerbliche, hauswirtschaftliche, sozialpf
 
 - 88 gebaute Seiten mit echten Inhalten: Startseite, Schulartenübersicht, acht Schulart-Detailseiten mit 27 Richtungsseiten, Newsbereich mit 10 Meldungen und Zeitungsscans, 49 Downloads in sieben Kategorien, 18 Service- und Schülerseiten, UNESCO- und Erasmus+-Themenseiten.
 - Echte Fotografien unter `static/bilder/` (Schulgebäude, Werkstätten, Pflege, Unterricht, Schulleben, Partnerlogos, Instagram-Beiträge).
-- Fünf vollständige, funktionierende Gestaltungsvarianten als Vergleichs- und Abgrenzungsmaterial.
+- Neun vollständige, funktionierende Gestaltungsvarianten als Vergleichs- und Abgrenzungsmaterial.
 - Umfangreiche QA-Werkzeuge unter `qa/` (Kontrast, Layout, Reflow, Linkcheck, Theme-Schutz, Referenzaufnahmen).
 - Keine erfundenen Testimonials, keine Benchmarks, keine erfundenen Ausbildungsbetriebe.
 

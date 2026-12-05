@@ -4,6 +4,4 @@ beschreibung: "Ausbildungs- und Prüfungsordnung Berufliche Gymnasien (BGVO), ab
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/bgvo-ab-abitur-2024.pdf"
 weight: 140
-build:
-  render: never
 ---

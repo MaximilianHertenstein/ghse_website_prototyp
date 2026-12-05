@@ -4,6 +4,4 @@ beschreibung: "Wichtige Hinweise für die Abiturientinnen und Abiturienten zu Ab
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/hinweise-abiturientinnen.doc"
 weight: 80
-build:
-  render: never
 ---

@@ -4,6 +4,4 @@ beschreibung: "Beitrittserklärung in den Förderverein der GHSE mit SEPA-Lastsc
 kategorie: "Formulare & Hausordnung"
 datei: "/downloads/beitrittserklaerung-sepa.pdf"
 weight: 70
-build:
-  render: never
 ---

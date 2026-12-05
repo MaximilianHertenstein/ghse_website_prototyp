@@ -1,7 +1,6 @@
 ---
 title: "Elektrotechnik"
 description: "Ausbildungsberufe im Bereich der Elektrotechnik an der Berufsschule der GHSE Emmendingen: Elektroniker für Energie- und Gebäudetechnik sowie Mechatroniker."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 kurz: "Die Ausbildung in der Schule erfolgt im Blockunterricht."
 bild: "/bilder/bs-elektrotechnik.webp"

@@ -4,6 +4,4 @@ beschreibung: "Unterrichtsorganisation Schuljahr 2026/27 für den Bereich Holzte
 kategorie: "Termine & Blockpläne"
 datei: "/downloads/blockplan-holz-2627.pdf"
 weight: 30
-build:
-  render: never
 ---

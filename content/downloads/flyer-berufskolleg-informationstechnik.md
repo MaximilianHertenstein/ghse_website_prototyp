@@ -4,6 +4,4 @@ beschreibung: "Dauer, Voraussetzungen, Fächer und Stundentafel des Berufskolleg
 kategorie: "Flyer & Schularten"
 datei: "/downloads/flyer-2bkik.pdf"
 weight: 30
-build:
-  render: never
 ---

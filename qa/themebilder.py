@@ -32,7 +32,7 @@ SEITEN = {
     "schule": "/unsere-schule/",
     "artikel": "/news/den-naechsten-schritt-wagen/",
 }
-THEMES = ["neobrutalismus", "klar", "funktional", "modern", "lesebuch"]
+THEMES = ["neobrutalismus", "klar", "funktional", "modern", "lesebuch", "design-06", "neo-ruhig", "neo-ruhig-blau", "kompass"]
 BREITEN = [1440, 1024, 390]
 
 BEREIT = """() => Promise.race([

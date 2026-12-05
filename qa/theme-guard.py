@@ -8,10 +8,12 @@ werden ignoriert; `hugo.toml` ist bewusst ausgenommen, weil dort nur die
 beiden neuen Theme-Einträge additiv ergänzt wurden.
 
 Aufruf:  python3 qa/theme-guard.py
+         python3 qa/theme-guard.py --neu   # Schutzstand neu schreiben
 Exit 1, sobald eine bestehende Datei fehlt oder sich inhaltlich ändert.
 """
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -51,6 +53,24 @@ GELOESCHT = {
 }
 
 
+def snapshot():
+    daten = {
+        "base": subprocess.run(
+            ["git", "rev-parse", "--short", "HEAD"],
+            cwd=BASIS, check=True, capture_output=True, text=True,
+        ).stdout.strip(),
+        "files": {
+            str(pfad.relative_to(BASIS)): hashlib.sha256(pfad.read_bytes()).hexdigest()
+            for ordner in ("assets", "layouts", "content", "static")
+            for pfad in sorted((BASIS / ordner).rglob("*"))
+            if pfad.is_file() and ".git" not in pfad.parts
+        },
+    }
+    BASELINE.write_text(json.dumps(daten, indent=1, sort_keys=True) + "\n",
+                        encoding="utf-8")
+    print(f"Schutzstand {daten['base']} geschrieben: {len(daten['files'])} Dateien")
+
+
 def main():
     daten = json.loads(BASELINE.read_text(encoding="utf-8"))
     fehler = []
@@ -73,4 +93,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    if "--neu" in sys.argv:
+        snapshot()
+    else:
+        main()

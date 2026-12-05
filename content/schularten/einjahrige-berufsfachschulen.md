@@ -1,7 +1,6 @@
 ---
 title: "Einjährige Berufsfachschulen"
 description: "Die einjährigen Berufsfachschulen der GHSE Emmendingen in Metalltechnik, Holztechnik und Fahrzeugtechnik – der Einstieg in die duale Ausbildung mit berufspraktischer Abschlussprüfung."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 kurz: "Ein Jahr Berufsfachschule: sich ein Bild über den Ausbildungsschwerpunkt machen und die berufspraktische Abschlussprüfung ablegen."
 abschluss: "Berufspraktische Abschlussprüfung; das Schuljahr kann als erstes Ausbildungsjahr angerechnet werden"

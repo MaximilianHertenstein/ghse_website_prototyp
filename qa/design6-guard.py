@@ -8,8 +8,8 @@ Bestands-Fixes (deutscher 404-Titel, echter Zielpfad der Menügruppe
 `assets/`, `layouts/`, `content/` und `static/`. Später freigegebene
 Änderungen sind als feste Ausnahmen eingetragen.
 
-`hugo.toml` ist nicht byte-gleich geschützt: Design 6, Neo Ruhig und
-Kompass brauchen dort je einen zusätzlichen `[[params.designs]]`-Block.
+`hugo.toml` und `config/_default/params.toml` sind nicht byte-gleich
+geschützt: Die Theme-Registrierung liegt inzwischen in der params-Datei.
 Geprüft wird deshalb semantisch – alle Einträge außer `params.designs`
 müssen gleich bleiben, die bestehenden Designs müssen unverändert und in
 derselben Reihenfolge stehen, und danach dürfen `neo-ruhig` und `kompass`
@@ -92,12 +92,21 @@ def sha(pfad):
     return hashlib.sha256((BASIS / pfad).read_bytes()).hexdigest()
 
 
+def effektive_konfiguration(hugo_text, params_text=""):
+    """hugo.toml plus die ausgelagerte params.toml zu einem Stand verbinden."""
+    konfiguration = tomllib.loads(hugo_text)
+    if params_text.strip():
+        konfiguration.setdefault("params", {}).update(tomllib.loads(params_text))
+    return konfiguration
+
+
 def snapshot():
     daten = {
         "base": git("rev-parse", "--short", "HEAD").strip(),
         "hinweis": "Schutzstand nach den freigegebenen Bestands-Fixes; nicht neu erzeugen, nur prüfen.",
         "files": {p: sha(p) for p in dateien()},
         "hugo_toml": (BASIS / "hugo.toml").read_text(encoding="utf-8"),
+        "params_toml": (BASIS / "config/_default/params.toml").read_text(encoding="utf-8"),
     }
     BASELINE.write_text(json.dumps(daten, indent=1, sort_keys=True) + "\n",
                         encoding="utf-8")
@@ -123,9 +132,12 @@ def pruefen():
         elif sha(pfad) != soll and AUSNAHMEN.get(pfad) != sha(pfad):
             fehler.append(f"geändert: {pfad}")
 
-    alt = tomllib.loads(daten["hugo_toml"])
+    alt = effektive_konfiguration(daten["hugo_toml"], daten.get("params_toml", ""))
     alt.pop("menus", None)  # Nach config/_default/menus.yaml verschoben.
-    neu = tomllib.loads((BASIS / "hugo.toml").read_text(encoding="utf-8"))
+    neu = effektive_konfiguration(
+        (BASIS / "hugo.toml").read_text(encoding="utf-8"),
+        (BASIS / "config/_default/params.toml").read_text(encoding="utf-8"),
+    )
     alt_designs = alt.get("params", {}).get("designs", [])
     neu_designs = neu.get("params", {}).get("designs", [])
     # Vom Auftraggeber freigegeben: Klar ist jetzt der Einstieg. Nur dieser
@@ -135,11 +147,11 @@ def pruefen():
     alt_vgl["params"]["design"] = "klar"
     neu_vgl["params"]["design"] = "klar"
     if neu_vgl != alt_vgl:
-        fehler.append("hugo.toml: Änderung außerhalb von params.designs")
+        fehler.append("Konfiguration: Änderung außerhalb von params.designs")
     if [d.get("id") for d in alt_designs[:len(ERWARTETE_DESIGNS)]] != ERWARTETE_DESIGNS:
         fehler.append("Schutzstand enthält nicht die fünf erwarteten Designs")
     if neu_designs[:len(alt_designs)] != alt_designs:
-        fehler.append("hugo.toml: bestehende Design-Einträge verändert oder umsortiert")
+        fehler.append("Konfiguration: bestehende Design-Einträge verändert oder umsortiert")
     zusatz = [d.get("id") for d in neu_designs[len(alt_designs):]]
     erlaubt = (
         [],
@@ -151,7 +163,7 @@ def pruefen():
         [ZUSATZ_NACH_DESIGN6, BLAU, KOMPASS],
     )
     if zusatz not in erlaubt:
-        fehler.append("hugo.toml: zusätzliche Designs sind nicht "
+        fehler.append("Konfiguration: zusätzliche Designs sind nicht "
                       f'"{THEME_ID}", "{ZUSATZ_NACH_DESIGN6}", '
                       f'"{BLAU}" und "{KOMPASS}"')
 

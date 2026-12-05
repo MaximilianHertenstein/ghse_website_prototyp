@@ -94,8 +94,8 @@
   <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
   {{- /* Weitere Gestaltungsvarianten: jede bringt eine eigene, auf
          data-design begrenzte CSS-Datei mit und wird immer mitgeladen,
-         damit der Wechsel ohne Neuladen funktioniert. Die Standardvariante
-         (Neo) steht in main.css und braucht keinen Eintrag. */}}
+         damit der Wechsel ohne Neuladen funktioniert. Neo steht in main.css
+         und braucht keinen Eintrag; der Einstieg ist in params.toml gesetzt. */}}
   {{- range site.Params.designs }}
   {{- $design := . }}
   {{- with .fonts }}{{ partial . $ }}{{ end }}

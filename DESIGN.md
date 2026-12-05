@@ -1,5 +1,5 @@
 ---
-name: GHSE – acht Gestaltungsvarianten
+name: GHSE – neun Gestaltungsvarianten
 colors:
   primary: "#F6DC56"
   secondary: "#114C92"
@@ -25,95 +25,79 @@ spacing:
   md: 8px
 ---
 
-## Überblick
+# Gestaltung
 
-Dieselben Seiten, Inhalte und URLs gibt es in acht Gestaltungsvarianten.
-Alle nutzen dieselben Hugo-Templates; nur das Aussehen wechselt.
+Dieselben Seiten, Inhalte und URLs gibt es in neun Varianten. Alle nutzen
+dieselben Hugo-Templates; nur Farben, Schriften und Formen wechseln. Die
+Auswahl ist eine reine Darstellungswahl und wird im Browser gespeichert.
 
-| Variante | Kennung | Aussehen | Dokument |
-| --- | --- | --- | --- |
-| **Neobrutalismus** | `neobrutalismus` | GHSE-Gelb/Orange/Blau, schwarze Konturen, harte Schatten, Inter | `Neobrutalismus-DESIGN.md` |
-| **Klar** (Clean, Einstieg) | `klar` | viel Weißraum, Roboto/Poppins, Blau für Text/Aktionen, Orange für Linien, Gelb für Flächen, keine Schatten | `clean-DESIGN.md` |
-| **Funktional** | `funktional` | Weiß/Schwarz, Hanken Grotesk, GHSE-Logofarben nur als Akzente, flache Kästen, harte Linien, keine Schatten | `funktional-DESIGN.md` |
-| **Modern** | `modern` | Marineblau/GHSE-Blau/Gelb/Orange, Familjen Grotesk, weiße Karten auf hellem Blau, weiche Schatten | `modern-DESIGN.md` |
-| **Lesebuch** | `lesebuch` | Graugrünes Papier, blaue Kopfleiste als Verzeichnis, Public Sans, Tafeln und Haarlinien statt Karten | `lesebuch-DESIGN.md` |
-| **Wegweiser** | `design-06` | GHSE-Blauverlauf als Wand, weiße Emailschilder, gelbe Zielwege, Archivo, Standortleiste und Spezifikationsetiketten | `design-06-DESIGN.md` |
-| **Neo Ruhig** | `neo-ruhig` | Neobrutalismus mit denselben Farben, Kontrasten und Inter-Schriften, aber ohne jede Schräglage | `neo-ruhig-DESIGN.md` |
-| **Kompass** | `kompass` | GHSE-Blauverlauf, helle Mineralfächen, Sora/Figtree, stehende Orientierungsspalte links, Inhaltsbühne rechts, nummerierte Abschlussmatrix | `kompass-DESIGN.md` |
+## Varianten
 
-## Sechste Variante: Wegweiser
+| Variante | Kennung | Aussehen | CSS |
+|---|---|---|---|
+| **Neobrutalismus** | `neobrutalismus` | GHSE-Gelb/Orange/Blau, schwarze Konturen, harte Schatten, Inter | `main.css` |
+| **Klar** (Standard) | `klar` | viel Weißraum, Roboto/Poppins, Blau für Text und Aktionen, Orange für Linien | `klar.css` |
+| **Funktional** | `funktional` | Weiß/Schwarz, Hanken Grotesk, GHSE-Farben als Akzente, flache Kästen | `funktional.css` |
+| **Modern** | `modern` | Marineblau/GHSE-Blau/Gelb/Orange, Familjen Grotesk, weiche Karten | `modern.css` |
+| **Lesebuch** | `lesebuch` | graugrünes Papier, blaue Kopfleiste als Verzeichnis, Public Sans | `lesebuch.css` |
+| **Wegweiser** | `design-06` | blauer GHSE-Verlauf, weiße Schilder, gelbe Zielwege, Archivo | `design-06.css` |
+| **Neo Ruhig** | `neo-ruhig` | Neobrutalismus ohne Schräglage, Inter | `neo-ruhig.css` |
+| **Neo Ruhig Blau** | `neo-ruhig-blau` | Neo Ruhig mit blauem Hero und weißer Schrift | `neo-ruhig-blau.css` |
+| **Kompass** | `kompass` | blauer Horizont, Mineralfächen, Sora/Figtree, stehende Orientierungsspalte | `kompass.css` |
 
-Die sechste Variante ist eine eigenständige Designwelt, keine Ableitung der
-fünf bestehenden. Sie überträgt die Beschilderung eines Schulgebäudes auf die
-Website: tiefblauer GHSE-Verlauf als Wand, weiße Schilder, gelbe Pfeile und
-Registerlaschen, Orange als Standortmarke. Archivo ist die einzige Schrift;
-die GHSE-Originalfarben `#222D71`, `#006AB4`, `#EE7330` und `#F6DC56` bleiben
-unverändert, ergänzt um ein dokumentiertes Blauspektrum.
+Die Varianten stehen in `config/_default/params.toml` unter `designs`. Jede
+Variante bringt nur eine auf `:root[data-design="<id>"]` begrenzte CSS-Datei
+mit; `neobrutalismus` steht in `main.css` und braucht keine eigene Datei.
 
-- Kennung: `design-06`; sichtbarer Name „Wegweiser“; Kurzform „Wegw.“.
-- CSS: `assets/css/design-06.css`; Schrift: `layouts/_partials/schriften-design06.html`; Dokumentation: `design-06-DESIGN.md`.
-- Die fünf bestehenden Varianten, ihre CSS-Dateien, Layouts, Inhalte und
-  Dokumentationen bleiben unverändert.
-- Critique, Polish und Audit: `design-06-CRITIQUE.md`, `design-06-AUDIT.md`.
+## Grundlage
 
-## Siebte Variante: Neo Ruhig
-
-„Neo Ruhig“ ist keine neue Designwelt, sondern die ruhige Fassung von
-Neobrutalismus. Farben, Kontraste, Rahmen, Schatten und Inter bleiben
-unverändert; alle gekippten Flächen werden geradegestellt. Die Variante
-erbt sämtliche Regeln aus `main.css` und setzt in
-`assets/css/neo-ruhig.css` ausschließlich `transform: none` für die
-vorher gedrehten Elemente. Neobrutalismus selbst bleibt unverändert.
-
-- Kennung: `neo-ruhig`; sichtbarer Name „Neo Ruhig“; Kurzform „Neo Ruhig“.
-- CSS: `assets/css/neo-ruhig.css`; keine eigene Schrift, Inter kommt aus
-  `main.css`; Dokumentation: `neo-ruhig-DESIGN.md`.
-- Alle Regeln sind auf `:root[data-design="neo-ruhig"]` begrenzt;
-  `qa/neo-ruhig-isolation.py` prüft genau das.
-
-## Achte Variante: Kompass
-
-„Kompass“ ist die eigenständige achte Designwelt und keine Ableitung der
-sieben bestehenden. Die Startseite ist ein zweispaltiges Leitsystem: links
-eine stehende Orientierungsspalte, rechts die Inhaltsbühne. Der Hero trägt
-den tiefblauen GHSE-Horizont mit dem Schulgebäude und einer nummerierten
-Fünf-Wege-Matrix der Abschlüsse. Sora führt die Überschriften, Figtree den
-Fließtext; beide sind lokal unter `assets/fonts/kompass/` eingebunden
-(SIL OFL, kein externer Font-Request). Die GHSE-Originalfarben bleiben
-unverändert, ergänzt um ein dokumentiertes Blauspektrum.
-
-- Kennung: `kompass`; sichtbarer Name „Kompass“; Kurzform „Kompass“.
-- CSS: `assets/css/kompass.css`; Schriften:
-  `layouts/_partials/schriften-kompass.html`; Dokumentation:
-  `kompass-DESIGN.md`; Vorschau: `static/bilder/themes/kompass.webp`.
-- Alle gestaltenden Regeln stehen unter `:root[data-design="kompass"]`;
-  `qa/kompass-isolation.py` prüft die Isolation, die Tokenblöcke und die
-  Schriftdateien. Die sieben bestehenden Varianten bleiben pixelgleich
-  (`qa/themebilder.py`, 126 Aufnahmen).
+- **Farben:** Dunkelblau `#222D71`, Blau `#006AB4`, Orange `#EE7330`, Gelb
+  `#F6DC56`. Das Blauspektrum zwischen den beiden Blauankern ist frei; die
+  vier Originalwerte bleiben unverändert.
+- **Schriften:** Inter (Neo, Neo Ruhig), Roboto/Poppins (Klar), Hanken Grotesk
+  (Funktional), Familjen Grotesk (Modern), Public Sans (Lesebuch), Archivo
+  (Wegweiser), Sora/Figtree (Kompass). Alle Schriften liegen lokal unter
+  `assets/fonts/`; es gibt keine externen Font-Requests.
+- **Form:** Die Varianten teilen Komponenten, Abstände und Hierarchie. Keine
+  Variante erfindet Inhalte oder zusätzliche Ziele.
+- **Barrierefreiheit:** WCAG 2.2 AA, sichtbare Fokuszustände, vollständige
+  Tastaturbedienung, reduzierte Bewegung, kein horizontaler Überlauf ab
+  320 px.
 
 ## Umschaltung
 
-- `params.designs` in `hugo.toml` listet die Varianten mit `id`, `name`,
-  `kurz`, optional `css` und `fonts`.
-- `layouts/baseof.html` setzt `data-design` am `<html>` vor dem ersten
-  Bild (localStorage `ghse-design`, sonst `params.design`). Ohne
-  gespeicherte Wahl startet die Seite in `klar`; Neo und Neo Ruhig stehen
-  in `main.css` bzw. bauen darauf auf.
-- Der Umschalter (`_partials/stilwahl.html`) steht ab 1101 px in der
-  Kopfleiste, bis 1100 px im Menü. `assets/js/design.js` schaltet um,
-  speichert die Wahl und hält beide Menüs synchron.
+- `config/_default/params.toml` listet die Varianten mit `id`, `name`, `kurz`,
+  optional `css` und `fonts`.
+- `layouts/baseof.html` setzt `data-design` am `<html>` vor dem ersten Bild
+  (localStorage `ghse-design`, sonst `params.design`). Ohne gespeicherte Wahl
+  startet die Seite in `klar`.
+- Der Umschalter (`layouts/_partials/stilwahl.html`) steht ab 1101 px in der
+  Kopfleiste, bis 1100 px im Menü. `assets/js/design.js` schaltet um, speichert
+  die Wahl und hält beide Menüs synchron.
 - `?design=klar` öffnet eine Variante ohne zu speichern (QA, Teilen).
-- **Weiteres Theme:** Eintrag in `params.designs`, eine CSS-Datei, deren
-  Regeln unter `:root[data-design="<id>"]` stehen, und bei eigenen
-  Schriften ein Partial in `fonts`. Templates und Skript bleiben
-  unverändert. Die CSS-Datei wird automatisch mitgeladen.
 
-## Gemeinsame Grundlage
+## Neues Theme
 
-- Eine Seitenstruktur, eine Navigation, ein Inhaltsbestand; keine
-  Variante erfindet Inhalte oder Ziele.
-- Jede Variante prüft ihre eigenen Kontrast- und Lesbarkeitswerte
-  (`qa/kontrast.py` für Neobrutalismus, `qa/kontrast_klar.py` für Klar,
-  `qa/themes.py` für alle acht im Browser).
-- Farbe und Schrift sind pro Variante über Tokens gesetzt; Komponenten
-  lesen nur Tokens, keine Rohwerte.
+1. Eintrag in `config/_default/params.toml` unter `designs`.
+2. CSS-Datei unter `assets/css/`; alle gestaltenden Regeln unter
+   `:root[data-design="<id>"]` einschließen.
+3. Bei eigenen Schriften ein Partial `layouts/_partials/schriften-<id>.html`
+   und die Dateien unter `assets/fonts/<id>/` ablegen.
+4. `qa/themes.py` und `qa/themebilder.py` prüfen die Variante im Browser.
+
+## Schutz und Prüfung
+
+Die bestehenden Varianten sind über Prüfsummen geschützt:
+
+| Prüfung | Umfang |
+|---|---|
+| `qa/theme-guard.py` | frühe Bestandsvarianten |
+| `qa/theme5-guard.py` | Lesebuch und Bestand |
+| `qa/design6-guard.py` | neun registrierte Designs |
+| `qa/kompass-isolation.py` | Kompass-Regeln und Token |
+| `qa/neo-ruhig-blau-isolation.py` | Neo-Ruhig-Blau-Regeln und Hero |
+| `qa/themes.py` | alle Varianten im Browser |
+| `qa/themebilder.py` | Referenzaufnahmen |
+
+Nach einer bewussten Änderung an einem geschützten Theme wird die jeweilige
+Baseline mit `--neu` neu eingefroren.

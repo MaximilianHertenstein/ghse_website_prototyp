@@ -28,80 +28,8 @@ disableKinds = ["taxonomy", "term"]
   [minify.tdewolff.html]
     keepQuotes = true
 
-[params]
-  schulname = "Gewerbliche und Hauswirtschaftlich-Sozialpflegerische Schulen Emmendingen"
-  kurzform = "GHSE Emmendingen"
-  beschreibung = "Vom Hauptschulabschluss bis zum Abitur: Berufsschule, Pflege, Gymnasien, Berufskolleg und Berufsfachschulen unter einem Dach."
-  strasse = "Jahnstr. 12-14"
-  ort = "79312 Emmendingen"
-  telefon = "07641 465 100"
-  telefonLink = "+497641465100"
-  fax = "07641 465 199"
-  mail = "poststelle@ghse.de"
-
-  # Neun Gestaltungsvarianten derselben Seiten. `design` ist der Einstieg
-  # ohne gespeicherte Wahl; `?design=<id>` und der Umschalter wechseln die
-  # Variante. Neo steht in main.css (ohne eigene CSS-Datei), jede weitere
-  # bringt eine auf data-design="<id>" begrenzte Datei mit. Ein weiteres
-  # Theme braucht nur einen Eintrag hier, seine CSS-Datei und – falls
-  # nötig – ein Schriften-Partial.
-  design = "klar"
-  [[params.designs]]
-    id = "neobrutalismus"
-    name = "Neobrutalismus"
-    kurz = "Neo"
-  [[params.designs]]
-    id = "klar"
-    name = "Klar"
-    kurz = "Klar"
-    css = "css/klar.css"
-    fonts = "schriften-klar.html"
-  [[params.designs]]
-    id = "funktional"
-    name = "Funktional"
-    kurz = "Funktional"
-    css = "css/funktional.css"
-    fonts = "schriften-funktional.html"
-  [[params.designs]]
-    id = "modern"
-    name = "Modern"
-    kurz = "Modern"
-    css = "css/modern.css"
-    fonts = "schriften-modern.html"
-  [[params.designs]]
-    id = "lesebuch"
-    name = "Lesebuch"
-    kurz = "Lesebuch"
-    css = "css/lesebuch.css"
-    fonts = "schriften-lesebuch.html"
-  [[params.designs]]
-    id = "design-06"
-    name = "Wegweiser"
-    kurz = "Wegw."
-    css = "css/design-06.css"
-    fonts = "schriften-design06.html"
-  [[params.designs]]
-    id = "neo-ruhig"
-    name = "Neo Ruhig"
-    kurz = "Neo Ruhig"
-    css = "css/neo-ruhig.css"
-  [[params.designs]]
-    id = "neo-ruhig-blau"
-    name = "Neo Ruhig Blau"
-    kurz = "Neo Ruhig Blau"
-    css = "css/neo-ruhig-blau.css"
-  [[params.designs]]
-    id = "kompass"
-    name = "Kompass"
-    kurz = "Kompass"
-    css = "css/kompass.css"
-    fonts = "schriften-kompass.html"
-
-# Adressen im Fließtext bleiben Text: Der Originalseite stehen dort die
-# Webadressen als Klartext, und ein paar davon zeigen längst ins Leere.
-# Links entstehen deshalb nur noch aus ausgeschriebenen Markdown-Zielen,
-# qa/extlinkcheck.py prüft genau diese.
 [markup.goldmark.extensions]
   linkify = false
 
+# Website-Einstellungen: config/_default/params.toml
 # Hauptmenü und Schnellzugriff: config/_default/menus.yaml

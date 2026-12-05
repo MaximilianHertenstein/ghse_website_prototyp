@@ -4,6 +4,4 @@ beschreibung: "Unterrichtsorganisation Schuljahr 2026/27 für Altenpflegehilfe u
 kategorie: "Termine & Blockpläne"
 datei: "/downloads/blockplan-altenpflegehilfe-2627.pdf"
 weight: 20
-build:
-  render: never
 ---

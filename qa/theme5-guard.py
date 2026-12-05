@@ -4,10 +4,10 @@
 Der Schutzstand wird beim Start von Theme 5 aus dem damaligen Arbeitsbaum
 erzeugt (`--neu`) und danach nur noch geprüft. Er umfasst jede vorhandene
 Datei unter `assets/`, `layouts/`, `content/` und `static/` sowie die
-Theme-Registrierung in `hugo.toml`.
+Theme-Registrierung in `config/_default/params.toml`.
 
-`hugo.toml` ist nicht byte-gleich geschützt: Theme 5 und die späteren
-Varianten brauchen dort je einen zusätzlichen `[[params.designs]]`-Block.
+`hugo.toml` und `config/_default/params.toml` sind nicht byte-gleich
+geschützt: Die Theme-Registrierung liegt inzwischen in der params-Datei.
 Geprüft wird deshalb semantisch – alle Einträge außer `params.designs`
 müssen gleich bleiben, die ersten vier Designs müssen unverändert und in
 derselben Reihenfolge stehen, und danach dürfen nur `lesebuch`, `design-06`,
@@ -89,12 +89,21 @@ def sha(pfad):
     return hashlib.sha256((BASIS / pfad).read_bytes()).hexdigest()
 
 
+def effektive_konfiguration(hugo_text, params_text=""):
+    """hugo.toml plus die ausgelagerte params.toml zu einem Stand verbinden."""
+    konfiguration = tomllib.loads(hugo_text)
+    if params_text.strip():
+        konfiguration.setdefault("params", {}).update(tomllib.loads(params_text))
+    return konfiguration
+
+
 def snapshot():
     daten = {
         "base": git("rev-parse", "--short", "HEAD").strip(),
         "hinweis": "Schutzstand vor Theme 5; nur additiv ändern.",
         "files": {p: sha(p) for p in dateien()},
         "hugo_toml": (BASIS / "hugo.toml").read_text(encoding="utf-8"),
+        "params_toml": (BASIS / "config/_default/params.toml").read_text(encoding="utf-8"),
     }
     BASELINE.write_text(json.dumps(daten, indent=1, sort_keys=True) + "\n",
                         encoding="utf-8")
@@ -127,15 +136,18 @@ def pruefen():
         elif sha(pfad) != soll and AUSNAHMEN.get(pfad) != sha(pfad):
             fehler.append(f"geändert: {pfad}")
 
-    alt = tomllib.loads(daten["hugo_toml"])
+    alt = effektive_konfiguration(daten["hugo_toml"], daten.get("params_toml", ""))
     alt.pop("menus", None)  # Nach config/_default/menus.yaml verschoben.
-    neu = tomllib.loads((BASIS / "hugo.toml").read_text(encoding="utf-8"))
+    neu = effektive_konfiguration(
+        (BASIS / "hugo.toml").read_text(encoding="utf-8"),
+        (BASIS / "config/_default/params.toml").read_text(encoding="utf-8"),
+    )
     alt_designs = alt.get("params", {}).get("designs", [])
     neu_designs = neu.get("params", {}).get("designs", [])
     if ohne_freigegebene_aenderungen(neu) != ohne_freigegebene_aenderungen(alt):
-        fehler.append("hugo.toml: Änderung außerhalb von params.designs")
+        fehler.append("Konfiguration: Änderung außerhalb von params.designs")
     if neu_designs[:len(alt_designs)] != alt_designs:
-        fehler.append("hugo.toml: bestehende Design-Einträge verändert oder umsortiert")
+        fehler.append("Konfiguration: bestehende Design-Einträge verändert oder umsortiert")
     zusatz = [d.get("id") for d in neu_designs[len(alt_designs):]]
     erlaubt = (
         [],
@@ -146,7 +158,7 @@ def pruefen():
         [THEME_ID, ZUSATZ_NACH_THEME5, ZUSATZ_NACH_DESIGN6, BLAU, KOMPASS],
     )
     if zusatz not in erlaubt:
-        fehler.append("hugo.toml: zusätzliche Designs sind nicht lesebuch, "
+        fehler.append("Konfiguration: zusätzliche Designs sind nicht lesebuch, "
                       "design-06, neo-ruhig, neo-ruhig-blau und kompass")
 
     print(f"Schutzstand {daten['base']}: {len(daten['files'])} Dateien geprüft, "
@@ -156,7 +168,7 @@ def pruefen():
         for eintrag in fehler:
             print("  " + eintrag)
         sys.exit(1)
-    print("Vier bestehende Varianten unverändert; hugo.toml nur additiv erweitert.")
+    print("Vier bestehende Varianten unverändert; Konfiguration nur additiv erweitert.")
 
 
 if __name__ == "__main__":

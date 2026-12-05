@@ -4,6 +4,4 @@ beschreibung: "Wertungstabellen und Bewertungskriterien für das Fach Sport (5 S
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/wertungstabelle-sportabitur-2024.pdf"
 weight: 170
-build:
-  render: never
 ---

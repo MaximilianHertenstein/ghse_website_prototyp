@@ -1,7 +1,6 @@
 ---
 title: "Kraftfahrzeugtechnik"
 description: "Ausbildungsberufe im Bereich der Kraftfahrzeugtechnik an der Berufsschule der GHSE Emmendingen: Kraftfahrzeugmechatroniker/in, dazu die Werkstattaufnahmen aus den Fachlaboren."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 kurz: "Die Ausbildung in der Schule erfolgt im Teilzeitunterricht; das 1. Lehrjahr ist auch in der einjährigen Berufsfachschule möglich."
 bild: "/bilder/bskfz-hochvoltpruefung-3.webp"

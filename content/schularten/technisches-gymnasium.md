@@ -1,7 +1,6 @@
 ---
 title: "Technisches Gymnasium"
 description: "Das Technische Gymnasium der GHSE Emmendingen: Mechatronik/Technik, Informationstechnik und Technik und Management mit allgemeiner Hochschulreife."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 kurz: "Technisches Grundlagenwissen aus den Bereichen Maschinenbau, Elektrotechnik, Informatik und BWL und dazu noch das allgemeinbildende Abitur?"
 abschluss: "Allgemeine Hochschulreife (Abitur), bundesweit anerkannt"

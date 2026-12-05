@@ -115,7 +115,7 @@ ob die Datei in `ghse-neu` liegt.
 [GitHub-Pages-Vorschau](https://maximilianhertenstein.github.io/ghse_website_prototyp/).
 Prüfe am Rechner und am Smartphone die Startseite, News, Downloads und
 die Seite des Technischen Gymnasiums. Öffne ein PDF, starte ein Video
-und prüfe Bilder und Schriften. Teste die acht Gestaltungsvarianten
+und prüfe Bilder und Schriften. Teste die neun Gestaltungsvarianten
 und den Dunkelmodus.
 
 Falls `neu.ghse.de` eingerichtet ist, teste dort auch `/schueler/smv/`

@@ -3,7 +3,7 @@
    Gleiche Struktur wie die Hauptvariante: gleiche Templates, Menüs,
    Dropdowns und Inhalte. Nur das Aussehen folgt dem Design-System „Clean“:
    minimal, viel Weißraum, gut lesbare Schrift, begrenzte Palette.
-   Beschreibung, Regeln und QA-Checkliste: clean-DESIGN.md.
+   Beschreibung und Regeln: DESIGN.md.
 
    Technik: Die Datei wird auf jeder Seite mitgeladen und wirkt nur unter
    :root[data-design="klar"]; die Wahl trifft der Umschalter (design.js,

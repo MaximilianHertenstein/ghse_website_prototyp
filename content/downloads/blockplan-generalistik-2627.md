@@ -4,6 +4,4 @@ beschreibung: "Unterrichtsorganisation Schuljahr 2026/27 für die Generalistisch
 kategorie: "Termine & Blockpläne"
 datei: "/downloads/blockplan-generalistik-2627.pdf"
 weight: 29
-build:
-  render: never
 ---

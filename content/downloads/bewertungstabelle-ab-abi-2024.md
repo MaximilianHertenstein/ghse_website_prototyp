@@ -4,6 +4,4 @@ beschreibung: "Umrechnung der Bewertungseinheiten (BE) in Notenpunkte (Anlage 3 
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/bewertungstabelle-ab-abi-2024.pdf"
 weight: 40
-build:
-  render: never
 ---

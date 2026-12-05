@@ -4,6 +4,4 @@ beschreibung: "UNESCO-Projekte, -Aktivitäten und Termine im Schuljahr 2021/22, 
 kategorie: "UNESCO"
 datei: "/downloads/unesco-aktivitaeten-2021-22-2-halbjahr.pdf"
 weight: 20
-build:
-  render: never
 ---

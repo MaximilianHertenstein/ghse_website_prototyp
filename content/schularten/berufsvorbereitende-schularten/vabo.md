@@ -1,7 +1,6 @@
 ---
 title: "VABO"
 description: "Das Vorqualifizierungsjahr Arbeit/Beruf mit Schwerpunkt Erwerb von Deutschkenntnissen (VABO) an den GHSE Emmendingen: sprachsensibler Fachunterricht, Sprachförderung und der Übergang in einen Regelbildungsgang."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel der Berufsvorbereitung: eigene Seite, keine Karte auf der Übersicht
 weight: 72

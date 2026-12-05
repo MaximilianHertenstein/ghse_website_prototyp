@@ -4,6 +4,4 @@ beschreibung: "Terminplan für die Abiturprüfung 2027 an den Beruflichen Gymnas
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/terminuebersicht-abitur-2027.pdf"
 weight: 30
-build:
-  render: never
 ---

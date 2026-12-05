@@ -1,7 +1,6 @@
 ---
 title: "AV Dual"
 description: "Die Ausbildungsvorbereitung Dual (AV-Dual) an den GHSE Emmendingen: Ganztagsschule mit Betriebspraktikum, Abschluss mit gleichwertigem Bildungsstand zum Hauptschulabschluss und den AVdual-Begleiterinnen."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel der Berufsvorbereitung: eigene Seite, keine Karte auf der Übersicht
 weight: 71

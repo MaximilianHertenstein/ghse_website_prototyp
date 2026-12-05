@@ -1,7 +1,6 @@
 ---
 title: "Holztechnik"
 description: "Ausbildungsberufe im Bereich der Holztechnik an der Berufsschule der GHSE Emmendingen: Schreiner und Tischler, dazu die Werkstattbilder der Schülerarbeiten."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 kurz: "Die Ausbildung erfolgt im ersten Jahr in Teilzeit, ab dem zweiten Ausbildungsjahr im Blockunterricht."
 bild: "/bilder/bsh-dsc00112.webp"

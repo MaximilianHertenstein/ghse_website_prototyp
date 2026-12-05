@@ -4,6 +4,4 @@ beschreibung: "Leitfaden für die gymnasiale Oberstufe, gültig für das Abitur 
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/leitfaden-2027.pdf"
 weight: 20
-build:
-  render: never
 ---

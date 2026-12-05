@@ -1,7 +1,6 @@
 ---
 title: "6-jähriges Sozialwissensch. Gymnasium"
 description: "Das sechsjährige Sozialwissenschaftliche Gymnasium der GHSE Emmendingen: ab Klasse 8 bis zur Allgemeinen Hochschulreife nach der 13. Klasse, mit dem Profilfach Ernährung, Gesundheit und Soziales."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel des SG: eigene Seite, keine Karte auf der Übersicht
 bild: "/bilder/schularten/sg-6-6.webp"

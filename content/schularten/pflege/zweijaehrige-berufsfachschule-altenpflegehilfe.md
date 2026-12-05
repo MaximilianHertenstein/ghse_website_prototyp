@@ -1,7 +1,6 @@
 ---
 title: "Zweijährige Berufsfachschule Altenpflegehilfe für Migrant*innen, bzw. mit intensiver Deutschförderung (2BFAHM)"
 description: "Die zweijährige Berufsfachschule Altenpflegehilfe für Migrantinnen und Migranten an den GHSE Emmendingen: Altenpflegehilfe mit intensiver Deutschförderung, Voraussetzung Sprachniveau A2."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 karte: "nein"   # Untertafel der Pflege: eigene Seite, keine Karte auf der Übersicht
 bild: "/bilder/pflege-2bfahm.webp"

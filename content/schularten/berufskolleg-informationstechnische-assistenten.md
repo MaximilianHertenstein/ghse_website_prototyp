@@ -1,7 +1,6 @@
 ---
 title: "Zweijähriges Berufskolleg für Informationstechnische Assistentinnen und Assistenten"
 description: "Das zweijährige Berufskolleg für Informationstechnische Assistenten (2BKIK) an der GHSE Emmendingen mit Berufsabschluss und Fachhochschulreife."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 kurz: "Die Digitalisierung ist eine der großen Herausforderungen unserer Gesellschaft. Um diese zu meistern, werden viele und gut ausgebildete Fachkräfte im Bereich der Informationstechnik benötigt."
 abschluss: "Staatlich anerkannter Beruf als Technischer Assistent, zusätzlich Fachhochschulreife möglich"

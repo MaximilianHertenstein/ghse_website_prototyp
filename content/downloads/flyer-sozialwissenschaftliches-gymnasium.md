@@ -4,6 +4,4 @@ beschreibung: "Ziel, Stundentafel und Voraussetzungen des Beruflichen Gymnasiums
 kategorie: "Flyer & Schularten"
 datei: "/downloads/flyer-sg.pdf"
 weight: 20
-build:
-  render: never
 ---

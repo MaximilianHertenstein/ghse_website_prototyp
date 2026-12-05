@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browserprüfung aller acht Gestaltungsvarianten.
+"""Browserprüfung aller neun Gestaltungsvarianten.
 
 Aufruf (Preview-Server muss laufen):
     python3 tools/preview-server.py public 8735
@@ -13,7 +13,7 @@ Geprüft werden für jede Variante (Neo, Klar, Funktional, Modern):
   - Schriftgrößen mindestens 14 px
   - Textkontrast mindestens 4,5:1 (große Schrift 3:1)
   - Zeigeziele außerhalb von Fließtext mindestens 24 px hoch (mobil)
-  - genau acht Theme-Optionen im Umschalter
+  - genau neun Theme-Optionen im Umschalter
 
 Voraussetzung: Playwright mit Chromium (wie qa/klar_pruefung.py).
 Exit 1 bei Befunden.

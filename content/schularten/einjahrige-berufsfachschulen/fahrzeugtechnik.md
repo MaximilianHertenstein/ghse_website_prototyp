@@ -1,7 +1,6 @@
 ---
 title: "Fahrzeugtechnik (1BFR)"
 description: "Die einjährige Berufsfachschule Fahrzeugtechnik an der GHSE Emmendingen: das erste Ausbildungsjahr der anerkannten Ausbildungsberufe der Fahrzeugtechnik."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel der einjährigen Berufsfachschule: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/1bfr-1.webp"

@@ -1,7 +1,7 @@
 # Pages CMS: Die Feldnamen entsprechen den Inhalts- und Konfigurationsdateien von Hugo.
 settings:
   content:
-    merge: true # Technische Felder wie type und nicht bearbeitete Daten erhalten.
+    merge: true # Nicht bearbeitete Felder und technische Daten erhalten.
   commit:
     templates:
       create: "Redaktion: {path} angelegt"
@@ -196,6 +196,57 @@ content:
           - { name: name, component: menuebezeichnung }
           - { name: url, component: redaktionslink, required: true }
           - { name: weight, component: menuereihenfolge }
+
+  - name: website
+    label: Website-Einstellungen
+    type: file
+    path: config/_default/params.toml
+    operations: false
+    description: Kontaktdaten und Schulname für Kopf, Fuß, Telefon- und E-Mail-Links.
+    fields:
+      - name: schulname
+        label: Vollständiger Schulname
+        type: string
+        required: true
+      - name: kurzform
+        label: Kurzname
+        type: string
+        required: true
+      - name: beschreibung
+        label: Standard-Meta-Beschreibung
+        description: Wird verwendet, wenn eine Seite keine eigene Beschreibung hat.
+        type: text
+        required: true
+      - name: strasse
+        label: Straße und Hausnummer
+        type: string
+        required: true
+      - name: ort
+        label: Postleitzahl und Ort
+        type: string
+        required: true
+      - name: telefon
+        label: Telefon (Anzeige)
+        type: string
+        required: true
+      - name: telefonLink
+        label: Telefon (Wählformat)
+        description: Nur Ziffern und ein führendes Plus, z. B. +497641465100.
+        type: string
+        required: true
+        pattern:
+          regex: '^\+?[0-9]+$'
+          message: Bitte nur Ziffern und ein optionales führendes Plus eingeben.
+      - name: fax
+        label: Fax
+        type: string
+      - name: mail
+        label: E-Mail
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Bitte eine gültige E-Mail-Adresse eingeben.
 
   - name: startseite
     label: Startseite
@@ -424,12 +475,15 @@ content:
     label: Aktuelles
     type: collection
     path: content/news
+    description: Presse- und Schulinformationen mit Datum, Quelle und optionalem Zeitungsbild.
+    create: { label: Neue Meldung }
     subfolders: false
     exclude: [_index.md]
     filename: "{primary}.md"
     operations:
       rename: false
     view:
+      primary: title
       fields: [title, date, publishDate, expiryDate, featured, quelle, draft]
       search: [title, quelle, teaser]
       sort: [date, title]
@@ -506,12 +560,15 @@ content:
     label: Schularten
     type: collection
     path: content/schularten
+    description: Bildungsgänge und ihre Richtungen, inklusive Bildern, Downloads und Karten.
+    create: { label: Neuer Bildungsgang }
     subfolders: true
     exclude: [_index.md]
     filename: "{primary}.md"
     operations:
       rename: false
     view:
+      primary: title
       fields: [title, kategorie, karte]
       search: [title, kurz]
       sort: [title, kategorie, weight]
@@ -576,12 +633,15 @@ content:
     label: Downloads
     type: collection
     path: content/downloads
+    description: PDF-, ZIP- und DOC-Dateien mit Titel, Kategorie und Reihenfolge.
+    create: { label: Neues Dokument }
     subfolders: false
     exclude: [_index.md]
     filename: "{primary}.md"
     operations:
       rename: false
     view:
+      primary: title
       fields: [title, kategorie, weight]
       search: [title, kategorie, beschreibung]
       sort: [title, kategorie, weight]
@@ -620,13 +680,6 @@ content:
       - name: weight
         label: Reihenfolge
         type: number
-      - name: build
-        type: object
-        hidden: true
-        default: { render: never }
-        fields:
-          - name: render
-            type: string
 
   - name: einleitungen
     label: Übersichtsseiten

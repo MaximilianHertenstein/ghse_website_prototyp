@@ -1,8 +1,8 @@
-/* Gestaltungsvarianten: Neo (Standard) und weitere Themes.
+/* Gestaltungsvarianten: Klar (Einstieg) und weitere Themes.
    Die Auswahl steht als data-design am <html>, wird im Kopf-Skript vor dem
    ersten Bild gesetzt und hier über die Menüs geändert. Ein weiteres Theme
-   braucht nur einen Eintrag in hugo.toml und seine eigene CSS-Datei; dieses
-   Skript bleibt unverändert. */
+   braucht nur einen Eintrag in config/_default/params.toml und seine eigene
+   CSS-Datei; dieses Skript bleibt unverändert. */
 (function () {
   var wurzel = document.documentElement;
   var standard = 'neobrutalismus';

@@ -5,14 +5,12 @@
 .hugo_build.lock
 
 # Arbeitsmaterial: Screenshots, Lighthouse-Reports und Roh-Extrakte der
-# Originalseite. Nicht Teil der Website – für den Repository-Commit bleibt es
-# lokal. Wer sie mitversionieren will, entfernt die zwei Zeilen.
+# Originalseite. Nur die Prüfskripte und eingefrorenen Schutzstände gehören
+# ins Repository.
 /qa/*
 !qa/*.py
-!qa/theme-baseline.json
-!qa/theme5-baseline.json
+!qa/*-baseline.json
 !qa/theme5-referenz.json
-!qa/design6-baseline.json
 /recherche/
 
 # Betriebssystem- und Editor-Reste
@@ -25,23 +23,19 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# design-taste-frontend: 40-MB-Skill-Kit mit Demo-Fotos und Stand-ins.
-# Lokal als Werkzeug installiert, nicht Teil der Website. Der Eintrag in
-# skills-lock.json bleibt als Manifest erhalten; die Skill-Dateien lassen
-# sich darüber neu installieren.
-/.agents/skills/design-taste-frontend/
-/.agents/skills/hallmark/
+# Lokale Agent-, Design- und Messwerkzeuge. Die Installationen bleiben auf
+# der Festplatte; skills-lock.json ist das Manifest zum Neuinstallieren.
+/.agents/
+/.codex/
+/.hallmark/
+/.impeccable/
 /.taste-skill/
 /shots/
+.github/skills/
+.github/agents/
+.github/hooks/
 
-# Hallmark: Preflight, Renderaufnahmen und Vergleichsstände (lokal)
-/.hallmark/
-
-# Impeccable: lokale Hook-/Tool-Konfiguration (Consent, Projektstatus).
-/.impeccable/
-
-# Python-Virtualenv der QA-Werkzeuge. Es hat ein eigenes .gitignore; der
-# Eintrag hier macht die Absicht im versionierten Repo sichtbar.
+# Python-Virtualenv der QA-Werkzeuge
 /.venv/
 /venv/
 /env/
@@ -67,10 +61,3 @@ __pycache__/
 .env
 .env.*
 !.env.example
-
-# Agent-/Skill-Installationen bleiben lokal; skills-lock.json ist das Manifest.
-.agents/
-.github/skills/
-.github/agents/
-.github/hooks/
-.codex/

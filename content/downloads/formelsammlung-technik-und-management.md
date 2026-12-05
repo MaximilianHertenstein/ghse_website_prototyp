@@ -4,6 +4,4 @@ beschreibung: "Formelsammlung für die Abiturprüfung Technik und Management (4 
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/formelsammlung-technik-und-management.pdf"
 weight: 150
-build:
-  render: never
 ---

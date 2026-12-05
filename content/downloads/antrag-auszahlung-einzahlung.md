@@ -4,6 +4,4 @@ beschreibung: "Antrag auf Auszahlung oder Einzahlung beim Förderverein der GHSE
 kategorie: "Formulare & Hausordnung"
 datei: "/downloads/antrag-auszahlung-einzahlung.pdf"
 weight: 60
-build:
-  render: never
 ---

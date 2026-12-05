@@ -4,6 +4,4 @@ beschreibung: "Antrag auf Förderung durch den Förderverein der GHSE, auszufül
 kategorie: "Formulare & Hausordnung"
 datei: "/downloads/antrag-foerderung.pdf"
 weight: 50
-build:
-  render: never
 ---

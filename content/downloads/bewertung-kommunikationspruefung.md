@@ -4,6 +4,4 @@ beschreibung: "Bewertung der Kommunikationsprüfung (Anlage 4 des Kultusminister
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/bewertung-kommunikationspruefung.pdf"
 weight: 100
-build:
-  render: never
 ---

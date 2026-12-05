@@ -1,7 +1,6 @@
 ---
 title: "Metalltechnik"
 description: "Ausbildungsberufe im Bereich der Metalltechnik an der Berufsschule der GHSE Emmendingen: Maschinen- und Feinwerktechnik sowie Metallbautechnik."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 kurz: "Die Ausbildung in der Schule erfolgt im Blockunterricht, in zwei Richtungen: Maschinen- und Feinwerktechnik sowie Metallbautechnik."
 bild: "/bilder/bs-metalltechnik.webp"

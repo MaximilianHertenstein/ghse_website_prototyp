@@ -1,7 +1,6 @@
 ---
 title: "Vollzeitschularten"
 description: "Die Vollzeitschularten der GHSE Emmendingen: Technisches und Sozialwissenschaftliches Gymnasium, Berufskolleg, zweijährige und einjährige Berufsfachschulen sowie die Berufsvorbereitung – nach Abschluss geordnet."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Übersicht der Vollzeitschularten: eigene Seite, keine eigene Karte
 weight: 5

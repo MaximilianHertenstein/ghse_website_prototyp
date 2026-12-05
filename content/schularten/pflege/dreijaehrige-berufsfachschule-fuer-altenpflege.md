@@ -1,7 +1,6 @@
 ---
 title: "Dreijährige Berufsfachschule für Altenpflege (BFA)"
 description: "Die dreijährige Berufsfachschule für Altenpflege an den GHSE Emmendingen: 2500 Stunden Praxis, 2100 Stunden Unterricht, Anschluss an das zweite Ausbildungsjahr für staatlich anerkannte Altenpflegehelferinnen und -helfer."
-type: "schularten"
 kategorie: "Teilzeitschularten"
 karte: "nein"   # Untertafel der Pflege: eigene Seite, keine Karte auf der Übersicht
 bild: "/bilder/pflege-blutzucker-streifen.webp"

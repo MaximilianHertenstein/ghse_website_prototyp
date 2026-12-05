@@ -4,6 +4,4 @@ beschreibung: "Studienfahrten der GHSE: Reiseziel, betreuende Lehrkräfte, Reise
 kategorie: "Studienfahrten"
 datei: "/downloads/studienfahrten-angebote-2024.pdf"
 weight: 10
-build:
-  render: never
 ---

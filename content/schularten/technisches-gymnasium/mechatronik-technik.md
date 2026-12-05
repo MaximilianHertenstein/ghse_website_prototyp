@@ -1,7 +1,6 @@
 ---
 title: "TG Mechatronik (Technik)"
 description: "Das Profil Mechatronik/Technik am Technischen Gymnasium der GHSE Emmendingen: Maschinenbau und Elektrotechnik mit der Allgemeinen Hochschulreife."
-type: "schularten"
 kategorie: "Vollzeitschularten"
 karte: "nein"   # Untertafel des TG: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/tg-mt-10.webp"

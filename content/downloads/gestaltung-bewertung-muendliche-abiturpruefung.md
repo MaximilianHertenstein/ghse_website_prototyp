@@ -4,6 +4,4 @@ beschreibung: "Gestaltung und Bewertung der mündlichen Abiturprüfung (Anlage 1
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/gestaltung-bewertung-muendliche-abiturpruefung.pdf"
 weight: 110
-build:
-  render: never
 ---

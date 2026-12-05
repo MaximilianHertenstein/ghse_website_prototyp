@@ -4,6 +4,4 @@ beschreibung: "Regelungen für Schulveranstaltungen der GHSE: Jugendschutzgesetz
 kategorie: "Formulare & Hausordnung"
 datei: "/downloads/hinweis-studienfahrten.pdf"
 weight: 15
-build:
-  render: never
 ---

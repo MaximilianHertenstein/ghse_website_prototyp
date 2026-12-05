@@ -8,7 +8,7 @@
    Technik: Jede Regel steht unter :root[data-design="design-06"]. Die
    Datei wird wie die anderen Varianten auf jeder Seite geladen, wirkt
    aber nur bei aktiver Wahl. Kein CSS-Nesting, keine globalen Tokens,
-   keine Keyframes außerhalb des Präfixes. Die fünf Bestandsdesigns lesen
+   keine Keyframes außerhalb des Präfixes. Die übrigen Varianten lesen
    keine dieser Deklarationen.
 
    Pflegehinweis: Der helle und der dunkle Satz setzen dieselben Token-

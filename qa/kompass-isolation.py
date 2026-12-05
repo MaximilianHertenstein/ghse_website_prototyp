@@ -11,7 +11,7 @@ Prüft, dass die neue CSS-Datei die sieben Bestandsdesigns nicht berühren kann:
   - @keyframes heißen kp-… (falls vorhanden)
   - keine @import-, http(s)- oder url()-Fremdreferenzen
   - die vier GHSE-Originalfarben stehen unverändert in der Datei
-  - Schrift-Partial und hugo.toml verweisen auf die neuen Dateien
+  - Schrift-Partial und Konfiguration verweisen auf die neuen Dateien
   - die bestehenden Schriftfamilien werden nicht überschrieben
 
 Aufruf:  python3 qa/kompass-isolation.py
@@ -25,6 +25,7 @@ BASIS = Path(__file__).resolve().parent.parent
 CSS = BASIS / "assets/css/kompass.css"
 SCHRIFT = BASIS / "layouts/_partials/schriften-kompass.html"
 HUGO = BASIS / "hugo.toml"
+PARAMS = BASIS / "config/_default/params.toml"
 FONTEN = BASIS / "assets/fonts/kompass"
 PRAEFIX = ':root[data-design="kompass"]'
 TOKEN_SELEKTOREN = {
@@ -147,16 +148,16 @@ def main():
     if not (FONTEN / "LIZENZ.txt").exists():
         fehler.append("LIZENZ.txt fehlt")
 
-    if not HUGO.exists():
-        fehler.append("hugo.toml fehlt")
+    if not HUGO.exists() or not PARAMS.exists():
+        fehler.append("Konfiguration (hugo.toml/params.toml) fehlt")
     else:
-        ht = HUGO.read_text(encoding="utf-8")
+        ht = HUGO.read_text(encoding="utf-8") + PARAMS.read_text(encoding="utf-8")
         if 'id = "kompass"' not in ht:
-            fehler.append("hugo.toml registriert kompass nicht")
+            fehler.append("Konfiguration registriert kompass nicht")
         if 'css = "css/kompass.css"' not in ht:
-            fehler.append("hugo.toml verweist nicht auf kompass.css")
+            fehler.append("Konfiguration verweist nicht auf kompass.css")
         if 'fonts = "schriften-kompass.html"' not in ht:
-            fehler.append("hugo.toml verweist nicht auf das Schrift-Partial")
+            fehler.append("Konfiguration verweist nicht auf das Schrift-Partial")
 
     print(f"Kompass-Isolation: {anzahl} gestaltende Regeln und {len(TOKEN_SELEKTOREN)} Token-Selektoren geprüft")
     if fehler:

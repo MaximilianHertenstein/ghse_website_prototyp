@@ -4,6 +4,4 @@ beschreibung: "Informationen zur Oberstufe am Sozialwissenschaftlichen Gymnasium
 kategorie: "Oberstufe & Abitur"
 datei: "/downloads/oberstufeninformation-sg.pdf"
 weight: 15
-build:
-  render: never
 ---
