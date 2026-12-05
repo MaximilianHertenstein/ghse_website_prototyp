@@ -676,9 +676,10 @@ oder **Rechtliches**. In der Seitenleiste stehen außerdem die Knöpfe
   Datum. Mit **Entwurf** bereitest du eine Meldung vor, ohne sie zu
   veröffentlichen; sie erscheint erst, wenn du den Schalter ausschaltest.
   Mit **Veröffentlichen am** planst du eine Meldung für einen späteren
-  Tag; sie erscheint automatisch beim täglichen Bau. Mit **Auf der
-  Startseite hervorheben** bleibt eine wichtige Meldung oben, auch wenn
-  sie älter ist.
+  Tag; sie erscheint automatisch beim täglichen Bau. Mit **Ausblenden ab**
+  verschwindet sie ab dem gewählten Tag automatisch; das tägliche Bauen
+  bzw. der nächste Upload setzt es um. Mit **Auf der Startseite
+  hervorheben** bleibt eine wichtige Meldung oben, auch wenn sie älter ist.
 - **Nächsten Termin im Kopfbereich:** Unter **Startseite** im Feld
   **Nächster Termin** Bezeichnung, Datum, Ort und Link eintragen. Der
   Termin verschwindet nach seinem Datum automatisch beim nächsten Bau.
@@ -1011,7 +1012,7 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   Verstöße auf Startseite, Downloads und TG-Detailseite.
 * Pages CMS: Der offizielle 3.0.1-Validator meldet keine Befunde für
   Download-Referenzen, Linkfelder, Hinweis-Zeitraum, Entwürfe,
-  geplante und hervorgehobene Meldungen, Service-Karten,
+  geplante, hervorgehobene und ablaufende Meldungen, Service-Karten,
   Instagram-Aktion, Rebuild-Aktion und Commit-Texte. Die Navigation
   und die Hinweisleiste wurden im Browser mit dem simulierten
   GitHub-Repository gespeichert und neu geladen.

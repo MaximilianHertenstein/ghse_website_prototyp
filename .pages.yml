@@ -411,7 +411,7 @@ content:
     operations:
       rename: false
     view:
-      fields: [title, date, publishDate, featured, quelle, draft]
+      fields: [title, date, publishDate, expiryDate, featured, quelle, draft]
       search: [title, quelle, teaser]
       sort: [date, title]
       default: { sort: date, order: desc }
@@ -428,6 +428,13 @@ content:
       - name: publishDate
         label: Veröffentlichen am (optional)
         description: Frühester Veröffentlichungszeitpunkt. Leer lassen für sofort; zukünftige Meldungen erscheinen beim täglichen Bau.
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: expiryDate
+        label: Ausblenden ab (optional)
+        description: Die Meldung wird ab diesem Tag nicht mehr gebaut. Leer lassen, um sie dauerhaft anzuzeigen.
         type: date
         default: ""
         options:
