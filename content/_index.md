@@ -41,6 +41,28 @@ berufsinfo:
     teaser: "Ausbildungsplatz bei Wasserkraft Volk AG – Für uns als Unternehmen ist es von sehr großer Bedeutung, dass auch Sie, von Seitens der Schule, unsere Ausbildungsberufe als Zukunftsperspektive anbieten. Natürlich haben die Schüler/innen auch die Möglichkeit, sich um einen Praktikumsplatz zu bewerben."
 berufsinfo_mehr: "/berufsinformation/"
 
+# Service-Karten: Titel, Text und optionale Links
+service:
+  - titel: "Untis"
+    text: "Immer den (hoffentlich) aktuellen Stundenplan auf dem Smartphone. Mit der App von UNTIS oder über unsere Webseite."
+    links:
+      - text: "Stundenplan öffnen"
+        url: "https://ghse.webuntis.com/WebUntis/?school=ghse"
+  - titel: "Immer ein offenes Ohr"
+    text: "Schüler können jederzeit ins offene Lehrerzimmer kommen oder unkompliziert Gesprächstermine vereinbaren."
+  - titel: "Digitales Lernen"
+    text: "Gemeinsam arbeiten und Dateien tauschen: nextcloud@ghse und moodle@ghse."
+    links:
+      - text: "Nextcloud"
+        url: "/nextcloud/"
+      - text: "Moodle"
+        url: "https://04102015300.moodle.bw.schule/"
+  - titel: "Lehrer-E-Mails"
+    text: "Lehrkräfte sind über kuerzel@ghse.de erreichbar – ä, ü, ö und ß werden durch ae, ue, oe und ss ersetzt."
+    links:
+      - text: "Mail schreiben"
+        url: "mailto:HierDasKuerzel@ghse.de"
+
 # Instagram: Konten der Schule und der Abteilungen
 insta_text: "Um bei einer so großen Schule den Interessen entsprechend zu informieren, gibt es mehrere Accounts der Schule und von Schülern:"
 insta_kanaele:

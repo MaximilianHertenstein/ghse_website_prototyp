@@ -17,6 +17,13 @@ actions:
       title: Instagram-Feed aktualisieren?
       message: Der Feed wird aus dem öffentlichen Profil neu erzeugt. Das dauert etwa eine Minute.
       button: Feed aktualisieren
+  - name: website-neu-bauen
+    label: Website jetzt neu bauen
+    workflow: deploy.yml
+    confirm:
+      title: Website neu bauen?
+      message: Der GitHub-Pages-Build wird gestartet. Das dauert etwa eine Minute.
+      button: Neu bauen
 
 media:
   - name: images
@@ -284,6 +291,40 @@ content:
         component: redaktionslink
         label: Link zur Berufsinformation
         required: true
+      - name: service
+        label: Service-Karten
+        description: Die Karten im Abschnitt „Service für Schüler/innen, Eltern und Lehrkräfte“.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{titel}"
+        fields:
+          - name: titel
+            label: Titel
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+          - name: links
+            label: Links
+            description: Optional; ohne Eintrag bleibt die Karte ohne Link.
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{text}"
+            fields:
+              - name: text
+                label: Linkbeschriftung
+                type: string
+                required: true
+              - name: url
+                component: redaktionslink
+                label: Linkziel
+                required: true
       - name: insta_text
         label: Instagram – Einleitung
         type: text

@@ -643,8 +643,8 @@ bleiben auch Hugo-Felder erhalten, die im Formular nicht erscheinen.
 Die Einleitungen für die drei Sammlungen liegen separat unter
 **Übersichtsseiten**. Einzelne Seiten findest du unter **Schule und
 Schulleben**, **Service und Formulare**, **Für Schülerinnen und Schüler**
-oder **Rechtliches**. In der Seitenleiste steht außerdem der Knopf
-**Instagram-Feed aktualisieren**.
+oder **Rechtliches**. In der Seitenleiste stehen außerdem die Knöpfe
+**Instagram-Feed aktualisieren** und **Website jetzt neu bauen**.
 
 ### Inhalte bearbeiten
 
@@ -682,6 +682,12 @@ oder **Rechtliches**. In der Seitenleiste steht außerdem der Knopf
 - **Nächsten Termin im Kopfbereich:** Unter **Startseite** im Feld
   **Nächster Termin** Bezeichnung, Datum, Ort und Link eintragen. Der
   Termin verschwindet nach seinem Datum automatisch beim nächsten Bau.
+- **Service-Karten:** Unter **Startseite** im Feld **Service-Karten** die
+  vier Karten bearbeiten. Jede Karte hat Titel, Text und optionale Links;
+  die Reihenfolge in der Liste entspricht der Anzeige.
+- **Website neu bauen:** In der Seitenleiste unter **Website jetzt neu
+  bauen** den GitHub-Pages-Build sofort starten, z. B. nach einer
+  geplanten Meldung. Normalerweise genügt Speichern oder der tägliche Bau.
 - **Ein Dokument hochladen oder ersetzen:** Unter **Downloads** einen
   Eintrag öffnen oder anlegen. Die Datei (z. B. PDF, DOC oder ZIP)
   direkt in der Mediathek **Dokumente** ablegen und im Feld **Datei**
@@ -712,7 +718,8 @@ gültig bleiben.
 Ein Speichern auf `main` erzeugt einen GitHub-Commit. Die Nachricht
 beginnt mit „Redaktion:“ und nennt die bearbeitete Datei, zum Beispiel
 „Redaktion: content/news/… bearbeitet“. Der Workflow **Website deployen**
-aktualisiert daraufhin automatisch die GitHub-Pages-Vorschau.
+aktualisiert daraufhin automatisch die GitHub-Pages-Vorschau. Der Knopf
+**Website jetzt neu bauen** startet denselben Lauf ohne neue Änderung.
 Für `www.ghse.de` ist der [All-Inkl-Upload](umzug/ANLEITUNG.md) ein eigener
 manueller Schritt.
 
@@ -722,7 +729,7 @@ manueller Schritt.
 
 ```
 .github/workflows/  deploy.yml (Pages-Pipeline: Hugo-Bau + Veröffentlichung,
-                    täglich und bei Push)
+                    täglich, bei Push oder über Pages CMS)
                     deploy-ghse.yml (manueller Produktions-Upload nach All-Inkl)
                     instagram-feed.yml (stündlicher Feed-Schnappschuss auf
                     dem Branch instagram-feed)
@@ -783,8 +790,10 @@ recherche/          Roh-Extrakte der Originalseite (Arbeitsstand, nicht eingeche
   HTML-Seite erhalten. Die Download-Auswahl der Schularten ist ein
   Referenzfeld auf die Downloads-Sammlung und speichert den Pfad
   `content/downloads/…`; `layouts/schularten/page.html` löst auch ältere
-  Slug-Werte auf. Die Aktion **Instagram-Feed aktualisieren** startet
-  `instagram-feed.yml` direkt aus Pages CMS.
+  Slug-Werte auf. Die Service-Karten der Startseite stehen als Liste in
+  `content/_index.md`, ihre Links laufen durch `relURL`. Die Aktionen
+  **Instagram-Feed aktualisieren** und **Website jetzt neu bauen** starten
+  die Workflows direkt aus Pages CMS.
 * **Strukturierung:** Inhalte sind getrennte Markdown-Dateien mit Schlüssel-
   werten; Kategorien und Gruppen entstehen aus den Daten, nicht aus der Vorlage.
 
@@ -999,9 +1008,10 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   Verstöße auf Startseite, Downloads und TG-Detailseite.
 * Pages CMS: Der offizielle 3.0.1-Validator meldet keine Befunde für
   Download-Referenzen, Linkfelder, Hinweis-Zeitraum, Entwürfe,
-  geplante und hervorgehobene Meldungen, Instagram-Aktion und
-  Commit-Texte. Die Navigation und die Hinweisleiste wurden im Browser
-  mit dem simulierten GitHub-Repository gespeichert und neu geladen.
+  geplante und hervorgehobene Meldungen, Service-Karten,
+  Instagram-Aktion, Rebuild-Aktion und Commit-Texte. Die Navigation
+  und die Hinweisleiste wurden im Browser mit dem simulierten
+  GitHub-Repository gespeichert und neu geladen.
   Der „Nächste Termin“ und die Meldungsplanung wurden mit vergangenen,
   heutigen und zukünftigen Daten geprüft.
 * Worttreue gegen die Vorlage: alle Seiten mit eigener Quelle werden Wort für

@@ -12,6 +12,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON
+        required: false
+        type: string
   schedule:
     # Täglicher Bau, damit die Hinweisleiste nach ihrem Enddatum verschwindet.
     - cron: "17 5 * * *"

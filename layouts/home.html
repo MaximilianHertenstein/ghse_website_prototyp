@@ -193,28 +193,21 @@
         <h2 id="home-service">Service für Schüler/innen, Eltern und Lehrkräfte</h2>
       </div>
     </div>
+    {{- with .Params.service }}
     <ul class="serviceliste">
+      {{- range . }}
       <li class="service">
-        <h3>Untis</h3>
-        <p>Immer den (hoffentlich) aktuellen Stundenplan auf dem Smartphone. Mit der App von UNTIS oder über unsere Webseite.</p>
-        <a class="linkpfeil" href="https://ghse.webuntis.com/WebUntis/?school=ghse">Stundenplan öffnen<span aria-hidden="true">↗</span></a>
+        <h3>{{ .titel }}</h3>
+        <p>{{ .text }}</p>
+        {{- range .links }}
+        {{- $ziel := .url }}
+        {{- if hasPrefix $ziel "/" }}{{ $ziel = strings.TrimPrefix "/" $ziel | relURL }}{{ end }}
+        <a class="linkpfeil" href="{{ $ziel }}">{{ .text }}{{ if or (hasPrefix $ziel "http") (hasPrefix $ziel "mailto") }}<span aria-hidden="true">↗</span>{{ end }}</a>
+        {{- end }}
       </li>
-      <li class="service">
-        <h3>Immer ein offenes Ohr</h3>
-        <p>Schüler können jederzeit ins offene Lehrerzimmer kommen oder unkompliziert Gesprächstermine vereinbaren.</p>
-      </li>
-      <li class="service">
-        <h3>Digitales Lernen</h3>
-        <p>Gemeinsam arbeiten und Dateien tauschen: nextcloud@ghse und moodle@ghse.</p>
-        <a class="linkpfeil" href="{{ "nextcloud/" | relURL }}">Nextcloud</a>
-        <a class="linkpfeil" href="https://04102015300.moodle.bw.schule/">Moodle<span aria-hidden="true">↗</span></a>
-      </li>
-      <li class="service">
-        <h3>Lehrer-E-Mails</h3>
-        <p>Lehrkräfte sind über kuerzel@ghse.de erreichbar – ä, ü, ö und ß werden durch ae, ue, oe und ss ersetzt.</p>
-        <a class="linkpfeil" href="mailto:HierDasKuerzel@ghse.de">Mail schreiben<span aria-hidden="true">↗</span></a>
-      </li>
+      {{- end }}
     </ul>
+    {{- end }}
   </div>
 </section>
 
