@@ -886,13 +886,13 @@ Inhalte und URLs:
   Varianten zusätzlich auf Versalien und Neo Ruhig/Blau auf Rotation;
   `qa/design.py <url>` prüft Umschalter, Speicherung, Neuladen und
   `?design=klar` (inklusive Sora/Figtree für Kompass). `qa/theme-guard.py`
-  vergleicht alle 681 vorhandenen Layout-, Asset-, Inhalts- und statischen
+  vergleicht alle 519 vorhandenen Layout-, Asset-, Inhalts- und statischen
   Dateien mit dem Schutzstand `qa/theme-baseline.json`; nach einer bewussten
   Änderung an Neo oder Klar wird die Baseline neu erzeugt.
-  `qa/theme5-guard.py` schützt zusätzlich alle 692 Dateien der vier
+  `qa/theme5-guard.py` schützt zusätzlich alle 530 Dateien der vier
   Varianten vor dem Stand `3aa9a4c`; `hugo.toml` darf dort nur `lesebuch`,
   `design-06`, `neo-ruhig` und `kompass` additiv ergänzen.
-  `qa/design6-guard.py` schützt den Stand `ea4e557` (704 Dateien) und
+  `qa/design6-guard.py` schützt den Stand `ea4e557` (542 Dateien) und
   erlaubt `neo-ruhig` und `kompass` als additive Einträge.
   `qa/neo-ruhig-isolation.py` prüft die Begradigungsdatei,
   `qa/kompass-isolation.py` die 327 gestaltenden Regeln, sechs

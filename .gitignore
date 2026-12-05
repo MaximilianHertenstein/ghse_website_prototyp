@@ -68,6 +68,9 @@ __pycache__/
 .env.*
 !.env.example
 
+# Agent-/Skill-Installationen bleiben lokal; skills-lock.json ist das Manifest.
 .agents/
-
+.github/skills/
+.github/agents/
+.github/hooks/
 .codex/
