@@ -53,21 +53,35 @@ aufklappt. Das ist eine Richtungsanzeige, keine Schräglage.
 
 - Neue Datei `assets/css/neo-ruhig.css`; jede Regel beginnt mit
   `:root[data-design="neo-ruhig"]`.
-- Keine Änderung an `main.css`, `klar.css`, `funktional.css`, `modern.css`,
-  `lesebuch.css` oder `design-06.css`.
+- Die Neo-Ruhig-Dateien ändern `main.css`, `klar.css`, `modern.css`,
+  `lesebuch.css`, `design-06.css` oder `kompass.css` nicht; jede Variante
+  bleibt über ihr `data-design` isoliert. Die funktionale Variante wurde
+  unabhängig davon auf einen blauen Hero umgestellt.
 - Keine neue Schrift und kein Schrift-Partial; Inter wird bereits von
   `main.css` definiert.
-- `hugo.toml` erhält ausschließlich einen weiteren `[[params.designs]]`-
-  Eintrag am Ende der Liste.
-- `qa/neo-ruhig-isolation.py` prüft, dass die Datei nur `transform: none`
-  enthält und keine Fremdreferenzen oder Schriftüberschreibungen mitbringt.
-- `qa/design6-guard.py` und `qa/theme5-guard.py` erlauben den neuen Eintrag
+- `hugo.toml` erhält die neuen `[[params.designs]]`-Einträge additiv in der
+  Liste.
+- `qa/neo-ruhig-isolation.py` prüft, dass `neo-ruhig.css` nur
+  `transform: none` enthält und keine Fremdreferenzen oder
+  Schriftüberschreibungen mitbringt.
+- `qa/design6-guard.py` und `qa/theme5-guard.py` erlauben die neuen Einträge
   additiv; alle bestehenden Dateien bleiben über Prüfsummen geschützt.
 
-## 4. Qualitätssicherung
+## 4. Neo Ruhig Blau
 
-- `qa/themes.py` prüft alle sieben Varianten auf Überlauf und die neue
-  Variante zusätzlich auf null Drehungen in allen getesteten Breiten.
+Die achte Variante ist die blaue Fassung von Neo Ruhig. Sie erbt alle
+Begradigungen und den restlichen Aufbau; nur der Hero wird zur blauen
+GHSE-Fläche (`#114C92`). Überschrift und Leitsatz werden weiß, die
+Unterstreichung gelb, der Bildrahmen weiß. Karten, Chips und der gesamte
+Bereich ab „Unsere Schularten“ bleiben unverändert. Die Datei
+`assets/css/neo-ruhig-blau.css` bleibt vollständig unter
+`:root[data-design="neo-ruhig-blau"]`; `qa/neo-ruhig-blau-isolation.py`
+prüft Isolation und Farbwelt.
+
+## 5. Qualitätssicherung
+
+- `qa/themes.py` prüft alle neun Varianten auf Überlauf; Neo Ruhig und
+  Neo Ruhig Blau zusätzlich auf null Drehungen in allen getesteten Breiten.
 - `qa/design.py` prüft Auswahl, Speicherung, Neuladen und `?design=…`.
 - `qa/layout.py`, `qa/reflow.py` und `qa/linkcheck.py` laufen unverändert.
 - Screenshots und Sichtprüfung: Startseite, Downloads, Schulart-Seite,

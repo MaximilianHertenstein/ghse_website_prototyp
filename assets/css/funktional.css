@@ -29,7 +29,11 @@
   --fokus: #114c92;
   --marke-gelb: #f6dc56;
   --marke-gelb-hell: #ffffff;
-  --hero-flaeche: #ffffff;
+  --hero-flaeche: #114c92;
+  --hero-schrift: #ffffff;
+  --hero-leise: #dbe6f5;
+  --hero-akzent: #f6dc56;
+  --hero-linie: rgba(255, 255, 255, 0.55);
   --text: #000000;
   --text-leise: #000000;
   --flaeche-leise: #ffffff;
@@ -119,7 +123,11 @@
     --fokus: #f6dc56;
     --marke-gelb: #f6dc56;
     --marke-gelb-hell: #000000;
-    --hero-flaeche: #000000;
+    --hero-flaeche: #0b2f5c;
+    --hero-schrift: #ffffff;
+    --hero-leise: #dbe6f5;
+    --hero-akzent: #f6dc56;
+    --hero-linie: rgba(255, 255, 255, 0.55);
     --text: #ffffff;
     --text-leise: #ffffff;
     --flaeche-leise: #000000;
@@ -187,7 +195,11 @@
   --fokus: #f6dc56;
   --marke-gelb: #f6dc56;
   --marke-gelb-hell: #000000;
-  --hero-flaeche: #000000;
+  --hero-flaeche: #0b2f5c;
+  --hero-schrift: #ffffff;
+  --hero-leise: #dbe6f5;
+  --hero-akzent: #f6dc56;
+  --hero-linie: rgba(255, 255, 255, 0.55);
   --text: #ffffff;
   --text-leise: #ffffff;
   --flaeche-leise: #000000;
@@ -705,9 +717,9 @@
 
 :root[data-design="funktional"] .hero {
   background: var(--hero-flaeche);
-  color: var(--schrift);
+  color: var(--hero-schrift);
   padding-block: clamp(3rem, 6vw, 6rem);
-  border-bottom: 1px solid var(--rand-leise);
+  border-bottom: 1px solid var(--hero-linie);
 }
 
 /* main.css hält den Hero im dunklen Modus gelb und setzt dafür eigene Tokens
@@ -726,12 +738,13 @@
 
 :root[data-design="funktional"] .hero__titel,
 :root[data-design="funktional"] .hero__unter {
-  color: var(--schrift);
+  color: var(--hero-schrift);
 }
 
 :root[data-design="funktional"] .hero__titel::after {
   width: 96px;
   height: 4px;
+  background: var(--hero-akzent);
 }
 
 :root[data-design="funktional"] .hero__unter {
@@ -743,7 +756,7 @@
   background: transparent;
   border-radius: 0;
   box-shadow: none;
-  color: var(--grau);
+  color: var(--hero-leise);
   font-size: var(--t-ui);
   font-weight: 500;
   padding: 0;
@@ -782,12 +795,12 @@
 
 :root[data-design="funktional"] .hero__punkte li:hover,
 :root[data-design="funktional"] .hero__punkte li:focus-within {
-  box-shadow: inset 0 0 0 2px var(--rand);
+  box-shadow: inset 0 0 0 2px var(--hero-akzent);
 }
 
 :root[data-design="funktional"] .hero__punkte a:hover {
   background: transparent;
-  color: inherit;
+  color: var(--hero-akzent);
   text-decoration: underline;
 }
 
@@ -802,8 +815,12 @@
 :root[data-design="funktional"] .hero__bild img {
   transform: none;
   box-shadow: none;
-  border: 1px solid var(--rand-leise);
+  border: 1px solid var(--hero-linie);
   border-radius: 12px;
+}
+
+:root[data-design="funktional"] .hero :focus-visible {
+  outline-color: currentColor;
 }
 
 @media (max-width: 900px) {
@@ -1210,6 +1227,10 @@
     --marke-gelb: #f6dc56 !important;
     --marke-gelb-hell: #ffffff !important;
     --hero-flaeche: #ffffff !important;
+    --hero-schrift: #000000 !important;
+    --hero-leise: #000000 !important;
+    --hero-akzent: #114c92 !important;
+    --hero-linie: #000000 !important;
     --link: #114c92 !important;
     --orange-tief: #114c92 !important;
     --rand-leise: #000000 !important;
@@ -1227,7 +1248,7 @@
 
 :root[data-design="funktional"] .hero {
   padding-block: clamp(2rem, 4vw, 3.25rem);
-  border-bottom: 1px solid var(--rand);
+  border-bottom: 1px solid var(--hero-linie);
 }
 
 :root[data-design="funktional"] .hero__titel {
@@ -1240,20 +1261,20 @@
 :root[data-design="funktional"] .hero__unter {
   max-width: 60ch;
   font-size: 1.1rem;
-  color: var(--schrift);
+  color: var(--hero-schrift);
 }
 
 :root[data-design="funktional"] .hero__marke {
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--schrift);
+  color: var(--hero-leise);
   font-size: 1rem;
   font-weight: 600;
 }
 
 :root[data-design="funktional"] .hero__bild img {
-  border: 1px solid var(--rand);
+  border: 1px solid var(--hero-linie);
   border-radius: 0;
   box-shadow: none;
   transform: none;
@@ -1277,7 +1298,7 @@
 }
 
 :root[data-design="funktional"] .hero__punkte a {
-  color: var(--link);
+  color: var(--hero-schrift);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1288,7 +1309,7 @@
 
 :root[data-design="funktional"] .hero__ticket {
   border: 1px solid var(--rand);
-  border-top: 4px solid var(--blau);
+  border-top: 4px solid var(--hero-akzent);
   border-radius: 0;
   box-shadow: none;
 }

@@ -39,7 +39,7 @@ disableKinds = ["taxonomy", "term"]
   fax = "07641 465 199"
   mail = "poststelle@ghse.de"
 
-  # Acht Gestaltungsvarianten derselben Seiten. `design` ist der Einstieg
+  # Neun Gestaltungsvarianten derselben Seiten. `design` ist der Einstieg
   # ohne gespeicherte Wahl; `?design=<id>` und der Umschalter wechseln die
   # Variante. Neo steht in main.css (ohne eigene CSS-Datei), jede weitere
   # bringt eine auf data-design="<id>" begrenzte Datei mit. Ein weiteres
@@ -85,6 +85,11 @@ disableKinds = ["taxonomy", "term"]
     name = "Neo Ruhig"
     kurz = "Neo Ruhig"
     css = "css/neo-ruhig.css"
+  [[params.designs]]
+    id = "neo-ruhig-blau"
+    name = "Neo Ruhig Blau"
+    kurz = "Neo Ruhig Blau"
+    css = "css/neo-ruhig-blau.css"
   [[params.designs]]
     id = "kompass"
     name = "Kompass"

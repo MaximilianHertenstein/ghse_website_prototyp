@@ -25,9 +25,9 @@ from playwright.sync_api import sync_playwright
 
 BASIS = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8735").rstrip("/") + "/"
 SEITEN = ["/", "/downloads/", "/schularten/technisches-gymnasium/", "/news/besuch-aus-china/", "/404.html"]
-THEMES = ["neobrutalismus", "klar", "funktional", "modern", "lesebuch", "design-06", "neo-ruhig", "kompass"]
+THEMES = ["neobrutalismus", "klar", "funktional", "modern", "lesebuch", "design-06", "neo-ruhig", "neo-ruhig-blau", "kompass"]
 NEU = {"funktional", "modern", "lesebuch", "design-06", "kompass"}
-RUHIG = {"neo-ruhig"}
+RUHIG = {"neo-ruhig", "neo-ruhig-blau"}
 BREITEN = [1440, 1024, 768, 390, 320]
 KEIN_UEBERLAUF = "html,body{overflow-x:visible !important}"
 
@@ -153,7 +153,7 @@ def main():
         for b in befunde[:40]:
             print("   ", b)
         sys.exit(1)
-    print("Alle acht Varianten ohne Befund.")
+    print("Alle neun Varianten ohne Befund.")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,44 @@
+/* Neo Ruhig Blau: dieselbe begradigte Neo-Welt wie „neo-ruhig“, aber mit
+   einem Hero in GHSE-Blau statt Gelb. Die Variante erbt alle Regeln aus
+   main.css und begradigt wie neo-ruhig die gekippten Flächen. Nur der Hero
+   bekommt eine eigene Farbwelt: blaue Fläche, weiße Typografie, gelber
+   Akzent und ein weißer Bildrahmen. Jede Regel ist auf
+   :root[data-design="neo-ruhig-blau"] begrenzt. */
+
+:root[data-design="neo-ruhig-blau"] .chip--akzent,
+:root[data-design="neo-ruhig-blau"] .marke,
+:root[data-design="neo-ruhig-blau"] .hero__punkte li:nth-child(odd),
+:root[data-design="neo-ruhig-blau"] .hero__punkte li:nth-child(even),
+:root[data-design="neo-ruhig-blau"] .hero__bild img,
+:root[data-design="neo-ruhig-blau"] .instabeitrag__plakette,
+:root[data-design="neo-ruhig-blau"] .instaraster li:nth-child(4n + 2) .instabeitrag__plakette,
+:root[data-design="neo-ruhig-blau"] .instaraster li:nth-child(4n + 3) .instabeitrag__plakette,
+:root[data-design="neo-ruhig-blau"] .schulleben li:nth-child(3n + 1) img,
+:root[data-design="neo-ruhig-blau"] .schulleben li:nth-child(3n + 3) img {
+  transform: none;
+}
+
+:root[data-design="neo-ruhig-blau"] .hero {
+  background: var(--blau);
+  color: var(--weiss);
+  border-bottom-color: var(--orange);
+}
+
+:root[data-design="neo-ruhig-blau"] .hero__titel,
+:root[data-design="neo-ruhig-blau"] .hero__unter {
+  color: var(--weiss);
+}
+
+:root[data-design="neo-ruhig-blau"] .hero__titel::after {
+  background: var(--gelb);
+}
+
+:root[data-design="neo-ruhig-blau"] .hero__bild img {
+  border-color: var(--weiss);
+}
+
+/* Auf den weißen Karten im Hero bleibt der Fokus schwarz, in der dunklen
+   Variante weiß; currentColor trifft beide Fälle. */
+:root[data-design="neo-ruhig-blau"] .hero :focus-visible {
+  outline-color: currentColor;
+}

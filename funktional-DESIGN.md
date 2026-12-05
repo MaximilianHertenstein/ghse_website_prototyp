@@ -62,8 +62,9 @@ in den beiden dunklen Sätzen. Alles Weitere benutzt Tokens.
 | --- | --- | --- |
 | Papier | `#FFFFFF` | Grundfläche, Karten, Tabellen |
 | Schrift | `#000000` | Fließtext, Überschriften, Linien, Ränder |
-| GHSE-Blau | `#114C92` | Links, aktive Navigation, Fokus, blaue Kanten |
-| GHSE-Gelb | `#F6DC56` | Marken, Tabellenkopf, kleine Flächen |
+| GHSE-Blau | `#114C92` | Hero-Fläche hell, Links, aktive Navigation, Fokus, blaue Kanten |
+| Hero-Blau dunkel | `#0B2F5C` | Hero-Fläche im dunklen Modus |
+| GHSE-Gelb | `#F6DC56` | Hero-Unterstreichung, Marken, Tabellenkopf, kleine Flächen |
 | GHSE-Orange | `#EE7330` | Unterstreichungen, Zitatkante, Warnung |
 
 - **Schrift:** Hanken Grotesk (variabel, 400–700), selbst gehostet unter
@@ -73,17 +74,19 @@ in den beiden dunklen Sätzen. Alles Weitere benutzt Tokens.
 - **Form:** Radius 0, Rahmen 1 px, keine Schatten. Einzige Linienstärken:
   1 px für Struktur, 2 px für aktive Unterstreichungen, 4 px für farbige
   Kanten an Karten, Fuß und Zitaten.
-- **Dunkel:** schwarze Fläche, weiße Schrift und Linien; Links und Fokus in
-  Gelb, Gelb/Orange/Blau bleiben Akzente. Der Fuß bleibt schwarz.
+- **Dunkel:** schwarze Fläche, weiße Schrift und Linien; der Hero liegt in
+  einem dunklen GHSE-Blau (`#0B2F5C`); Links und Fokus in Gelb,
+  Gelb/Orange/Blau bleiben Akzente. Der Fuß bleibt schwarz.
 
 ## 3. Komponenten
 
 - **Kopf:** weiße Leiste mit schwarzer Unterkante; Logo, Schnellzugriffe,
   Stilwahl. Hauptnavigation schwarz, aktive Seite als blaue Fläche mit weißer
   Schrift. Unter 1200 px dasselbe Aufklappmenü wie in den anderen Varianten.
-- **Hero:** weiße Fläche, kein großer Bildteppich. H1 2,9 rem, Leitsatz,
-  Abschlüsse als einfache Textlinks mit blauer Unterstreichung, Foto rechts
-  mit 1-px-Rahmen. Auf dem Telefon Text, Abschlüsse, Foto.
+- **Hero:** GHSE-blaue Vollfläche (`#114C92`) mit weißer Typografie, gelber
+  Unterstreichung und hellem Bildrahmen; die Abschlüsse sind weiße Textlinks
+  mit gelbem Hover. Kein großer Bildteppich; H1 2,9 rem, Leitsatz; Foto
+  rechts mit 1-px-Rahmen. Auf dem Telefon Text, Abschlüsse, Foto.
 - **Sektionen:** H2 mit 2-px-Schwarzlinie; kein Kicker. Ruhige Abstände.
 - **Karten:** weiße Fläche, 1-px-Rahmen, kein Radius, kein Schatten. Bild
   oben, Text, ein Textlink. Kategorie als gelbe Marke mit schwarzer Kontur.
@@ -104,9 +107,12 @@ in den beiden dunklen Sätzen. Alles Weitere benutzt Tokens.
 
 ## 4. Zugänglichkeit
 
-- Text und Links: Schwarz auf Weiß (21:1), Blau auf Weiß (8,5:1); Gelb nur
-  als Fläche mit schwarzer Schrift (12,9:1), Orange nur als Linie/Kante.
-- Fokus: 4-px-Ring in Blau mit 4 px Abstand, sofort sichtbar.
+- Text und Links: Schwarz auf Weiß (21:1), Blau auf Weiß (8,5:1); Weiß auf
+  Hero-Blau (8:1), Hellblau auf Hero-Blau (6,5:1); Gelb nur als Fläche mit
+  schwarzer Schrift (12,9:1) oder als hero-interner Akzent, Orange nur als
+  Linie/Kante.
+- Fokus: 4-px-Ring in Blau mit 4 px Abstand; im Hero `currentColor`, damit
+  er auf Blau und auf den weißen Karten sichtbar bleibt.
 - Zeigeziele: mindestens 44 px; kleine Textlinks mit unsichtbar vergrößerter
   Fläche.
 - Keine Information hängt an Farbe allein; aktive Navigation trägt zusätzlich

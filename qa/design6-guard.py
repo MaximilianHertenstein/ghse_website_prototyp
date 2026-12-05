@@ -31,6 +31,7 @@ BASELINE = Path(__file__).resolve().parent / "design6-baseline.json"
 ORDNER = ("assets", "layouts", "content", "static")
 THEME_ID = "design-06"
 ZUSATZ_NACH_DESIGN6 = "neo-ruhig"
+BLAU = "neo-ruhig-blau"
 KOMPASS = "kompass"
 ERWARTETE_DESIGNS = ["neobrutalismus", "klar", "funktional", "modern", "lesebuch"]
 
@@ -42,6 +43,8 @@ AUSNAHMEN = {
     "layouts/_partials/schriften-lesebuch.html": "cc36d16502822e45ab6e1469a080022d72350c257ea25dfb05a0b8eecd440958",
     "static/bilder/themes/lesebuch.webp": "a6fb5c6aabba59c9152466bf67d4d51354b9db28c420b06cf485c3942db5efbb",
     "assets/css/main.css": "7303e23dfa9d6fa95cc4c2789509f685173566e61f3f4aca82c4f932513ce62c",
+    "assets/css/funktional.css": "536b4e33a3c8020570ddad6bbd09f048ea36ff2213f6ab504a6fd02fb4c781c1",
+    "static/bilder/themes/funktional.webp": "8630ae4c09bc106942225c56906eb30316525f50ff865efc42f56cdcd7a12d57",
     "content/_index.md": "83041af2cd03deb692e891631d2630e19648597b17ceb95ccb9666f31e5fa265",
     "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
     "layouts/home.html": "ef71a571ecfcc59dcebb6a68ff5e5e6137e0c8347dc12540594965ecc16320f6",
@@ -145,10 +148,12 @@ def pruefen():
         [THEME_ID, ZUSATZ_NACH_DESIGN6],
         [ZUSATZ_NACH_DESIGN6, KOMPASS],
         [THEME_ID, ZUSATZ_NACH_DESIGN6, KOMPASS],
+        [ZUSATZ_NACH_DESIGN6, BLAU, KOMPASS],
     )
     if zusatz not in erlaubt:
         fehler.append("hugo.toml: zusätzliche Designs sind nicht "
-                      f'"{THEME_ID}", "{ZUSATZ_NACH_DESIGN6}" und "{KOMPASS}"')
+                      f'"{THEME_ID}", "{ZUSATZ_NACH_DESIGN6}", '
+                      f'"{BLAU}" und "{KOMPASS}"')
 
     print(f"Schutzstand {daten['base']}: {len(daten['files'])} Dateien geprüft, "
           f"{len(neu_designs)} Designs registriert")

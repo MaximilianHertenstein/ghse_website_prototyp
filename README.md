@@ -740,8 +740,9 @@ layouts/            baseof.html, home.html, 404.html
   news/             section.html, page.html
   schularten/       section.html, page.html
   downloads/        section.html
-assets/css/         main.css (Neo), neo-ruhig.css, klar.css, funktional.css,
-                    modern.css, lesebuch.css, design-06.css, kompass.css
+assets/css/         main.css (Neo), neo-ruhig.css, neo-ruhig-blau.css,
+                    klar.css, funktional.css, modern.css, lesebuch.css,
+                    design-06.css, kompass.css
                     – Hugo Pipes: minify + fingerprint
 assets/js/          nav.js, video.js, design.js, instagram.js – Hugo Pipes: minify + fingerprint
 assets/fonts/klar/  Roboto und Poppins für Klar
@@ -787,20 +788,21 @@ recherche/          Roh-Extrakte der Originalseite (Arbeitsstand, nicht eingeche
 * **Strukturierung:** Inhalte sind getrennte Markdown-Dateien mit Schlüssel-
   werten; Kategorien und Gruppen entstehen aus den Daten, nicht aus der Vorlage.
 
-### Gestaltungsvarianten (acht Themes)
+### Gestaltungsvarianten (neun Themes)
 
-Dieselben Seiten gibt es in acht Aussehen; alle nutzen dieselben Templates,
+Dieselben Seiten gibt es in neun Varianten; alle nutzen dieselben Templates,
 Inhalte und URLs:
 
 | Kennung | Kurzform | Aussehen |
 | --- | --- | --- |
 | `neobrutalismus` | Neo | GHSE-Gelb/Orange/Blau, harte Schatten, Inter |
 | `klar` | Klar | Clean, Weißraum, Roboto/Poppins, GHSE-Farben sparsam (Einstieg) |
-| `funktional` | Funktional | Weiß/Schwarz, Hanken Grotesk, Logofarben als Akzente, flache Kästen |
+| `funktional` | Funktional | Blauer Hero, weiße Flächen, Hanken Grotesk, GHSE-Logofarben als Akzente, flache Kästen |
 | `modern` | Modern | Marineblau/GHSE-Blau/Gelb/Orange, Familjen Grotesk, weiße Karten |
 | `lesebuch` | Lesebuch | Graugrünes Papier, blaue Kopfleiste als Verzeichnis, Public Sans, Tafeln statt Karten, ein gelbes Lesebändchen |
 | `design-06` | Wegw. | GHSE-Blauverlauf als Wand, weiße Emailschilder, gelbe Zielwege, Archivo, Standortleiste und Spezifikationsetiketten |
 | `neo-ruhig` | Neo Ruhig | Wie Neo, aber ohne jede Schräglage; Farben, Kontraste, Schatten und Inter unverändert |
+| `neo-ruhig-blau` | Neo Ruhig Blau | Wie Neo Ruhig, aber mit blauem Hero, weißer Schrift, gelber Unterstreichung und weißem Bildrahmen |
 | `kompass` | Kompass | GHSE-Blauverlauf, helle Mineralfächen, Sora/Figtree, stehende Orientierungsspalte links, Inhaltsbühne rechts, nummerierte Abschlussmatrix |
 
 * **Umschalter:** `_partials/stilwahl.html` steht ab 1101 px in der
@@ -813,9 +815,9 @@ Inhalte und URLs:
 * **Laden:** `klar.css` wird auf jeder Seite mitgeladen, wirkt aber nur
   unter `:root[data-design="klar"]`. Roboto/Poppins (Klar), Hanken Grotesk
   (Funktional), Familjen Grotesk (Modern), Public Sans (Lesebuch), Archivo
-  (Wegweiser) sowie Sora und Figtree (Kompass) stehen als `@font-face`
-  bereit und werden erst geladen, wenn die Variante sie benutzt (kein
-  Preload, `font-display: swap`).
+  (Wegweiser), Inter (Neo Ruhig und Neo Ruhig Blau) sowie Sora und Figtree
+  (Kompass) stehen als `@font-face` bereit und werden erst geladen, wenn
+  die Variante sie benutzt (kein Preload, `font-display: swap`).
 * **Kompatibilität:** Die neuen Theme-Dateien fixieren die vorherige Breite
   des Theme-Feldes für Neo/Klar (59,78 px / 72 px). Dadurch bleiben die
   bestehenden Köpfe pixelgleich, ohne deren CSS zu ändern.
@@ -837,7 +839,13 @@ Inhalte und URLs:
   ausschließlich `transform: none` unter
   `:root[data-design="neo-ruhig"]`; Neobrutalismus und `main.css` bleiben
   unverändert.
-* **Kompass:** Das achte Theme ist eine eigenständige Designwelt. Auf der
+* **Neo Ruhig Blau:** Das achte Theme erbt Neo Ruhig und färbt nur den
+  Hero in GHSE-Blau. Die Hero-Typografie wird weiß, die Unterstreichung
+  gelb, der Bildrahmen weiß; Karten und Chips bleiben weiß mit schwarzer
+  Schrift. Der Bereich „Unsere Schularten“ und alle folgenden Bänder
+  bleiben wie bei Neo Ruhig. `qa/neo-ruhig-blau-isolation.py` prüft die
+  Isolation und den blauen Hero.
+* **Kompass:** Das neunte Theme ist eine eigenständige Designwelt. Auf der
   Startseite steht links eine stehende Orientierungsspalte, rechts die
   Inhaltsbühne; der Hero verbindet das Schulgebäude mit einer nummerierten
   Fünf-Wege-Matrix der Abschlüsse. Sora und Figtree sind lokal eingebunden
@@ -851,14 +859,15 @@ Inhalte und URLs:
   [Funktional](static/bilder/themes/funktional.webp),
   [Modern](static/bilder/themes/modern.webp),
   [Lesebuch](static/bilder/themes/lesebuch.webp),
-  [Neo Ruhig](static/bilder/themes/neo-ruhig.webp) und
+  [Neo Ruhig](static/bilder/themes/neo-ruhig.webp),
+  [Neo Ruhig Blau](static/bilder/themes/neo-ruhig-blau.webp) und
   [Kompass](static/bilder/themes/kompass.webp); der bestehende
   Umschalter bleibt ein natives Auswahlfeld ohne Bildkonvention.
 * **QA:** `qa/kontrast.py` prüft Neo, `qa/kontrast_klar.py` prüft Klar
   (Hell und Dunkel, AAA). `qa/klar_pruefung.py <bau>` misst die
-  Klar-Variante im Browser; `qa/themes.py <url>` prüft alle acht Varianten
+  Klar-Variante im Browser; `qa/themes.py <url>` prüft alle neun Varianten
   auf Überlauf, Schriftgrößen, Kontraste und Zeigeziele, die neuen
-  Varianten zusätzlich auf Versalien und Neo Ruhig auf Rotation;
+  Varianten zusätzlich auf Versalien und Neo Ruhig/Blau auf Rotation;
   `qa/design.py <url>` prüft Umschalter, Speicherung, Neuladen und
   `?design=klar` (inklusive Sora/Figtree für Kompass). `qa/theme-guard.py`
   vergleicht alle 681 vorhandenen Layout-, Asset-, Inhalts- und statischen
@@ -985,7 +994,7 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   dokumentierten Gründen für 44c/79/77 gewaivert. `qa/layout.py` meldet
   0 Befunde (auch die Ankersprünge unter Sprungleiste und Kopf),
   `qa/reflow.py` 902 Kombinationen ohne Überlauf, `qa/themes.py`
-  8 × 5 × 5 ohne Befund, `qa/linkcheck.py` 5973 Ziele ohne Fehlschlag.
+  9 × 5 × 5 ohne Befund, `qa/linkcheck.py` 6056 Ziele ohne Fehlschlag.
   Lighthouse-Accessibility hell: 100; axe-core im Dunkelmodus: 0
   Verstöße auf Startseite, Downloads und TG-Detailseite.
 * Pages CMS: Der offizielle 3.0.1-Validator meldet keine Befunde für
