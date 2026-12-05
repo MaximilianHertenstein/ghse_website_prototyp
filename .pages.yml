@@ -242,6 +242,23 @@ content:
             component: redaktionslink
             label: Link
             description: Interner Pfad, vollständige HTTPS-Adresse oder mailto-Link.
+      - name: schularten_karten
+        label: Karten auf der Startseite
+        description: Wähle ein bis vier Schularten für den Abschnitt „Unsere Schularten“. Die Reihenfolge entspricht der Anzeige.
+        type: select
+        options:
+          multiple: true
+          min: 1
+          max: 4
+          values:
+            - { value: "schularten/technisches-gymnasium", label: "Technisches Gymnasium" }
+            - { value: "schularten/sozialwissenschaftliches-gymnasium", label: "Sozialwissenschaftliches Gymnasium" }
+            - { value: "schularten/zweijahrige-berufsfachschulen", label: "Zweijährige Berufsfachschulen" }
+            - { value: "schularten/berufsvorbereitende-schularten", label: "Berufsvorbereitende Schularten" }
+            - { value: "schularten/berufsschule", label: "Berufsschule" }
+            - { value: "schularten/pflege", label: "Pflege" }
+            - { value: "schularten/berufskolleg-informationstechnische-assistenten", label: "Berufskolleg Informationstechnik" }
+            - { value: "schularten/einjahrige-berufsfachschulen", label: "Einjährige Berufsfachschulen" }
       - name: termine_text
         label: Termine – Einleitung
         type: text

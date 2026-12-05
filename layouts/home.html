@@ -53,10 +53,10 @@
     </div>
 
     <div class="raster raster--2">
-      {{- $karten := slice "schularten/technisches-gymnasium"
-                           "schularten/sozialwissenschaftliches-gymnasium"
-                           "schularten/zweijahrige-berufsfachschulen"
-                           "schularten/berufsvorbereitende-schularten" }}
+      {{- $karten := .Params.schularten_karten | default (slice "schularten/technisches-gymnasium"
+                                                               "schularten/sozialwissenschaftliches-gymnasium"
+                                                               "schularten/zweijahrige-berufsfachschulen"
+                                                               "schularten/berufsvorbereitende-schularten") }}
       {{- range $karten }}
         {{- with site.GetPage . }}{{ partial "karte-schulart.html" . }}{{ end }}
       {{- end }}

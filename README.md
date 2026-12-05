@@ -682,6 +682,9 @@ oder **Rechtliches**. In der Seitenleiste stehen außerdem die Knöpfe
 - **Nächsten Termin im Kopfbereich:** Unter **Startseite** im Feld
   **Nächster Termin** Bezeichnung, Datum, Ort und Link eintragen. Der
   Termin verschwindet nach seinem Datum automatisch beim nächsten Bau.
+- **Karten auf der Startseite:** Unter **Startseite** im Feld **Karten
+  auf der Startseite** ein bis vier Schularten auswählen. Auswahl und
+  Reihenfolge bestimmen den Abschnitt „Unsere Schularten“.
 - **Service-Karten:** Unter **Startseite** im Feld **Service-Karten** die
   vier Karten bearbeiten. Jede Karte hat Titel, Text und optionale Links;
   die Reihenfolge in der Liste entspricht der Anzeige.

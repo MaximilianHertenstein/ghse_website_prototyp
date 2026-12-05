@@ -6,6 +6,13 @@ untertitel: "Vom Hauptschulabschluss über die mittlere Reife und die Fachhochsc
 bild: "/bilder/hero-schule.webp"
 bildAlt: "Das Schulgebäude der GHSE in Emmendingen mit dem gelb markierten Gebäudeübergang, umgeben von Bäumen und Wiesen"
 
+# Karten im Abschnitt „Unsere Schularten“ (Auswahl und Reihenfolge)
+schularten_karten:
+  - "schularten/technisches-gymnasium"
+  - "schularten/sozialwissenschaftliches-gymnasium"
+  - "schularten/zweijahrige-berufsfachschulen"
+  - "schularten/berufsvorbereitende-schularten"
+
 # Termine: öffentliche Kalender pro Schulart (Nextcloud der GHSE)
 termine_text: "Für einen schulweiten Terminkalender ist unsere Schule zu groß. Wir haben uns daher etwas Neues überlegt. In Zukunft haben wir für Schularten oder mehrere Schularten eigene Kalender, die jede/r anschauen kann. Die Kalender können am Smartphone/Tablet auch abonniert werden."
 termine:
