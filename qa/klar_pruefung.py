@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browserprüfung der Variante „klar“ (siehe clean-DESIGN.md, Abschnitt 4 und 8).
+"""Browserprüfung der Variante „klar“ (siehe DESIGN.md).
 
 Prüft in Chromium (Hell und Dunkel, 1440 und 390 px) an einer Stichprobe von
 Seiten und misst in einem Sweep den waagerechten Überlauf aller Seiten bei

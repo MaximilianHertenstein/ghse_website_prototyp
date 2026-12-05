@@ -1,24 +1,17 @@
 #!/usr/bin/env python3
 """Layoutmessung des GHSE-Prototyps in Chromium (ohne npm-Toolchain).
 
-Misst die Prüfkriterien A1, A2 und A4 aus DESIGN-IDEEN.md an drei Breiten
-(1440/640/390 px) und prüft zusätzlich die Höhe des Mobilkopfs:
+Prüft an drei Breiten (1440/640/390 px):
 
-  A1  Nach einem Ankersprung liegt das Ziel vollständig unter Kopf und
-      Sprungleiste (getBoundingClientRect().top >= Kopfende + Leistenhöhe).
-  A2  Die Sprungleiste überlappt den Kopf nicht (0 px).
-  A4  Touch-Ziele erreichen auf grobem Zeiger mindestens 44 px (Buttons,
-      Chips, Kalender-Karten – Pflichtaktionen nach A4); Textlinks wie
-      .linkpfeil müssen die AA-Schwelle von 24 px erreichen. Gemessen wird
-      die kleinste sichtbare Fläche je Selektor. Headless-Chromium meldet
-      `pointer: coarse` nicht, deshalb wird ab 640 px Breite geprüft – genau
-      dort greifen die CSS-Regeln laut Media-Query auch.
+  - Nach einem Ankersprung liegt das Ziel vollständig unter Kopf und
+    Sprungleiste.
+  - Die Sprungleiste überlappt den Kopf nicht.
+  - Touch-Ziele erreichen 44 px (Buttons, Chips, Kalender-Karten) bzw.
+    24 px für Textlinks wie .linkpfeil.
 
-Dazu baut das Skript die Seite nach einem temporären Verzeichnis, hängt dort
-eine Mess-Seite mit eingebetteten iframes an (gleicher Ursprung, damit der
-Messcode in die Seite hineinschauen darf) und öffnet sie in Chromium
---dump-dom. Das entspricht der in DESIGN-IDEEN.md Abschnitt 12 beschriebenen
-Messmethode.
+Das Skript baut die Seite in ein temporäres Verzeichnis, hängt dort eine
+Mess-Seite mit eingebetteten iframes an und öffnet sie in Chromium
+--dump-dom.
 
 Aufruf:  python3 qa/layout.py            (setzt ein fertiges public/ voraus)
          python3 qa/layout.py --bauen    (baut vorher mit `hugo -D`)
@@ -38,12 +31,9 @@ import threading
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BREITEN = [1440, 640, 390]
 ZIELE = ["/", "/news/", "/downloads/", "/schularten/technisches-gymnasium/"]
-# Selektoren mit der zugehörigen Zielhöhe. A4 (DESIGN-IDEEN §7) verlangt
-# ≥ 44 px auf grobem Zeiger ausdrücklich nur für Buttons, Chips und
-# Kalender-Karten – das sind die Pflichtaktionen. Textlinks wie .linkpfeil
-# sind dort nicht aufgeführt; für sie gilt die AA-Schwelle von 24 px.
-# In Fließtext gesetzte Ausdrucke (.fliesstext .linkpfeil) bleiben bewusst
-# außen vor – sie stehen im Satz, nicht als eigenes Ziel.
+# Zielhöhen: 44 px für Buttons, Chips und Kalender-Karten, 24 px für
+# Textlinks wie .linkpfeil. Ausdrucke im Fließtext bleiben außen vor, weil
+# sie im Satz stehen und kein eigenes Ziel sind.
 A4_ZIELE = {
     ".btn--klein": 44, ".chip": 44, ".kalender": 44,
     ".menueknopf": 44, ".modusknopf": 44, ".sprungleiste a": 44,

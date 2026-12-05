@@ -85,7 +85,9 @@ GitHub-Pages-Bau aus.
 - **Schularten:** Bildungsgänge und Richtungen mit Bildern, Downloads,
   Karten und Reihenfolge.
 - **Downloads:** Dokumente mit Titel, Beschreibung, Kategorie und Reihenfolge.
-- **Einzelseiten:** alle Textseiten inklusive Übersichtsseiten und Rechtliches.
+- **Seiten:** alle Textseiten außer Startseite, Aktuelles, Schularten und Downloads.
+  Neue Seiten lassen sich hier anlegen. «Unsere Schule» mit dem Leitbild bleibt
+  ein eigener Eintrag.
 
 ### Medien
 
@@ -110,7 +112,9 @@ erst beim Scrollen und fällt auf die Karten in `data/instagram.yaml` zurück.
 
 - Seitenpfade und Dateinamen nicht umbenennen: URLs und interne Links hängen
   daran. Umbenennen ist in Pages CMS deshalb für Sammlungen gesperrt.
-- Neue Meldungen und Downloads erhalten ihren Dateinamen aus dem Titel.
+- Neue Seiten, Meldungen und Downloads erhalten ihren Dateinamen aus dem Titel.
+  Eine neue Seite liegt danach unter `/<dateiname>/`; den Navigationseintrag
+  ergänzt du anschließend unter «Navigation».
 - Technische Felder wie `build` werden beim Speichern erhalten; die
   Download-Seiten erben `build.render: never` aus `content/downloads/_index.md`.
 - Richtungsseiten erben «keine eigene Karte» von ihrer Schulart. Die Karte
@@ -167,8 +171,6 @@ Weitere Prüfungen:
 - `qa/klar_pruefung.py`, `qa/kontrast.py` und `qa/kontrast_klar.py` prüfen
   Farben, Schriftgrößen und Bedienziele.
 - `qa/unterpfad.py` prüft den Bau unter dem GitHub-Pages-Unterpfad.
-- `qa/treue.py`, `qa/paare.py` und `qa/satzpruefung.py` vergleichen Texte mit
-  den Originalquellen.
 
 Die Schutzprüfung vergleicht alle Dateien unter `assets/`, `layouts/`,
 `content/` und `static/` mit `qa/theme-baseline.json`. Nach einer bewussten

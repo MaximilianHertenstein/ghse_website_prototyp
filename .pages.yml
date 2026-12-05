@@ -711,297 +711,53 @@ content:
           - { name: description, component: metabeschreibung }
           - { name: body, component: seiteninhalt }
 
-  - name: schule
-    label: Schule und Schulleben
-    type: group
-    items:
-      - name: die_ghse
-        label: Die GHSE
-        type: file
-        path: content/die-ghse.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: bilder, component: bildraster }
-          - { name: body, component: seiteninhalt }
-      - name: unsere_schule
-        label: Unsere Schule
-        type: file
-        path: content/unsere-schule.md
-        fields:
-          - name: title
-            component: seitentitel
-          - name: description
-            component: metabeschreibung
-          - name: bilder
-            component: bildraster
-          - name: leitbild_punkte
-            label: Leitbildpunkte
-            type: object
-            list:
-              collapsible:
-                collapsed: true
-                summary: "{name}"
-            fields:
-              - name: name
-                label: Punkt
-                type: string
-                required: true
-              - name: farbe
-                label: Farbe
-                type: select
-                required: true
-                options:
-                  values: [blau, gelb, orange, gruen, magenta, vielfalt]
-          - name: body
-            component: seiteninhalt
-      - name: fachgruppen
-        label: Fachgruppen
-        type: file
-        path: content/fachgruppen.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: foerderverein
-        label: Förderverein
-        type: file
-        path: content/foerderverein.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: bilder, component: bildraster }
-          - { name: body, component: seiteninhalt }
-      - name: schulleben
-        label: Schulleben
-        type: file
-        path: content/schulleben.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: mint
-        label: MINT-freundliche Schule
-        type: file
-        path: content/mint.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: unesco
-        label: UNESCO-Projektschule
-        type: file
-        path: content/unesco.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: unesco-aktivitaeten
-        label: UNESCO-Aktivitäten
-        type: file
-        path: content/unesco-aktivitaeten.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: erasmus
-        label: Erasmus+
-        type: file
-        path: content/erasmus.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: praktikum_fuer_studierende
-        label: Praktikum für Lehramtsstudierende
-        type: file
-        path: content/praktikum-fuer-studierende.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
+  - name: seiten
+    label: Seiten
+    type: collection
+    path: content
+    description: Textseiten außer Startseite, Aktuelles, Schularten und Downloads.
+    create: { label: Neue Seite }
+    subfolders: false
+    exclude: [_index.md, unsere-schule.md]
+    filename: "{primary}.md"
+    operations:
+      rename: false
+    view:
+      primary: title
+      fields: [title, description]
+      search: [title, description]
+      sort: [title]
+      default: { sort: title, order: asc }
+    fields:
+      - { name: title, component: seitentitel }
+      - { name: description, component: metabeschreibung }
+      - { name: bilder, component: bildraster }
+      - { name: body, component: seiteninhalt }
 
-  - name: service
-    label: Service und Formulare
-    type: group
-    items:
-      - name: anfahrt
-        label: Anfahrt
-        type: file
-        path: content/anfahrt.md
+  - name: unsere_schule
+    label: Unsere Schule und Leitbild
+    type: file
+    path: content/unsere-schule.md
+    fields:
+      - { name: title, component: seitentitel }
+      - { name: description, component: metabeschreibung }
+      - { name: bilder, component: bildraster }
+      - name: leitbild_punkte
+        label: Leitbildpunkte
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
         fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: anmeldeformulare
-        label: Anmeldeformulare
-        type: file
-        path: content/anmeldeformulare.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: bewo
-        label: Bewerbung online / BewO
-        type: file
-        path: content/bewo.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: infoveranstaltung
-        label: Infoveranstaltung
-        type: file
-        path: content/infoveranstaltung.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: krankmeldung
-        label: Krankmeldung
-        type: file
-        path: content/krankmeldung.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: nextcloud
-        label: Nextcloud
-        type: file
-        path: content/nextcloud.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: vertretungsplan
-        label: Vertretungsplan
-        type: file
-        path: content/vertretungsplan.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: projekte-und-software
-        label: Projekte und Software
-        type: file
-        path: content/projekte-und-software.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: bilder, component: bildraster }
-          - { name: body, component: seiteninhalt }
-
-  - name: schueler
-    label: Für Schülerinnen und Schüler
-    type: group
-    items:
-      - name: smv
-        label: SMV
-        type: file
-        path: content/smv.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: beratungssystem
-        label: Beratungssystem
-        type: file
-        path: content/beratungssystem.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: schulsozialarbeit
-        label: Schulsozialarbeit
-        type: file
-        path: content/schulsozialarbeit.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: av-dual-begleitung
-        label: AV-Dual Begleitung
-        type: file
-        path: content/av-dual-begleitung.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: berufsinformation
-        label: Berufsinformation
-        type: file
-        path: content/berufsinformation.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: oberstufeninformationen
-        label: Oberstufeninformationen
-        type: file
-        path: content/oberstufeninformationen.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: studienfahrten
-        label: Studienfahrten
-        type: file
-        path: content/studienfahrten.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: bilder, component: bildraster }
-          - { name: body, component: seiteninhalt }
-      - name: saferspace
-        label: Safer Space
-        type: file
-        path: content/saferspace.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: besser-ghse
-        label: besser@GHSE
-        type: file
-        path: content/besser-ghse.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: schulsanitaetsdienst
-        label: Schulsanitätsdienst
-        type: file
-        path: content/schulsanitaetsdienst.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: schulbienen
-        label: Schulbienen
-        type: file
-        path: content/schulbienen.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-
-  - name: rechtliches
-    label: Rechtliches
-    type: group
-    items:
-      - name: impressum
-        label: Impressum
-        type: file
-        path: content/impressum.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
-      - name: datenschutz
-        label: Datenschutz
-        type: file
-        path: content/datenschutz.md
-        fields:
-          - { name: title, component: seitentitel }
-          - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
+          - name: name
+            label: Punkt
+            type: string
+            required: true
+          - name: farbe
+            label: Farbe
+            type: select
+            required: true
+            options:
+              values: [blau, gelb, orange, gruen, magenta, vielfalt]
+      - { name: body, component: seiteninhalt }

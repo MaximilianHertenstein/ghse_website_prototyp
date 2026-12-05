@@ -25,6 +25,7 @@ __pycache__/
 # Lokale Agent-, Design- und Messwerkzeuge. Die Installationen bleiben auf
 # der Festplatte; skills-lock.json ist das Manifest zum Neuinstallieren.
 /.agents/
+/.claude/
 /.codex/
 /.hallmark/
 /.impeccable/
