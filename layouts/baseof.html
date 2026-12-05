@@ -1,6 +1,12 @@
 {{- $hinweis := readFile "data/hinweisleiste.yaml" | transform.Unmarshal -}}
 {{- $hinweistext := strings.TrimSpace ($hinweis.text | default "") -}}
-{{- $zeigeHinweis := and $hinweis.aktiv $hinweistext -}}
+{{- $heute := now.Format "2006-01-02" -}}
+{{- $von := "" -}}
+{{- $bis := "" -}}
+{{- with $hinweis.von }}{{ $von = (time.AsTime .).Format "2006-01-02" }}{{ end -}}
+{{- with $hinweis.bis }}{{ $bis = (time.AsTime .).Format "2006-01-02" }}{{ end -}}
+{{- $imZeitraum := and (or (not $von) (ge $heute $von)) (or (not $bis) (le $heute $bis)) -}}
+{{- $zeigeHinweis := and $hinweis.aktiv $hinweistext $imZeitraum -}}
 <!doctype html>
 <html lang="de">
 <head>

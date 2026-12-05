@@ -112,6 +112,20 @@ content:
         description: Ein kurzer Hinweis reicht. Einzelheiten kannst du verlinken.
         type: text
         options: { maxlength: 280 }
+      - name: von
+        label: Anzeigen ab (optional)
+        description: Leer lassen, um den Hinweis sofort anzuzeigen.
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+      - name: bis
+        label: Anzeigen bis (optional)
+        description: Der Hinweis verschwindet nach diesem Tag automatisch beim nächsten Website-Bau.
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
       - name: url
         component: redaktionslink
         label: Linkziel (optional)
@@ -339,7 +353,7 @@ content:
     operations:
       rename: false
     view:
-      fields: [title, date, quelle]
+      fields: [title, date, quelle, draft]
       search: [title, quelle, teaser]
       sort: [date, title]
       default: { sort: date, order: desc }
@@ -356,6 +370,11 @@ content:
         label: Quelle (z. B. GHSE oder Zeitung)
         type: string
         required: true
+      - name: draft
+        label: Entwurf (nicht veröffentlichen)
+        description: Entwürfe erscheinen nicht auf der Website. Zum Veröffentlichen den Schalter ausschalten.
+        type: boolean
+        default: false
       - name: quelle_url
         component: redaktionslink
         label: Link zur Quelle (optional)

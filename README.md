@@ -653,8 +653,11 @@ oder **Rechtliches**. In der Seitenleiste steht außerdem der Knopf
   Stellenangebot. Überschrift, Linkziel und Linkbeschriftung sind optional.
   Aktiviere **Hinweis auf der Website anzeigen** und speichere. Nach der
   Veröffentlichung steht die Leiste über der Navigation auf allen Seiten.
-  Zum Ausblenden schaltest du den Hinweis wieder aus; sein Text bleibt
-  zum Bearbeiten gespeichert.
+  Zum sofortigen Ausblenden schaltest du den Hinweis wieder aus; sein Text
+  bleibt zum Bearbeiten gespeichert. Für einen befristeten Hinweis trage
+  **Anzeigen ab** und **Anzeigen bis** ein; auf GitHub Pages erscheint
+  und verschwindet die Leiste beim täglichen Website-Bau, bei All-Inkl
+  beim nächsten manuellen Upload.
 - **Menü ändern:** Unter **Navigation** einen Eintrag in **Hauptmenü**
   oder **Schnellzugriff** öffnen. Hier bearbeitest du die Beschriftung,
   das Ziel und die Reihenfolge. Kleinere Zahlen erscheinen auf derselben
@@ -670,7 +673,8 @@ oder **Rechtliches**. In der Seitenleiste steht außerdem der Knopf
   sind optional. Bilder im Nachrichtentext fügst du mit `/image` aus
   der Mediathek ein. Zu einer Abbildung gehört ein Alt-Text. Die
   Startseite zeigt die drei veröffentlichten Meldungen mit dem neuesten
-  Datum.
+  Datum. Mit **Entwurf** bereitest du eine Meldung vor, ohne sie zu
+  veröffentlichen; sie erscheint erst, wenn du den Schalter ausschaltest.
 - **Ein Dokument hochladen oder ersetzen:** Unter **Downloads** einen
   Eintrag öffnen oder anlegen. Die Datei (z. B. PDF, DOC oder ZIP)
   direkt in der Mediathek **Dokumente** ablegen und im Feld **Datei**
@@ -710,7 +714,8 @@ manueller Schritt.
 ## 5. Technischer Aufbau
 
 ```
-.github/workflows/  deploy.yml (Pages-Pipeline: Hugo-Bau + Veröffentlichung)
+.github/workflows/  deploy.yml (Pages-Pipeline: Hugo-Bau + Veröffentlichung,
+                    täglich und bei Push)
                     deploy-ghse.yml (manueller Produktions-Upload nach All-Inkl)
                     instagram-feed.yml (stündlicher Feed-Schnappschuss auf
                     dem Branch instagram-feed)
@@ -977,9 +982,10 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   Lighthouse-Accessibility hell: 100; axe-core im Dunkelmodus: 0
   Verstöße auf Startseite, Downloads und TG-Detailseite.
 * Pages CMS: Der offizielle 3.0.1-Validator meldet keine Befunde für
-  Download-Referenzen, Linkfelder, Instagram-Aktion und Commit-Texte.
-  Die Navigation und die Hinweisleiste wurden im Browser mit dem
-  simulierten GitHub-Repository gespeichert und neu geladen.
+  Download-Referenzen, Linkfelder, Hinweis-Zeitraum, Entwürfe,
+  Instagram-Aktion und Commit-Texte. Die Navigation und die
+  Hinweisleiste wurden im Browser mit dem simulierten GitHub-Repository
+  gespeichert und neu geladen.
 * Worttreue gegen die Vorlage: alle Seiten mit eigener Quelle werden Wort für
   Wort gegen ihre Originalseite geprüft – `qa/treue.py`
   vergleicht die Folge der Wörter (Kopf-, Navigations- und Fußblock der
