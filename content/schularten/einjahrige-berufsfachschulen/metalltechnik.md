@@ -2,7 +2,6 @@
 title: "Metalltechnik (1BFM)"
 description: "Die einjährige Berufsfachschule Metalltechnik an der GHSE Emmendingen: Werkstattunterricht, Betriebspraktikum und berufspraktische Abschlussprüfung."
 kategorie: "Vollzeitschularten"
-karte: "nein"   # Untertafel der einjährigen Berufsfachschule: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/1bfm-1.webp"
 bildAlt: "Schüler an einer Fräsmaschine in der Metallwerkstatt"
 kurz: "Ein Jahr Metallwerkstatt: 26 Wochenstunden Praxis, 25 Tage Betriebspraktikum, Abschlussprüfung."

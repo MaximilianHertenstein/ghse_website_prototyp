@@ -1,4 +1,8 @@
 ---
+cascade:
+  - target:
+      path: "/schularten/berufsvorbereitende-schularten/**"
+    karte: "nein"
 title: "Berufsvorbereitende Schularten"
 description: "Berufsvorbereitung an der GHSE Emmendingen: AV-K, VABKW, AV-Dual, BVE und VABO als Übergang in eine Berufsausbildung oder eine weiterführende Schule."
 kategorie: "Vollzeitschularten"

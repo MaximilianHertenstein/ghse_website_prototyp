@@ -10,7 +10,6 @@
 /qa/*
 !qa/*.py
 !qa/*-baseline.json
-!qa/theme5-referenz.json
 /recherche/
 
 # Betriebssystem- und Editor-Reste

@@ -113,6 +113,8 @@ erst beim Scrollen und fällt auf die Karten in `data/instagram.yaml` zurück.
 - Neue Meldungen und Downloads erhalten ihren Dateinamen aus dem Titel.
 - Technische Felder wie `build` werden beim Speichern erhalten; die
   Download-Seiten erben `build.render: never` aus `content/downloads/_index.md`.
+- Richtungsseiten erben «keine eigene Karte» von ihrer Schulart. Die Karte
+  wird deshalb nicht im CMS gepflegt und erscheint nur als Untertafel.
 - Bilder brauchen einen Alternativtext. Bei Zeitungsscans beschreibt er den
   sichtbaren Ausschnitt.
 
@@ -150,25 +152,27 @@ Nach Änderungen an Templates, CSS oder Inhalten:
 python3 qa/linkcheck.py public       # interne Links und Anker
 python3 qa/reflow.py                 # 82 Seiten × 11 Breiten
 python3 qa/layout.py                 # Kopf, Anker, Touch-Ziele
-python3 qa/theme-guard.py            # Bestandsschutz der ersten Themes
-python3 qa/theme5-guard.py
-python3 qa/design6-guard.py
-python3 qa/kompass-isolation.py
+python3 qa/theme-guard.py            # alle geschützten Dateien
+python3 qa/design6-isolation.py
+python3 qa/neo-ruhig-isolation.py
 python3 qa/neo-ruhig-blau-isolation.py
+python3 qa/kompass-isolation.py
 ```
 
 Weitere Prüfungen:
 
-- `qa/extlinkcheck.py` prüft externe Links.
+- `qa/extlinkcheck.py` und `qa/livecheck.py` prüfen externe und Live-Ziele.
 - `qa/themes.py` und `qa/themebilder.py` vergleichen die Varianten im Browser
   (Playwright).
-- `qa/kontrast.py` und `qa/kontrast_klar.py` prüfen Farbpaare.
+- `qa/klar_pruefung.py`, `qa/kontrast.py` und `qa/kontrast_klar.py` prüfen
+  Farben, Schriftgrößen und Bedienziele.
+- `qa/unterpfad.py` prüft den Bau unter dem GitHub-Pages-Unterpfad.
 - `qa/treue.py`, `qa/paare.py` und `qa/satzpruefung.py` vergleichen Texte mit
   den Originalquellen.
 
-Die Guards schützen die bestehenden Gestaltungsvarianten über Prüfsummen in
-`qa/*-baseline.json`. Nach einer bewussten Änderung an einem geschützten Theme
-wird die Baseline mit der jeweiligen `--neu`-Option aktualisiert.
+Die Schutzprüfung vergleicht alle Dateien unter `assets/`, `layouts/`,
+`content/` und `static/` mit `qa/theme-baseline.json`. Nach einer bewussten
+Änderung wird der Stand mit `python3 qa/theme-guard.py --neu` neu geschrieben.
 
 ---
 

@@ -91,13 +91,13 @@ Die bestehenden Varianten sind über Prüfsummen geschützt:
 
 | Prüfung | Umfang |
 |---|---|
-| `qa/theme-guard.py` | frühe Bestandsvarianten |
-| `qa/theme5-guard.py` | Lesebuch und Bestand |
-| `qa/design6-guard.py` | neun registrierte Designs |
-| `qa/kompass-isolation.py` | Kompass-Regeln und Token |
+| `qa/theme-guard.py` | alle Dateien unter `assets/`, `layouts/`, `content/`, `static/` |
+| `qa/design6-isolation.py` | Wegweiser-Regeln |
+| `qa/neo-ruhig-isolation.py` | Neo-Ruhig-Regeln |
 | `qa/neo-ruhig-blau-isolation.py` | Neo-Ruhig-Blau-Regeln und Hero |
+| `qa/kompass-isolation.py` | Kompass-Regeln und Token |
 | `qa/themes.py` | alle Varianten im Browser |
 | `qa/themebilder.py` | Referenzaufnahmen |
 
-Nach einer bewussten Änderung an einem geschützten Theme wird die jeweilige
-Baseline mit `--neu` neu eingefroren.
+Nach einer bewussten Änderung wird der Stand mit
+`python3 qa/theme-guard.py --neu` neu eingefroren.

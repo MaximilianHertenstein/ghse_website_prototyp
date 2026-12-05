@@ -1,4 +1,8 @@
 ---
+cascade:
+  - target:
+      path: "/schularten/berufsschule/**"
+    karte: "nein"
 title: "Die Berufsschule"
 description: "Die Berufsschule der GHSE Emmendingen als duale Partnerin von Handwerk und Industrie mit den Bereichen Bautechnik, Elektrotechnik, Holztechnik, Kraftfahrzeugtechnik und Metalltechnik."
 kategorie: "Teilzeitschularten"

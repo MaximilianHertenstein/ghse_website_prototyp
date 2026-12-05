@@ -2,7 +2,6 @@
 title: "Elektrotechnik (2BFE)"
 description: "Die zweijährige gewerblich-technische Berufsfachschule Elektrotechnik an der GHSE Emmendingen: elektrotechnische Grundbildung mit dem Ziel Fachschulreife."
 kategorie: "Vollzeitschularten"
-karte: "nein"   # Untertafel der zweijährigen Berufsfachschule: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/2bfe-1.webp"
 bildAlt: "Schüler an einer Elektronik-Schalttafel mit Messgeräten"
 kurz: "Elektrotechnik mit Praxis: Schalttafeln, Messgeräte und Fachschulreife."

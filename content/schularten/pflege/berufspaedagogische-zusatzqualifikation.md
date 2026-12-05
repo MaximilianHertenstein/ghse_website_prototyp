@@ -2,7 +2,6 @@
 title: "Berufspädagogischen Zusatzqualifikation zur Praxisanleiterin / zum Praxisanleiter für Pflegeberufe (BFQ)"
 description: "Die berufspädagogische Zusatzqualifikation für Pflegeberufe an den GHSE Emmendingen: ein Schuljahr mit 300 Stunden, Voraussetzung ist eine abgeschlossene Pflegeausbildung und ein Jahr Berufserfahrung."
 kategorie: "Teilzeitschularten"
-karte: "nein"   # Untertafel der Pflege: eigene Seite, keine Karte auf der Übersicht
 bild: "/bilder/pflege-bfq.webp"
 bildAlt: "Portrait einer jungen Frau mit roter Brille vor grünem Hecken"
 kurz: "Ein Schuljahr berufspädagogische Qualifikation für Pflegekräfte."

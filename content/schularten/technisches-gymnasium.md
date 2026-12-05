@@ -1,4 +1,8 @@
 ---
+cascade:
+  - target:
+      path: "/schularten/technisches-gymnasium/**"
+    karte: "nein"
 title: "Technisches Gymnasium"
 description: "Das Technische Gymnasium der GHSE Emmendingen: Mechatronik/Technik, Informationstechnik und Technik und Management mit allgemeiner Hochschulreife."
 kategorie: "Vollzeitschularten"

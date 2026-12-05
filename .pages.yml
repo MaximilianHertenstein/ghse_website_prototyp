@@ -560,7 +560,7 @@ content:
     label: Schularten
     type: collection
     path: content/schularten
-    description: Bildungsgänge und ihre Richtungen, inklusive Bildern, Downloads und Karten.
+    description: Bildungsgänge und ihre Richtungen; Richtungsseiten erscheinen als Untertafeln, nicht als eigene Karten.
     create: { label: Neuer Bildungsgang }
     subfolders: true
     exclude: [_index.md]
@@ -569,8 +569,8 @@ content:
       rename: false
     view:
       primary: title
-      fields: [title, kategorie, karte]
-      search: [title, kurz]
+      fields: [title, kategorie, weight]
+      search: [title, kurz, abschluss]
       sort: [title, kategorie, weight]
       default: { sort: title, order: asc }
       foldersFirst: true
@@ -581,6 +581,7 @@ content:
         component: metabeschreibung
       - name: kategorie
         label: Schulart-Gruppe
+        description: Bestimmt die Gruppe auf der Schularten-Übersicht.
         type: select
         required: true
         options:
@@ -620,12 +621,8 @@ content:
           search: title
       - name: weight
         label: Reihenfolge
+        description: Kleinere Zahlen erscheinen in der Gruppe zuerst.
         type: number
-      - name: karte
-        label: Eigene Karte in der Schularten-Übersicht
-        type: select
-        options:
-          values: [ja, nein]
       - name: body
         component: seiteninhalt
 
@@ -679,6 +676,7 @@ content:
           message: Wähle eine Datei direkt aus der Mediathek «Dokumente» (ohne Unterordner).
       - name: weight
         label: Reihenfolge
+        description: Kleinere Zahlen erscheinen in der Kategorie zuerst.
         type: number
 
   - name: einleitungen

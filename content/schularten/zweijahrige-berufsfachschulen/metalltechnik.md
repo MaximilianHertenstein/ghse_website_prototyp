@@ -2,7 +2,6 @@
 title: "Metalltechnik (2BFM)"
 description: "Die zweijährige gewerblich-technische Berufsfachschule Metalltechnik an der GHSE Emmendingen: metalltechnische Grundbildung mit dem Ziel Fachschulreife."
 kategorie: "Vollzeitschularten"
-karte: "nein"   # Untertafel der zweijährigen Berufsfachschule: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/2bfm-5.webp"
 bildAlt: "Grüne Drehmaschinen in der Metallwerkstatt"
 bilder:

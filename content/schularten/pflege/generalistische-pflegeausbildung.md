@@ -2,7 +2,6 @@
 title: "Generalistische Pflegeausbildung"
 description: "Die generalistische Pflegeausbildung an den GHSE Emmendingen: drei Jahre Ausbildung zur Pflegefachfrau bzw. zum Pflegefachmann mit 2500 Stunden Praxis und 2100 Stunden Theorie, parallel möglich zum Bachelor Pflege."
 kategorie: "Teilzeitschularten"
-karte: "nein"   # Untertafel der Pflege: eigene Seite, keine Karte auf der Übersicht
 bild: "/bilder/pflege-generalistisch.webp"
 bildAlt: "Zwei Pflegekräfte in Uniform betreuen eine Patientin mit Sauerstoffmaske am Krankenbett"
 kurz: "Drei Jahre generalistisch: alle drei bisherigen Pflegeberufe in einem universellen Berufsbild."

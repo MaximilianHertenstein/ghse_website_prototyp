@@ -2,7 +2,6 @@
 title: "VABKF"
 description: "Das Vorqualifizierungsjahr Arbeit/Beruf in Kooperation mit einem SBBZ (VABKF) an den GHSE Emmendingen: zwei Jahre Berufsvorbereitung mit Abschluss auf dem Niveau des Hauptschulabschlusses."
 kategorie: "Vollzeitschularten"
-karte: "nein"   # Untertafel der Berufsvorbereitung: eigene Seite, keine Karte auf der Übersicht
 weight: 73
 ---
 

@@ -2,7 +2,6 @@
 title: "Hauswirtschaft und Ernährung (2BFH)"
 description: "Die zweijährige Berufsfachschule Hauswirtschaft und Ernährung an der GHSE Emmendingen: berufliche Grundbildung mit dem Ziel Fachschulreife."
 kategorie: "Vollzeitschularten"
-karte: "nein"   # Untertafel der zweijährigen Berufsfachschule: eigene Seite, keine eigene Karte
 bild: "/bilder/schularten/2bfh-1.webp"
 bildAlt: "Genähte Hipsterbeutel aus bunten Stoffen"
 kurz: "Ernährung, Erziehung und Haushaltsmanagement – mit Praxis in Küche und Werkstatt."

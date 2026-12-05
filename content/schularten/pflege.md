@@ -1,4 +1,8 @@
 ---
+cascade:
+  - target:
+      path: "/schularten/pflege/**"
+    karte: "nein"
 title: "Pflege"
 description: "Ausbildung in der Pflege an den GHSE Emmendingen: Generalistische Pflegeausbildung, ein- und zweijährige Altenpflegehilfe, dreijährige Altenpflege sowie die berufspädagogische Zusatzqualifikation für die Praxisanleitung."
 kategorie: "Teilzeitschularten"

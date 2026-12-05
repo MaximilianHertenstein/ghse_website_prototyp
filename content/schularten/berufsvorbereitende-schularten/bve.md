@@ -2,7 +2,6 @@
 title: "Berufsvorbereitende Einrichtung (BVE)"
 description: "Die Berufsvorbereitende Einrichtung (BVE) an den GHSE Emmendingen in Kooperation mit der Eduard-Spranger-Schule: Vorbereitung auf das Arbeitsleben und die Arbeitsplatzreife."
 kategorie: "Vollzeitschularten"
-karte: "nein"   # Untertafel der Berufsvorbereitung: eigene Seite, keine Karte auf der Übersicht
 weight: 74
 ---
 
