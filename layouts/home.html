@@ -1,5 +1,6 @@
 {{ define "inhalt" }}
 {{- $heute := now.Format "2006-01-02" -}}
+{{- $abschnitte := .Params.abschnitte | default dict -}}
 <section class="hero" aria-labelledby="hero-titel">
   <div class="container hero__innen">
     <div class="hero__text">
@@ -47,9 +48,9 @@
   <div class="container">
     <div class="kopfzeile">
       <div>
-        <h2 id="home-schularten">Unsere Schularten</h2>
+        <h2 id="home-schularten">{{ $abschnitte.schularten_titel | default "Unsere Schularten" }}</h2>
       </div>
-      <a class="btn btn--geist" href="{{ "schularten/" | relURL }}">Alle Schularten</a>
+      <a class="btn btn--geist" href="{{ "schularten/" | relURL }}">{{ $abschnitte.schularten_alle_text | default "Alle Schularten" }}</a>
     </div>
 
     <div class="raster raster--2">
@@ -69,9 +70,9 @@
     {{- $instagram := readFile "data/instagram.yaml" | transform.Unmarshal }}
     <div class="kopfzeile">
       <div>
-        <h2 id="home-insta">Die GHSE bei Instagram</h2>
+        <h2 id="home-insta">{{ $abschnitte.insta_titel | default "Die GHSE bei Instagram" }}</h2>
       </div>
-      <a class="btn btn--geist-blau" href="https://www.instagram.com/ghse_emmendingen/">ghse_emmendingen folgen</a>
+      <a class="btn btn--geist-blau" href="https://www.instagram.com/ghse_emmendingen/">{{ $abschnitte.insta_folgen_text | default "ghse_emmendingen folgen" }}</a>
     </div>
     <p class="band__einleitung">{{ .Params.insta_text }}</p>
     <ul class="instaraster" data-instagram-feed="{{ $instagram.feed_url }}">
@@ -117,9 +118,9 @@
   <div class="container">
     <div class="kopfzeile">
       <div>
-        <h2 id="home-news">Aktuelles</h2>
+        <h2 id="home-news">{{ $abschnitte.news_titel | default "Aktuelles" }}</h2>
       </div>
-      <a class="btn btn--geist-blau" href="{{ "news/" | relURL }}">Alle Meldungen</a>
+      <a class="btn btn--geist-blau" href="{{ "news/" | relURL }}">{{ $abschnitte.news_alle_text | default "Alle Meldungen" }}</a>
     </div>
     <div class="raster raster--3">
       {{ range . }}
@@ -134,7 +135,7 @@
   <div class="container">
     <div class="kopfzeile">
       <div>
-        <h2 id="home-termine">Termine im Schuljahr</h2>
+        <h2 id="home-termine">{{ $abschnitte.termine_titel | default "Termine im Schuljahr" }}</h2>
       </div>
     </div>
     <p class="band__einleitung">{{ .Params.termine_text }}</p>
@@ -168,9 +169,9 @@
   <div class="container">
     <div class="kopfzeile">
       <div>
-        <h2 id="home-beruf">Berufs- und Studieninformation</h2>
+        <h2 id="home-beruf">{{ $abschnitte.berufsinfo_titel | default "Berufs- und Studieninformation" }}</h2>
       </div>
-      <a class="btn btn--geist" href="{{ strings.TrimPrefix "/" .Params.berufsinfo_mehr | relURL }}">Zur Berufsinformation</a>
+      <a class="btn btn--geist" href="{{ strings.TrimPrefix "/" .Params.berufsinfo_mehr | relURL }}">{{ $abschnitte.berufsinfo_mehr_text | default "Zur Berufsinformation" }}</a>
     </div>
     <ul class="infoliste">
       {{ range $aktuelle_angebote }}
@@ -190,7 +191,7 @@
   <div class="container">
     <div class="kopfzeile">
       <div>
-        <h2 id="home-service">Service für Schüler/innen, Eltern und Lehrkräfte</h2>
+        <h2 id="home-service">{{ $abschnitte.service_titel | default "Service für Schüler/innen, Eltern und Lehrkräfte" }}</h2>
       </div>
     </div>
     {{- with .Params.service }}
@@ -215,9 +216,9 @@
   <div class="container">
     <div class="kopfzeile">
       <div>
-        <h2 id="home-schulleben">Schüler/innen – Schulleben – Lehrer/innen</h2>
+        <h2 id="home-schulleben">{{ $abschnitte.schulleben_titel | default "Schüler/innen – Schulleben – Lehrer/innen" }}</h2>
       </div>
-      <a class="btn btn--geist" href="{{ strings.TrimPrefix "/" .Params.schulleben_url | relURL }}">Zum Schulleben</a>
+      <a class="btn btn--geist" href="{{ strings.TrimPrefix "/" .Params.schulleben_url | relURL }}">{{ $abschnitte.schulleben_mehr_text | default "Zum Schulleben" }}</a>
     </div>
     <p class="band__einleitung">{{ .Params.schulleben_text }}</p>
     <ul class="schulleben">
@@ -232,10 +233,10 @@
   <div class="container">
     <div class="kopfzeile">
       <div>
-        <h2 id="home-partner">Partner aus der Region</h2>
+        <h2 id="home-partner">{{ $abschnitte.partner_titel | default "Partner aus der Region" }}</h2>
       </div>
     </div>
-    <p class="band__einleitung">Ausbildungsbetriebe und Einrichtungen der Umgebung stehen in Verbindung mit der GHSE.</p>
+    <p class="band__einleitung">{{ $abschnitte.partner_text | default "Ausbildungsbetriebe und Einrichtungen der Umgebung stehen in Verbindung mit der GHSE." }}</p>
 
     <ul class="partnergitter">
       {{- range .Params.partner_logos }}

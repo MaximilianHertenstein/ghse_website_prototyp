@@ -686,6 +686,9 @@ oder **Rechtliches**. In der Seitenleiste stehen außerdem die Knöpfe
 - **Karten auf der Startseite:** Unter **Startseite** im Feld **Karten
   auf der Startseite** ein bis vier Schularten auswählen. Auswahl und
   Reihenfolge bestimmen den Abschnitt „Unsere Schularten“.
+- **Überschriften und Buttons:** Unter **Startseite** im Feld
+  **Überschriften und Buttons** die Abschnittsüberschriften und
+  Schaltflächen der Startseite anpassen.
 - **Service-Karten:** Unter **Startseite** im Feld **Service-Karten** die
   vier Karten bearbeiten. Jede Karte hat Titel, Text und optionale Links;
   die Reihenfolge in der Liste entspricht der Anzeige.
@@ -1013,7 +1016,8 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
 * Pages CMS: Der offizielle 3.0.1-Validator meldet keine Befunde für
   Download-Referenzen, Linkfelder, Hinweis-Zeitraum, Entwürfe,
   geplante, hervorgehobene und ablaufende Meldungen, Service-Karten,
-  Instagram-Aktion, Rebuild-Aktion und Commit-Texte. Die Navigation
+  Abschnittsüberschriften, Instagram-Aktion, Rebuild-Aktion und
+  Commit-Texte. Die Navigation
   und die Hinweisleiste wurden im Browser mit dem simulierten
   GitHub-Repository gespeichert und neu geladen.
   Der „Nächste Termin“ und die Meldungsplanung wurden mit vergangenen,

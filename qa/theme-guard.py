@@ -27,9 +27,9 @@ AUSNAHMEN = {
     "layouts/_partials/menue.html": "86a6fa73582e04da2e1eb374cc654e58f28a324d5484b73837bab42cb0b87b95",
     "assets/css/main.css": "7303e23dfa9d6fa95cc4c2789509f685173566e61f3f4aca82c4f932513ce62c",
     "assets/css/funktional.css": "536b4e33a3c8020570ddad6bbd09f048ea36ff2213f6ab504a6fd02fb4c781c1",
-    "content/_index.md": "6714149018621d283c0d3d0b6e97548daa908b5e34d93dcfde54c6c5c8bea78c",
+    "content/_index.md": "2672babdf0e238b0f8554416be22e19924d3f9dc796e20cc80b83ad774697c20",
     "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
-    "layouts/home.html": "795e43402c1402db2156595bd0d9e94caa081b6229a2648dd773c705ee2636b7",
+    "layouts/home.html": "181cfbe9a434092a030c3d1f812338ee30b7068795366ddd9a9345a7eb2b8a10",
     # Downloads in den Schularten verweisen jetzt über CMS-Referenzpfade.
     "content/schularten/berufskolleg-informationstechnische-assistenten.md": "0073cd880cb65dafb3f14b5f9c4740b92e8739b2721f4a23915f4b508b5bcb8b",
     "content/schularten/berufsschule.md": "fd727129dbd8de86d269d50506d3901f837d9dfe8aed8429d8cf2a4d630484c2",

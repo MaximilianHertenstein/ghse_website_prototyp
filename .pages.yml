@@ -259,6 +259,25 @@ content:
             - { value: "schularten/pflege", label: "Pflege" }
             - { value: "schularten/berufskolleg-informationstechnische-assistenten", label: "Berufskolleg Informationstechnik" }
             - { value: "schularten/einjahrige-berufsfachschulen", label: "Einjährige Berufsfachschulen" }
+      - name: abschnitte
+        label: Überschriften und Buttons
+        description: Die sichtbaren Überschriften und Schaltflächen der Startseite.
+        type: object
+        fields:
+          - { name: schularten_titel, label: "Unsere Schularten – Überschrift", type: string }
+          - { name: schularten_alle_text, label: "Unsere Schularten – Button", type: string }
+          - { name: insta_titel, label: "Instagram – Überschrift", type: string }
+          - { name: insta_folgen_text, label: "Instagram – Button", type: string }
+          - { name: news_titel, label: "Aktuelles – Überschrift", type: string }
+          - { name: news_alle_text, label: "Aktuelles – Button", type: string }
+          - { name: termine_titel, label: "Termine – Überschrift", type: string }
+          - { name: berufsinfo_titel, label: "Berufsinformation – Überschrift", type: string }
+          - { name: berufsinfo_mehr_text, label: "Berufsinformation – Button", type: string }
+          - { name: service_titel, label: "Service – Überschrift", type: string }
+          - { name: schulleben_titel, label: "Schulleben – Überschrift", type: string }
+          - { name: schulleben_mehr_text, label: "Schulleben – Button", type: string }
+          - { name: partner_titel, label: "Partner – Überschrift", type: string }
+          - { name: partner_text, label: "Partner – Einleitung", type: text }
       - name: termine_text
         label: Termine – Einleitung
         type: text

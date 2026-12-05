@@ -13,6 +13,23 @@ schularten_karten:
   - "schularten/zweijahrige-berufsfachschulen"
   - "schularten/berufsvorbereitende-schularten"
 
+# Überschriften und Schaltflächen der Startseite
+abschnitte:
+  schularten_titel: "Unsere Schularten"
+  schularten_alle_text: "Alle Schularten"
+  insta_titel: "Die GHSE bei Instagram"
+  insta_folgen_text: "ghse_emmendingen folgen"
+  news_titel: "Aktuelles"
+  news_alle_text: "Alle Meldungen"
+  termine_titel: "Termine im Schuljahr"
+  berufsinfo_titel: "Berufs- und Studieninformation"
+  berufsinfo_mehr_text: "Zur Berufsinformation"
+  service_titel: "Service für Schüler/innen, Eltern und Lehrkräfte"
+  schulleben_titel: "Schüler/innen – Schulleben – Lehrer/innen"
+  schulleben_mehr_text: "Zum Schulleben"
+  partner_titel: "Partner aus der Region"
+  partner_text: "Ausbildungsbetriebe und Einrichtungen der Umgebung stehen in Verbindung mit der GHSE."
+
 # Termine: öffentliche Kalender pro Schulart (Nextcloud der GHSE)
 termine_text: "Für einen schulweiten Terminkalender ist unsere Schule zu groß. Wir haben uns daher etwas Neues überlegt. In Zukunft haben wir für Schularten oder mehrere Schularten eigene Kalender, die jede/r anschauen kann. Die Kalender können am Smartphone/Tablet auch abonniert werden."
 termine:
