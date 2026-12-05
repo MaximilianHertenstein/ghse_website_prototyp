@@ -22,9 +22,10 @@ Thumbs.db
 __pycache__/
 *.pyc
 
-# Lokale Agent-, Design- und Messwerkzeuge. Die Installationen bleiben auf
-# der Festplatte; skills-lock.json ist das Manifest zum Neuinstallieren.
+# Lokale Agent-, Design- und Messwerkzeuge. Die Installationen und ihr
+# Manifest bleiben auf der Festplatte, nicht im Repository.
 /.agents/
+/skills-lock.json
 /.claude/
 /.codex/
 /.hallmark/

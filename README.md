@@ -158,7 +158,6 @@ python3 qa/reflow.py                 # 82 Seiten × 11 Breiten
 python3 qa/layout.py                 # Kopf, Anker, Touch-Ziele
 python3 qa/theme-guard.py            # alle geschützten Dateien
 python3 qa/design6-isolation.py
-python3 qa/neo-ruhig-isolation.py
 python3 qa/neo-ruhig-blau-isolation.py
 python3 qa/kompass-isolation.py
 ```
@@ -166,8 +165,7 @@ python3 qa/kompass-isolation.py
 Weitere Prüfungen:
 
 - `qa/extlinkcheck.py` und `qa/livecheck.py` prüfen externe und Live-Ziele.
-- `qa/themes.py` und `qa/themebilder.py` vergleichen die Varianten im Browser
-  (Playwright).
+- `qa/themes.py` prüft alle Varianten im Browser (Playwright).
 - `qa/klar_pruefung.py`, `qa/kontrast.py` und `qa/kontrast_klar.py` prüfen
   Farben, Schriftgrößen und Bedienziele.
 - `qa/unterpfad.py` prüft den Bau unter dem GitHub-Pages-Unterpfad.

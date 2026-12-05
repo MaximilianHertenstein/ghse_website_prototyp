@@ -14,7 +14,7 @@
    Pflegehinweis: Der helle und der dunkle Satz setzen dieselben Token-
    Namen. Was main.css im Dunkeln setzt, setzt dieser Satz ebenfalls,
    sonst scheint der dunkle Neo-Satz durch. qa/themes.py,
-   qa/design6-isolation.py und qa/themebilder.py prüfen das. */
+   qa/design6-isolation.py prüft das. */
 
 /* ---------- Tokens, hell ---------- */
 

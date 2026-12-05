@@ -83,7 +83,7 @@ mit; `neobrutalismus` steht in `main.css` und braucht keine eigene Datei.
    `:root[data-design="<id>"]` einschließen.
 3. Bei eigenen Schriften ein Partial `layouts/_partials/schriften-<id>.html`
    und die Dateien unter `assets/fonts/<id>/` ablegen.
-4. `qa/themes.py` und `qa/themebilder.py` prüfen die Variante im Browser.
+4. `qa/themes.py` prüft die Variante im Browser.
 
 ## Schutz und Prüfung
 
@@ -93,11 +93,9 @@ Die bestehenden Varianten sind über Prüfsummen geschützt:
 |---|---|
 | `qa/theme-guard.py` | alle Dateien unter `assets/`, `layouts/`, `content/`, `static/` |
 | `qa/design6-isolation.py` | Wegweiser-Regeln |
-| `qa/neo-ruhig-isolation.py` | Neo-Ruhig-Regeln |
 | `qa/neo-ruhig-blau-isolation.py` | Neo-Ruhig-Blau-Regeln und Hero |
 | `qa/kompass-isolation.py` | Kompass-Regeln und Token |
 | `qa/themes.py` | alle Varianten im Browser |
-| `qa/themebilder.py` | Referenzaufnahmen |
 
 Nach einer bewussten Änderung wird der Stand mit
 `python3 qa/theme-guard.py --neu` neu eingefroren.

@@ -725,7 +725,7 @@ content:
     view:
       primary: title
       fields: [title, description]
-      search: [title, description]
+      search: [title, description, body]
       sort: [title]
       default: { sort: title, order: asc }
     fields:
