@@ -9,7 +9,7 @@ bild: "/bilder/schularten/2bfp-2.webp"
 bildAlt: "Schülerinnen und Schüler in roten Shirts spielen auf einem Konzert vor einem Stand mit selbst gebastelten Arbeiten"
 weight: 30
 downloads:
-  - flyer-berufsfachschule-pflege
+  - content/downloads/flyer-berufsfachschule-pflege.md
 ---
 
 ## Metalltechnik (2BFM)

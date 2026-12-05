@@ -21,10 +21,10 @@ bilder:
     alt: "Ein Lehrer erklärt an einer Schalttafel mit Bauteilen, auf dem Tisch stehen Multimeter"
 weight: 35
 downloads:
-  - blockplan-e-m-1-3-2627
-  - blockplan-e-m-4-2627
-  - blockplan-holz-2627
-  - blockplan-kfz-2627
+  - content/downloads/blockplan-e-m-1-3-2627.md
+  - content/downloads/blockplan-e-m-4-2627.md
+  - content/downloads/blockplan-holz-2627.md
+  - content/downloads/blockplan-kfz-2627.md
 ---
 
 ## Dringend Facharbeiter gesucht!?!

@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      payload:
+        description: Pages CMS context as JSON
+        required: false
+        type: string
   push:
     branches: [main]
     paths:

@@ -37,7 +37,12 @@
       <section class="kasten" aria-labelledby="unterlagen-{{ $.File.UniqueID }}">
         <h2 id="unterlagen-{{ $.File.UniqueID }}">Downloads zu diesem Bildungsgang</h2>
         {{ range . }}
-          {{ with site.GetPage (printf "/downloads/%s" .) }}
+          {{- $pfad := . -}}
+          {{- $pfad = strings.TrimPrefix "content/" $pfad -}}
+          {{- $pfad = strings.TrimPrefix "/downloads/" $pfad -}}
+          {{- $pfad = strings.TrimPrefix "downloads/" $pfad -}}
+          {{- $pfad = strings.TrimSuffix ".md" $pfad -}}
+          {{ with site.GetPage (printf "/downloads/%s" $pfad) }}
             {{ partial "zeile-download.html" . }}
           {{ end }}
         {{ end }}

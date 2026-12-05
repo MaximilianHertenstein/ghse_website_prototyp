@@ -13,7 +13,7 @@ kurz: "Drei Jahre bis zum Abitur, mit dem Profilfach Pädagogik und Psychologie.
 abschluss: "Allgemeine Hochschulreife (Abitur), bundesweit uneingeschränkt anerkannt"
 weight: 22
 downloads:
-  - flyer-sozialwissenschaftliches-gymnasium
+  - content/downloads/flyer-sozialwissenschaftliches-gymnasium.md
 ---
 
 ## Mit uns zur Allgemeinen Hochschulreife

@@ -34,8 +34,8 @@ bilder:
   - bild: "/bilder/pflege-waschen.webp"
     alt: "Waschen eines Fußes mit einem Waschlappen in einer Pflegeschüssel"
 downloads:
-  - blockplan-altenpflegehilfe-2627
-  - blockplan-generalistik-2627
+  - content/downloads/blockplan-altenpflegehilfe-2627.md
+  - content/downloads/blockplan-generalistik-2627.md
 ---
 
 Sie sind an einem Pflegeberuf interessiert?

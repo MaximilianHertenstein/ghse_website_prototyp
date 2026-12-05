@@ -643,7 +643,8 @@ bleiben auch Hugo-Felder erhalten, die im Formular nicht erscheinen.
 Die Einleitungen für die drei Sammlungen liegen separat unter
 **Übersichtsseiten**. Einzelne Seiten findest du unter **Schule und
 Schulleben**, **Service und Formulare**, **Für Schülerinnen und Schüler**
-oder **Rechtliches**.
+oder **Rechtliches**. In der Seitenleiste steht außerdem der Knopf
+**Instagram-Feed aktualisieren**.
 
 ### Inhalte bearbeiten
 
@@ -682,20 +683,25 @@ oder **Rechtliches**.
   Dateigröße und Format ermittelt Hugo aus der Datei; Kategorie und
   Reihenfolge legst du im Formular fest. Neue Kategorien ergänzt du in
   `.pages.yml` bei `downloads → kategorie → options.values`.
+- **Instagram-Feed aktualisieren:** In der Seitenleiste unter
+  **Instagram-Feed aktualisieren** den Feed sofort neu erzeugen, wenn
+  ein neuer Beitrag fehlt. Normalerweise genügt der stündliche Lauf.
 - **Schulart oder Einzelseite bearbeiten:** Im Feld **Inhalt** kannst
   du Text, Links und Bilder bearbeiten. Bilder für ein vorhandenes
   Raster pflegst du im Feld **Bilder im Raster**. Wechsle für Änderungen
   an Hugo-Bausteinen wie `{{< bilder >}}` oder `{{< downloads … >}}`
-  zu **Source**. Unter **Zugehörige Downloads** verwendest du die
-  Dateinamen der Download-Einträge ohne `.md`, zum Beispiel
-  `flyer-technisches-gymnasium`.
+  zu **Source**. Unter **Zugehörige Downloads** wählst du die Dokumente
+  aus der Liste aus; die Titel stammen aus dem Bereich **Downloads**.
+  Dateinamen musst du nicht mehr eintippen.
 
 Pages CMS erzeugt den Dateinamen eines neuen Eintrags aus seinem Titel.
 Beim späteren Ändern des Titels bleibt der Dateiname gleich, damit Links
 gültig bleiben.
 
-Ein Speichern auf `main` erzeugt einen GitHub-Commit. Der Workflow
-**Website deployen** aktualisiert daraufhin automatisch die GitHub-Pages-Vorschau.
+Ein Speichern auf `main` erzeugt einen GitHub-Commit. Die Nachricht
+beginnt mit „Redaktion:“ und nennt die bearbeitete Datei, zum Beispiel
+„Redaktion: content/news/… bearbeitet“. Der Workflow **Website deployen**
+aktualisiert daraufhin automatisch die GitHub-Pages-Vorschau.
 Für `www.ghse.de` ist der [All-Inkl-Upload](umzug/ANLEITUNG.md) ein eigener
 manueller Schritt.
 
@@ -761,7 +767,11 @@ recherche/          Roh-Extrakte der Originalseite (Arbeitsstand, nicht eingeche
   den Hugo-Inhalten. `settings.content.merge` erhält nicht bearbeitete
   Schlüssel wie `type`. Neue Download-Einträge bekommen `build.render:
   never`, damit sie in der Download-Liste erscheinen und keine eigene
-  HTML-Seite erhalten.
+  HTML-Seite erhalten. Die Download-Auswahl der Schularten ist ein
+  Referenzfeld auf die Downloads-Sammlung und speichert den Pfad
+  `content/downloads/…`; `layouts/schularten/page.html` löst auch ältere
+  Slug-Werte auf. Die Aktion **Instagram-Feed aktualisieren** startet
+  `instagram-feed.yml` direkt aus Pages CMS.
 * **Strukturierung:** Inhalte sind getrennte Markdown-Dateien mit Schlüssel-
   werten; Kategorien und Gruppen entstehen aus den Daten, nicht aus der Vorlage.
 
@@ -966,6 +976,10 @@ Websites: CSS `prefers-color-scheme` plus ein Umschalten per JavaScript.
   8 × 5 × 5 ohne Befund, `qa/linkcheck.py` 5973 Ziele ohne Fehlschlag.
   Lighthouse-Accessibility hell: 100; axe-core im Dunkelmodus: 0
   Verstöße auf Startseite, Downloads und TG-Detailseite.
+* Pages CMS: Der offizielle 3.0.1-Validator meldet keine Befunde für
+  Download-Referenzen, Linkfelder, Instagram-Aktion und Commit-Texte.
+  Die Navigation und die Hinweisleiste wurden im Browser mit dem
+  simulierten GitHub-Repository gespeichert und neu geladen.
 * Worttreue gegen die Vorlage: alle Seiten mit eigener Quelle werden Wort für
   Wort gegen ihre Originalseite geprüft – `qa/treue.py`
   vergleicht die Folge der Wörter (Kopf-, Navigations- und Fußblock der

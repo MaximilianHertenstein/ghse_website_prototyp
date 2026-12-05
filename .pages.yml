@@ -2,6 +2,21 @@
 settings:
   content:
     merge: true # Technische Felder wie type und nicht bearbeitete Daten erhalten.
+  commit:
+    templates:
+      create: "Redaktion: {path} angelegt"
+      update: "Redaktion: {path} bearbeitet"
+      delete: "Redaktion: {path} gelöscht"
+      rename: "Redaktion: {oldPath} nach {newPath} umbenannt"
+
+actions:
+  - name: instagram-aktualisieren
+    label: Instagram-Feed aktualisieren
+    workflow: instagram-feed.yml
+    confirm:
+      title: Instagram-Feed aktualisieren?
+      message: Der Feed wird aus dem öffentlichen Profil neu erzeugt. Das dauert etwa eine Minute.
+      button: Feed aktualisieren
 
 media:
   - name: images
@@ -71,10 +86,10 @@ components:
     required: true
   menuereihenfolge:
     label: Reihenfolge
-    description: Kleinere Zahlen erscheinen auf derselben Menüebene zuerst.
+    description: Kleinere Zahlen erscheinen auf derselben Menüebene zuerst. 10er-Schritte lassen Platz zum Einschieben.
     type: number
     required: true
-    options: { step: 1 }
+    options: { step: 10 }
 
 content:
   - name: hinweisleiste
@@ -103,7 +118,7 @@ content:
         description: Zum Beispiel /#termine oder eine vollständige HTTPS-Adresse.
       - name: linktext
         label: Linkbeschriftung (optional)
-        description: Ohne eigene Beschriftung steht dort «Details zum Hinweis».
+        description: Nur ausfüllen, wenn ein Linkziel gesetzt ist. Ohne eigene Beschriftung steht dort «Details zum Hinweis».
         type: string
         options: { maxlength: 45 }
 
@@ -125,7 +140,7 @@ content:
           - { name: name, component: menuebezeichnung }
           - name: identifier
             label: Menü-ID
-            description: Eindeutiger Kurzname, z. B. schule. Beim Ändern der Beschriftung bleibt die Menü-ID gleich.
+            description: Eindeutiger Kurzname, z. B. schule. Nach dem Anlegen nicht mehr ändern, sonst brechen Unterordnungen.
             type: string
             required: true
             pattern:
@@ -133,7 +148,7 @@ content:
               message: Beginne mit einem Kleinbuchstaben. Verwende Kleinbuchstaben, Zahlen und Bindestriche.
           - name: parent
             label: Unterordnen unter (Menü-ID)
-            description: Leer für einen Hauptpunkt. Für einen Unterpunkt gib die Menü-ID des übergeordneten Eintrags ein.
+            description: Leer für einen Hauptpunkt. Für einen Unterpunkt gib die Menü-ID des übergeordneten Eintrags ein; sie steht in der Liste in Klammern hinter dem Namen.
             type: string
             pattern: '^[a-z][a-z0-9-]*$'
           - name: pageRef
@@ -203,8 +218,9 @@ content:
             label: Ort (optional)
             type: string
           - name: url
-            label: Vollständige URL (https://…)
-            type: string
+            component: redaktionslink
+            label: Link
+            description: Interner Pfad, vollständige HTTPS-Adresse oder mailto-Link.
       - name: termine_text
         label: Termine – Einleitung
         type: text
@@ -221,8 +237,8 @@ content:
             type: string
             required: true
           - name: url
+            component: redaktionslink
             label: Link zum Kalender
-            type: string
             required: true
       - name: berufsinfo
         label: Berufs- und Studieninformation
@@ -248,11 +264,11 @@ content:
             label: Anrisstext
             type: text
           - name: url
+            component: redaktionslink
             label: Link zum Beitrag (optional)
-            type: string
       - name: berufsinfo_mehr
+        component: redaktionslink
         label: Link zur Berufsinformation
-        type: string
         required: true
       - name: insta_text
         label: Instagram – Einleitung
@@ -273,15 +289,15 @@ content:
             label: Beschreibung
             type: string
           - name: url
+            component: redaktionslink
             label: Link
-            type: string
             required: true
       - name: schulleben_text
         label: Schulleben – Einleitung
         type: text
       - name: schulleben_url
+        component: redaktionslink
         label: Link zum Schulleben
-        type: string
         required: true
       - name: schulleben_bilder
         label: Schulleben – Bilderreihe
@@ -341,8 +357,8 @@ content:
         type: string
         required: true
       - name: quelle_url
+        component: redaktionslink
         label: Link zur Quelle (optional)
-        type: string
       - name: description
         component: metabeschreibung
       - name: teaser
@@ -421,14 +437,14 @@ content:
         type: text
       - name: downloads
         label: Zugehörige Downloads
-        description: >-
-          Dateinamen der Download-Einträge unter content/downloads ohne .md,
-          z. B. flyer-technisches-gymnasium.
-        type: string
-        list: true
-        pattern:
-          regex: '^[^./\\\s]+$'
-          message: Gib den Dateinamen des Download-Eintrags ohne Pfad und ohne .md an.
+        description: Wähle die Dokumente aus, die auf dieser Schulart-Seite erscheinen.
+        type: reference
+        options:
+          collection: downloads
+          multiple: true
+          value: '{path}'
+          label: '{fields.title}'
+          search: title
       - name: weight
         label: Reihenfolge
         type: number

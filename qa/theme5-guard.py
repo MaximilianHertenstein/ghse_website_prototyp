@@ -44,6 +44,14 @@ AUSNAHMEN = {
     "content/_index.md": "83041af2cd03deb692e891631d2630e19648597b17ceb95ccb9666f31e5fa265",
     "content/datenschutz.md": "e0bbd2c77d615a7accc785fca9ea15eed17bb20dea563b4003f581b17068923c",
     "layouts/home.html": "e3279722d56009b828a2e1cf36156643d81be8a3fa3fefc2d9ae46bb50f8ac61",
+    # Downloads in den Schularten verweisen jetzt über CMS-Referenzpfade.
+    "content/schularten/berufskolleg-informationstechnische-assistenten.md": "0073cd880cb65dafb3f14b5f9c4740b92e8739b2721f4a23915f4b508b5bcb8b",
+    "content/schularten/berufsschule.md": "fd727129dbd8de86d269d50506d3901f837d9dfe8aed8429d8cf2a4d630484c2",
+    "content/schularten/pflege.md": "1a284309506a230b6a60c589f91f9775aa2b1411b256579eba57af0b4dd3050b",
+    "content/schularten/sozialwissenschaftliches-gymnasium/dreijaehriges-sozialwissenschaftliches-gymnasium.md": "9ec79382da70606f4262c953e874cda7fadbaaf5c3b889c0986e1034103861b3",
+    "content/schularten/technisches-gymnasium.md": "0262a58eb3623f47855994735751dfc0b2e34fbad47a3e6b171b67252ba55695",
+    "content/schularten/zweijahrige-berufsfachschulen.md": "86ecb6c63851891dc21aa0319f4b383c4fe495feb981e4d944d2ee068fc43aa9",
+    "layouts/schularten/page.html": "bd1d9440747b1e764db64efb7c53994501b3f0bb44b090338a5c228dc1702259",
 }
 
 # Beim Umzug entfernt: vier versehentlich eingecheckte Hugo-Ausgaben unter

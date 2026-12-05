@@ -67,8 +67,8 @@ bilder:
     name: "Seminarkurs Solarsegelflieger"
 weight: 10
 downloads:
-  - flyer-technisches-gymnasium
-  - oberstufeninformation-tg
+  - content/downloads/flyer-technisches-gymnasium.md
+  - content/downloads/oberstufeninformation-tg.md
 ---
 
 {{< bilder >}}

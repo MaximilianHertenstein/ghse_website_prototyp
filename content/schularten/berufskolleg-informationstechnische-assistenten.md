@@ -9,7 +9,7 @@ karteBild: "/bilder/2bkik.webp"
 karteBildAlt: "Übersicht zum Fachunterricht mit hohem Labor- und Praxisanteil: Programmier-, Informations- und Kommunikationstechnik"
 weight: 50
 downloads:
-  - flyer-berufskolleg-informationstechnik
+  - content/downloads/flyer-berufskolleg-informationstechnik.md
 ---
 
 ## 2BKI – darum geht es
