@@ -30,7 +30,7 @@ Keine andere Schule der Region führt gewerbliche, hauswirtschaftliche, sozialpf
 
 ## Capabilities and Constraints
 
-- Hugo 0.166 mit gemeinsamen Layouts und Partials; Inhalte, URLs, Navigation und Verlinkungen bleiben unverändert.
+- Hugo 0.170.1 mit gemeinsamen Layouts und Partials; Inhalte, URLs, Navigation und Verlinkungen bleiben unverändert.
 - Designvarianten werden über `designs` in `config/_default/params.toml` registriert, über `data-design` am `<html>` aktiviert und über `localStorage` (`ghse-design`) sowie `?design=<id>` gewählt. Die Standardauswahl ist `klar`.
 - Neue Variante als zusätzliche CSS-Datei, deren Regeln ausschließlich unter `:root[data-design="<id>"]` stehen; Hell- und Dunkelmodus müssen vollständig definiert sein.
 - Keine Änderung an den bestehenden Designs, ihren CSS-Dateien, Layouts, Inhalten oder Assets.

@@ -15,9 +15,13 @@ bei jedem Push auf `main` über GitHub Pages neu gebaut.
 
 ## 1. Lokal starten
 
-Voraussetzung: Hugo **0.166** (extended) oder neuer.
+Voraussetzung: Hugo **0.170.1** (extended) oder neuer.
+
+Für die QA-Skripte: Python **3.15** mit den Abhängigkeiten aus
+`qa/requirements.txt`:
 
 ```bash
+python3 -m pip install -r qa/requirements.txt
 hugo server -D                 # http://localhost:1313
 hugo                           # Produktionsbau nach public/
 python3 tools/preview-server.py # public/ wie GitHub Pages ausliefern (Port 1314)

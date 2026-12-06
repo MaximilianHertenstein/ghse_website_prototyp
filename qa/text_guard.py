@@ -12,7 +12,7 @@ unbemerkt erfundener Text mehr committet werden, ohne dass er vorher bewusst
 freigegeben wurde.
 
 Aufruf:
-    python3 qa/text_guard.py                 # gegen quellen.json prüfen
+    python3 qa/text_guard.py                 # gegen text-quellen.json prüfen
     python3 qa/text_guard.py --live          # Quellen neu von www.ghse.de laden
     python3 qa/text_guard.py --neu           # Vorschlag für Freigaben schreiben
     python3 qa/text_guard.py --liste         # ungedeckte Stellen ausgeben

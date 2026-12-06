@@ -47,12 +47,25 @@ jobs:
           fi
 
       - name: Quellcode holen
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Python für Text-Guard einrichten
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+
+      - name: Text-Guard-Abhängigkeiten und Tests
+        run: |
+          python3 -m pip install --quiet -r qa/requirements.txt
+          python3 -m unittest discover -s qa -p 'test_*.py'
+
+      - name: Texte gegen Quellen prüfen
+        run: python3 qa/text_guard.py
 
       - name: Hugo einrichten
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: '0.166.0'
+          hugo-version: '0.170.1'
           extended: true
 
       - name: Produktionsbau für www.ghse.de
@@ -68,7 +81,7 @@ jobs:
         run: python3 qa/linkcheck.py public
 
       - name: Gebauten Stand als Artefakt sichern
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ghse-produktion
           path: public

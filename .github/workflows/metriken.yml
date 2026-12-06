@@ -25,13 +25,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          # @mdn/mdn-http-observatory 1.7 verlangt Node >= 24; Lighthouse 13
-          # verlangt Node >= 22. Node 20 brach den Observatory-Schritt ab.
-          node-version: 24
+          # Lighthouse und das MDN-Observatory verlangen Node >= 24.
+          # Node 26 ist das aktuelle LTS.
+          node-version: 26
 
       - name: Google Lighthouse gegen die Live-Seite
         run: |
@@ -52,7 +52,7 @@ jobs:
             --url "$SEITE"
 
       - name: Messberichte als Artefakt sichern
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: messberichte
           path: |

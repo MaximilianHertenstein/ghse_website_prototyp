@@ -13,6 +13,7 @@
 !qa/text-freigaben.json
 !qa/fakten-freigaben.txt
 !qa/text-quellen.json
+!qa/requirements.txt
 /recherche/
 
 # Betriebssystem- und Editor-Reste
