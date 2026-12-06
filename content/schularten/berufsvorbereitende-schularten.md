@@ -7,7 +7,7 @@ title: "Berufsvorbereitende Schularten"
 description: "Berufsvorbereitung an der GHSE Emmendingen: AV-K, VABKW, AV-Dual, BVE und VABO als Übergang in eine Berufsausbildung oder eine weiterführende Schule."
 kategorie: "Vollzeitschularten"
 kurz: "Eine besondere Stärke vieler Schüler liegt im praktischen Arbeiten. Für das Erlernen theoretischer Inhalte benötigen sie häufig mehr Zeit."
-abschluss: "Zusatzprüfung auf Hauptschulabschluss; die BVE führt zur Arbeitsplatzreife"
+abschluss: "Zusatzprüfung auf den Hauptschulabschluss möglich; die BVE führt zur Arbeitsplatzreife"
 bild: "/bilder/avk-home.webp"
 bildAlt: "Frisch gebackene Schnecken auf einem weißen Teller"
 weight: 70

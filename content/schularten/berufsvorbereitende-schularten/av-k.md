@@ -1,6 +1,6 @@
 ---
 title: "AV-K"
-description: "Das AV-K (Ausbildungsvorbereitung für Lernende in Kooperation mit einem SBBZ) an der GHSE Emmendingen: zwei Jahre Berufsvorbereitung mit Abschluss auf dem Niveau des Hauptschulabschlusses."
+description: "Das AV-K (Ausbildungsvorbereitung für Lernende in Kooperation mit einem SBBZ) an der GHSE Emmendingen: zwei Jahre Berufsvorbereitung; ein Abschluss auf dem Niveau des Hauptschulabschlusses ist möglich."
 kategorie: "Vollzeitschularten"
 bild: "/bilder/avk-20190712_104702.webp"
 bildAlt: "Hände an einer Vorrichtung mit Metallstäben in der Metallwerkstatt"

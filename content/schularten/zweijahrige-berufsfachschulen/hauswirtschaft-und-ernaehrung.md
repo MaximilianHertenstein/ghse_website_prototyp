@@ -4,7 +4,7 @@ description: "Die zweijährige Berufsfachschule Hauswirtschaft und Ernährung an
 kategorie: "Vollzeitschularten"
 bild: "/bilder/schularten/2bfh-1.webp"
 bildAlt: "Genähte Hipsterbeutel aus bunten Stoffen"
-kurz: "Ernährung, Erziehung und Haushaltsmanagement – mit Praxis in Küche und Werkstatt."
+kurz: "Ernährung, Erziehung und Haushaltsmanagement – mit Praxis in Nahrungszubereitung und Haushaltstechnik."
 abschluss: "Fachschulreife (Mittlerer Bildungsabschluss)"
 weight: 33
 ---
