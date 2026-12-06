@@ -10,6 +10,9 @@
 /qa/*
 !qa/*.py
 !qa/*-baseline.json
+!qa/text-freigaben.json
+!qa/fakten-freigaben.txt
+!qa/text-quellen.json
 /recherche/
 
 # Betriebssystem- und Editor-Reste

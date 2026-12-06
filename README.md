@@ -40,7 +40,7 @@ Videos und Schriften liegen unter `static/` bzw. `assets/fonts/`.
 | `config/_default/` | Navigation und Website-Einstellungen |
 | `data/` | Hinweisleiste und Instagram-Ersatzkarten |
 | `tools/` | Build-, Feed-, Umzugs- und Vorschau-Werkzeuge |
-| `qa/` | Link-, Layout-, Reflow-, Kontrast- und Theme-Prüfungen |
+| `qa/` | Link-, Layout-, Reflow-, Kontrast-, Text- und Theme-Prüfungen |
 | `umzug/` | Weiterleitungen und Cutover-Anleitung |
 
 `hugo.toml` enthält nur noch die technische Konfiguration. Schulname,
@@ -157,10 +157,41 @@ python3 qa/linkcheck.py public       # interne Links und Anker
 python3 qa/reflow.py                 # 82 Seiten × 11 Breiten
 python3 qa/layout.py                 # Kopf, Anker, Touch-Ziele
 python3 qa/theme-guard.py            # alle geschützten Dateien
+python3 qa/text_guard.py             # Texte gegen Quellen und Freigaben
+python3 -m unittest discover -s qa -p 'test_*.py'
 python3 qa/design6-isolation.py
 python3 qa/neo-ruhig-blau-isolation.py
 python3 qa/kompass-isolation.py
 ```
+
+### Text gegen Erfindungen absichern
+
+`qa/text_guard.py` vergleicht jede Texteinheit aus `content/` mit dem
+eingefrorenen Quellenstand in `qa/text-quellen.json`. Ein Satz gilt als
+gedeckt, wenn er dort nahezu wörtlich vorkommt. Alles andere muss in
+`qa/text-freigaben.json` stehen; damit sind neue Formulierungen bewusst
+geprüft und können nicht unbemerkt als scheinbarer Inhalt entstehen.
+Zahlen, Kontakte und Adressen werden zusätzlich gegen die Quellen geprüft;
+auch sie führen ohne Quellennachweis oder Freigabe zu Exit 1. Ausnahmen
+stehen mit Begründung in `qa/fakten-freigaben.txt`.
+
+- `python3 qa/text_guard.py` prüft gegen den eingefrorenen Stand.
+- `python3 qa/text_guard.py --live` lädt die Quellen neu von
+  `www.ghse.de` und aktualisiert `qa/text-quellen.json`. Das ist eine
+  bewusste Änderung und gehört mit ins Commit.
+- `python3 qa/text_guard.py --neu` schreibt nur einen Vorschlag nach
+  `qa/text-freigaben-vorschlag.json`; nichts wird automatisch freigegeben.
+- `python3 qa/text_guard.py --liste` zeigt auch bei Erfolg alle Stellen,
+  die nur über eine Freigabe abgedeckt sind.
+- Die Tests decken Normalisierung, HTML-Text, Satzzerlegung, Treffer,
+  Freigaben und die Faktenprüfung ab.
+
+Der Guard ersetzt keine redaktionelle Prüfung. Er verhindert, dass neue
+Texte unbemerkt ohne Quelle oder bewusste Freigabe entstehen; ob eine
+Quelle selbst richtig ist, bleibt eine inhaltliche Entscheidung. Der
+eingefrorene Stand ist für die Migrationsphase gedacht; nach dem Cutover
+bleibt er als Referenz erhalten und wird nicht mehr gegen die neue Seite
+aktualisiert.
 
 Weitere Prüfungen:
 
@@ -181,9 +212,10 @@ Die Schutzprüfung vergleicht alle Dateien unter `assets/`, `layouts/`,
 ### GitHub Pages
 
 `.github/workflows/deploy.yml` baut bei jedem Push auf `main`, täglich um
-05:17 UTC und auf Knopfdruck. Der Workflow prüft zusätzlich einen
-Produktionsbau für `https://www.ghse.de/`, erzeugt die `.htaccess` und prüft
-alle Links.
+05:17 UTC und auf Knopfdruck. Vor dem Bau laufen die Tests und der
+Textabgleich; ein ungedeckter oder nicht freigegebener Satz blockiert die
+Veröffentlichung. Der Workflow prüft zusätzlich einen Produktionsbau für
+`https://www.ghse.de/`, erzeugt die `.htaccess` und prüft alle Links.
 
 ### Umzug auf www.ghse.de
 
