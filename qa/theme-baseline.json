@@ -1,5 +1,5 @@
 {
- "base": "54c943c",
+ "base": "fbe6577",
  "files": {
   "assets/css/design-06.css": "4d2e74cdc54d3f41ebe7429465a50fe005660de637dcbad951f1e4dc302a1b5f",
   "assets/css/funktional.css": "687c6ed8cda54a1f9865c7d21373f1a0f34cf8604ecf7eb632a900d7605bf547",
@@ -165,7 +165,7 @@
   "content/saferspace.md": "cb3a9bc52ecbec13eabf366bd17ca80620898cffd46f751b84da2aa60a4dc921",
   "content/schularten/_index.md": "d83f522aa93eece127db4eeeb59aa09aba9f1aa76634846d615b07169e8d70b3",
   "content/schularten/berufskolleg-informationstechnische-assistenten.md": "c506a07c82c0e41524966397e758b88d78caf4b32a82e52fc879ecbbe2b49093",
-  "content/schularten/berufsschule.md": "58cad725734dc615f145af4eb7f90e4060de543e578246b8f819a860e737e5c9",
+  "content/schularten/berufsschule.md": "6770a5964f4128cc27e18d5ebcbdc90f5f8f626278ca97906e9b933f491c82df",
   "content/schularten/berufsschule/bautechnik.md": "56595c442150cd758a7e522b5e7dca7b056a96b96afd7924e80c333756848dbb",
   "content/schularten/berufsschule/elektrotechnik.md": "e8b4d749ef6b98cd956edc99ffc61c99524ec25ff3aa9a1afbec04cf916cd360",
   "content/schularten/berufsschule/holztechnik.md": "8680836b94834926e171eafca49572948286942197c14bba52b4d52c0938ee05",

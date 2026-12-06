@@ -125,4 +125,8 @@ Nein. In BW ist der Standort des Ausbildungsbetriebes maßgebend. D.h. ist der A
 
 Ausbildungsbetriebe müssen ihre Auszubildenden zur Berufsschule anmelden.
 
+## Was heißt „Berufsschulpflicht“?
+
+Die Berufsschulpflicht beginnt für Minderjährige mit dem Verlassen einer weiterführenden allgemeinbildenden Schule oder einer Sonderschule nach Erfüllung der Vollzeitschulpflicht und dauert bis zum Abschluss eines bestehenden Ausbildungsverhältnisses oder, wenn kein Ausbildungsverhältnis besteht, bis zum Beginn des Schulhalbjahres, in dem die Schülerin oder der Schüler volljährig wird. Es gibt hier aber auch Sonderlösungen.
+
 {{< bilder >}}
