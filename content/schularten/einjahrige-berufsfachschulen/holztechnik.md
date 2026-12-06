@@ -9,7 +9,7 @@ bilder:
     alt: "Tischlerei in der Holzwerkstatt mit Werkbänken"
   - bild: "/bilder/schularten/1bfz-3.webp"
     alt: "Schüler an der Hobelbank in der Holzwerkstatt"
-kurz: "Ein Jahr Holzwerkstatt: der erste Lehrgang der Schreinerausbildung."
+kurz: "Ein Jahr Holzwerkstatt: das erste Ausbildungsjahr der Schreinerausbildung."
 abschluss: "Berufspraktische Abschlussprüfung; danach geht es im zweiten Lehrjahr der dualen Ausbildung weiter."
 weight: 62
 ---

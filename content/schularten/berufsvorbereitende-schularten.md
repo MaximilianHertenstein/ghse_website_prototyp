@@ -16,7 +16,7 @@ Unterschiedliche Bildungsgänge ermöglichen Jugendlichen im Anschluss an den Be
 
 An diesen Bildungsgängen wird die Berufsschulpflicht erfüllt, die sich an die allgemeine Schulpflicht anschließt.
 
-Dazu gehören an den GHSE [die Kooperationen mit einer Förderschule (VABKF)](vabkf/), [das AV-Dual](av-dual/), [das VABO](vabo/), [Berufsvorbereitende Einrichtung](bve/) (BVE).
+Dazu gehören an den GHSE [die Kooperationen mit einer Förderschule (AV-K)](av-k/), [das AV-Dual](av-dual/), [das VABO](vabo/) und die [Berufsvorbereitende Einrichtung (BVE)](bve/).
 
 ## AV-K
 

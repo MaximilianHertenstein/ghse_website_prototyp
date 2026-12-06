@@ -1,6 +1,6 @@
 ---
 title: "Oberstufeninformationen"
-description: "Oberstufeninformationen des Beruflichen Gymnasiums der GHSE: Umrechnungstabelle, Klausurpläne, allgemeine Abiturinformationen, Termine und Stoffgebiete für die Abiturjahrgänge 2027 bis 2029 sowie die Informationen zur Oberstufe."
+description: "Oberstufeninformationen des Beruflichen Gymnasiums der GHSE: Umrechnungstabelle, Klausurpläne, allgemeine Abiturinformationen, Termine und Stoffgebiete für das Abitur 2027 sowie die Informationen zur Oberstufe."
 ---
 
 ## Informationen für die Oberstufe des Beruflichen Gymnasiums

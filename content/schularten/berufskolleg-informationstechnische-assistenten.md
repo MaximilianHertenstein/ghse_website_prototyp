@@ -1,9 +1,9 @@
 ---
 title: "Zweijähriges Berufskolleg für Informationstechnische Assistentinnen und Assistenten"
-description: "Das zweijährige Berufskolleg für Informationstechnische Assistenten (2BKIK) an der GHSE Emmendingen mit Berufsabschluss und Fachhochschulreife."
+description: "Das zweijährige Berufskolleg für Informationstechnische Assistenten (2BKIK) an der GHSE Emmendingen mit Berufsabschluss und optionaler Fachhochschulreife."
 kategorie: "Vollzeitschularten"
 kurz: "Die Digitalisierung ist eine der großen Herausforderungen unserer Gesellschaft. Um diese zu meistern, werden viele und gut ausgebildete Fachkräfte im Bereich der Informationstechnik benötigt."
-abschluss: "Staatlich anerkannter Beruf als Technischer Assistent, zusätzlich Fachhochschulreife möglich"
+abschluss: "Staatlich geprüfter informationstechnischer Assistent, zusätzlich Fachhochschulreife möglich"
 karteBild: "/bilder/2bkik.webp"
 karteBildAlt: "Übersicht zum Fachunterricht mit hohem Labor- und Praxisanteil: Programmier-, Informations- und Kommunikationstechnik"
 weight: 50
@@ -101,4 +101,4 @@ Der Abschluss der Fachhochschulreife kann bundesweit anerkannt werden, wenn zus�
 
 Die Erfüllung der Voraussetzungen für eine bundesweite Anerkennung bei Nachweis eines Praktikums oder einer Berufsausbildung wird durch die Schule geprüft und bescheinigt, an der die Fachhochschulreife erworben wurde; im Übrigen ist das Kultusministerium zuständig.
 
-Quelle: [Regierungspräsidium Baden-Württemberg](https://www.km-bw.de/)
+Quelle: [Kultusministerium Baden-Württemberg](https://www.km-bw.de/)

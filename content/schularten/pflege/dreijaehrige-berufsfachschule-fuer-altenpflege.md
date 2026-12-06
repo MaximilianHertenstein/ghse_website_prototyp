@@ -5,7 +5,7 @@ kategorie: "Teilzeitschularten"
 bild: "/bilder/pflege-blutzucker-streifen.webp"
 bildAlt: "Blutzuckermessung am Finger mit Teststreifen in behandschuhten Händen"
 kurz: "Drei Jahre Altenpflege – seit 2020 folgt die generalistische Pflegeausbildung."
-abschluss: "Berufsabschluss Altenpflegehelferin/-helfer"
+abschluss: "Berufsabschluss Altenpflegerin/-pfleger"
 weight: 71
 ---
 

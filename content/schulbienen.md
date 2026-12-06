@@ -1,6 +1,6 @@
 ---
 title: "Schulbienen"
-description: "Die Schulbienen der GHSE: die Völker werden überwacht, die Live-Waage zeigt, wie viel Honig sie gerade eintragen."
+description: "Die Schulbienen der GHSE: die Völker werden überwacht, die Live-Waage zeigt das Gewicht des Bienenstocks."
 ---
 
 Unsere Schulbienen werden hier von uns (ohne deren Einwilligung) überwacht und produzieren fleißig Honig.

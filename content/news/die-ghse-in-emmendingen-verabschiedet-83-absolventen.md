@@ -1,6 +1,6 @@
 ---
 title: "Die GHSE in Emmendingen verabschiedet 83 Absolventen"
-description: "Pressebericht der Badischen Zeitung: Die GHSE verabschiedet 83 Absolventen, Preise und Lobe für 33 junge Menschen."
+description: "Pressebericht der Badischen Zeitung über die Zeugnisübergabe an der GHSE Emmendingen."
 date: 2026-06-30
 quelle: "Badische Zeitung"
 teaser: "Die Gewerblichen und Hauswirtschaftlich-Sozialpflegerischen Schulen Emmendingen (GHSE) verabschieden 83 Absolventen. 21 zeigen herausragende Leistungen."
