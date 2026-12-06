@@ -51,6 +51,9 @@ jobs:
       - name: Texte gegen Quellen prüfen
         run: python3 qa/text_guard.py
 
+      - name: Downloads prüfen
+        run: python3 qa/download_guard.py
+
       - name: Hugo einrichten
         uses: peaceiris/actions-hugo@v3
         with:

@@ -102,6 +102,25 @@ class BestandTest(unittest.TestCase):
         self.assertGreater(len(tg.lade_quellen()), 100)
         self.assertGreater(len(tg.lade_freigaben()), 100)
         self.assertTrue(tg.FAKTEN.exists())
+        self.assertGreater(len(tg.lade_datei_freigaben()), 0)
+
+
+class BildnachweisTest(unittest.TestCase):
+    def test_bildhash_bindet_freigabe(self):
+        gut = {
+            "content/smv.md": {
+                "bild": "static/bilder/smv-folie.webp",
+                "sha256": "b9132a5bb172d864c52ca09292b1e0de26f52dedfa754b78e205b3ea457fe079",
+            }
+        }
+        schlecht = {
+            "content/smv.md": {
+                "bild": "static/bilder/smv-folie.webp",
+                "sha256": "0" * 64,
+            }
+        }
+        self.assertEqual(tg.datei_freigabe_fehler(gut), [])
+        self.assertEqual(len(tg.datei_freigabe_fehler(schlecht)), 1)
 
 
 class PruefungTest(unittest.TestCase):
@@ -150,6 +169,47 @@ class PruefungTest(unittest.TestCase):
             fehler = tg.pruefe(docs, content_dir=ordner, freigaben=freigaben,
                                bekannte_fakten={"24"})
         self.assertEqual(fehler, 1)
+
+    def _sechs_freigegebene_einheiten(self):
+        ordner = self._inhalt(
+            "---\ntitle: \"Titel\"\ndescription: \"Beschreibung\"\n---\n"
+            "Erster freigegebener Satz ohne Quelle.\n"
+            "Zweiter freigegebener Satz ohne Quelle.\n"
+            "Dritter freigegebener Satz ohne Quelle.\n"
+            "Vierter freigegebener Satz ohne Quelle.\n"
+            "Fuenfter freigegebener Satz ohne Quelle.\n"
+            "Sechster freigegebener Satz ohne Quelle.\n"
+        )
+        texte = [
+            "Titel", "Beschreibung",
+            "Erster freigegebener Satz ohne Quelle.",
+            "Zweiter freigegebener Satz ohne Quelle.",
+            "Dritter freigegebener Satz ohne Quelle.",
+            "Vierter freigegebener Satz ohne Quelle.",
+            "Fuenfter freigegebener Satz ohne Quelle.",
+            "Sechster freigegebener Satz ohne Quelle.",
+        ]
+        freigaben = {tg.norm_text(t): "test" for t in texte}
+        return ordner, freigaben
+
+    def test_seite_ohne_quelle_faellt_auf(self):
+        ordner, freigaben = self._sechs_freigegebene_einheiten()
+        docs = [{"label": "Quelle", "text": "Ein voellig anderer Quellentext."}]
+        with contextlib.redirect_stdout(io.StringIO()):
+            fehler = tg.pruefe(docs, content_dir=ordner, freigaben=freigaben,
+                               datei_freigaben={}, bekannte_fakten=set())
+        self.assertEqual(fehler, 1)
+
+    def test_seite_ohne_quelle_mit_dateifreigabe_ok(self):
+        ordner, freigaben = self._sechs_freigegebene_einheiten()
+        docs = [{"label": "Quelle", "text": "Ein voellig anderer Quellentext."}]
+        datei = str(Path(ordner) / "seite.md")
+        with contextlib.redirect_stdout(io.StringIO()):
+            fehler = tg.pruefe(
+                docs, content_dir=ordner, freigaben=freigaben,
+                datei_freigaben={datei: "Transkription aus einem Bild"},
+                bekannte_fakten=set())
+        self.assertEqual(fehler, 0)
 
     def test_freigabe_ohne_fakt_ist_kein_freibrief(self):
         ordner = self._inhalt(

@@ -1,0 +1,13 @@
+{
+  "_hinweis": "Seiten ohne Quellentext, deren Inhalt aus einem Bild oder Scan stammt. Der Bild-Hash bindet die Freigabe an genau diese Vorlage.",
+  "content/smv.md": {
+    "grund": "Transkription der SMV-Folie",
+    "bild": "static/bilder/smv-folie.webp",
+    "sha256": "b9132a5bb172d864c52ca09292b1e0de26f52dedfa754b78e205b3ea457fe079"
+  },
+  "content/schulsanitaetsdienst.md": {
+    "grund": "Transkription des SSD-Flyers",
+    "bild": "static/bilder/schulsanitaetsdienst-flyer.webp",
+    "sha256": "05b21eb882d7e60fa657746252c08ba7da3a6d31a07d5b4ec47e60a355f197f3"
+  }
+}

@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import html
 import json
 import re
@@ -41,6 +42,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache" / "text-guard"
 QUELLEN = Path(__file__).with_name("text-quellen.json")
 FREIGABEN = Path(__file__).with_name("text-freigaben.json")
+DATEI_FREIGABEN = Path(__file__).with_name("text-dateien-freigaben.json")
 FAKTEN = Path(__file__).with_name("fakten-freigaben.txt")
 VORSCHLAG = Path(__file__).with_name("text-freigaben-vorschlag.json")
 BASIS = "https://www.ghse.de"
@@ -427,6 +429,44 @@ def lade_freigaben() -> dict[str, str]:
     return freigaben
 
 
+def lade_datei_freigaben() -> dict[str, dict]:
+    if not DATEI_FREIGABEN.exists():
+        return {}
+    daten = json.loads(DATEI_FREIGABEN.read_text(encoding="utf-8"))
+    ergebnis = {}
+    for key, wert in daten.items():
+        if key.startswith("_"):
+            continue
+        if isinstance(wert, str):
+            ergebnis[key] = {"grund": wert}
+        elif isinstance(wert, dict):
+            ergebnis[key] = wert
+    return ergebnis
+
+
+def datei_freigabe_fehler(freigaben: dict[str, dict]) -> list[str]:
+    fehler = []
+    for datei, eintrag in freigaben.items():
+        if not isinstance(eintrag, dict):
+            continue
+        hat_bild = "bild" in eintrag or "sha256" in eintrag
+        if not hat_bild:
+            continue
+        bild = eintrag.get("bild")
+        soll = eintrag.get("sha256")
+        if not bild or not soll:
+            fehler.append(f"{datei}: Bildnachweis unvollständig")
+            continue
+        pfad = ROOT / bild
+        if not pfad.is_file():
+            fehler.append(f"{datei}: Bild fehlt: {bild}")
+            continue
+        ist = hashlib.sha256(pfad.read_bytes()).hexdigest()
+        if ist != soll:
+            fehler.append(f"{datei}: Bild wurde geändert: {bild}")
+    return fehler
+
+
 def lade_fakten() -> set[str]:
     if not FAKTEN.exists():
         return set()
@@ -483,10 +523,14 @@ def korpus_fakten(docs: list[dict]) -> set[str]:
 def pruefe(docs: list[dict], *, liste: bool = False, neu: bool = False,
            content_dir: Path | None = None,
            freigaben: dict[str, str] | None = None,
+           datei_freigaben: dict[str, str] | None = None,
            bekannte_fakten: set[str] | None = None) -> int:
     index3, index4 = baue_index(docs)
     if freigaben is None:
         freigaben = lade_freigaben()
+    if datei_freigaben is None:
+        datei_freigaben = lade_datei_freigaben()
+    datei_fehler = datei_freigabe_fehler(datei_freigaben)
     if bekannte_fakten is None:
         bekannte_fakten = korpus_fakten(docs) | lade_fakten()
 
@@ -503,19 +547,25 @@ def pruefe(docs: list[dict], *, liste: bool = False, neu: bool = False,
     freigegeben = 0
     gedeckt = 0
     fakten_warnungen = []
+    datei_stats: dict[str, dict[str, int]] = {}
     for einheit in einheiten:
         n = len(einheit["tokens"])
         if n < MIN_WOERTER:
             gedeckt += 1
             continue
+        stats = datei_stats.setdefault(einheit["datei"],
+                                       {"src": 0, "frei": 0, "total": 0})
+        stats["total"] += 1
         score, laengster, label, _ = bester_treffer(
             einheit["text"], docs, index3, index4)
         if score >= SCHWELLE and laengster >= min(6, max(2, n - 1)):
             gedeckt += 1
+            stats["src"] += 1
             continue
         schluessel = norm_text(einheit["text"])
         if schluessel in freigaben:
             freigegeben += 1
+            stats["frei"] += 1
         else:
             ungedeckt.append({**einheit, "score": round(score, 3),
                               "lang": laengster, "quelle": label,
@@ -526,11 +576,21 @@ def pruefe(docs: list[dict], *, liste: bool = False, neu: bool = False,
                 fakten_warnungen.append((einheit["datei"],
                                          einheit["text"], fakt))
 
+    seiten_ohne_quelle = [
+        (datei, stats) for datei, stats in sorted(datei_stats.items())
+        if stats["src"] == 0 and stats["total"] >= 6
+        and datei not in datei_freigaben
+    ]
+
     print(f"Geprüfte Dateien: {len(dateien)}")
     print(f"Texteinheiten:    {len(einheiten)}")
     print(f"Quellendeckung:   {gedeckt}")
     print(f"Freigegeben:      {freigegeben}")
     print(f"Ungedeckt:        {len(ungedeckt)}")
+    if seiten_ohne_quelle:
+        print(f"Seiten ohne Quellendeckung: {len(seiten_ohne_quelle)}")
+    if datei_fehler:
+        print(f"Bildnachweise fehlerhaft: {len(datei_fehler)}")
     if ungenutzte_freigaben:
         print(f"Freigaben ohne Inhalt: {len(ungenutzte_freigaben)}")
     if fakten_warnungen:
@@ -547,6 +607,11 @@ def pruefe(docs: list[dict], *, liste: bool = False, neu: bool = False,
         print(f"\nFakt ohne Quelle: {fakt}\n  {datei}: {text}")
     for text in ungenutzte_freigaben:
         print(f"\nFreigabe ohne aktuellen Inhalt: {text[:200]}")
+    for datei, stats in seiten_ohne_quelle:
+        print(f"\nSeite ohne Quellendeckung: {datei} "
+              f"({stats['frei']} freigegeben, {stats['total']} Einheiten)")
+    for fehler in datei_fehler:
+        print(f"\nBildnachweis: {fehler}")
 
     if neu:
         gruppen = {}
@@ -560,7 +625,8 @@ def pruefe(docs: list[dict], *, liste: bool = False, neu: bool = False,
         print(f"\nVorschlag geschrieben: {VORSCHLAG.relative_to(ROOT)}")
         return 0
 
-    return 1 if (ungedeckt or fakten_warnungen or ungenutzte_freigaben) else 0
+    return 1 if (ungedeckt or fakten_warnungen or ungenutzte_freigaben
+                 or seiten_ohne_quelle or datei_fehler) else 0
 
 
 def main() -> int:

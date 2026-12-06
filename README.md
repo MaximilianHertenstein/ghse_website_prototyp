@@ -162,6 +162,7 @@ python3 qa/reflow.py                 # 82 Seiten × 11 Breiten
 python3 qa/layout.py                 # Kopf, Anker, Touch-Ziele
 python3 qa/theme-guard.py            # alle geschützten Dateien
 python3 qa/text_guard.py             # Texte gegen Quellen und Freigaben
+python3 qa/download_guard.py         # Download-Dateien und Seitenzahlen
 python3 -m unittest discover -s qa -p 'test_*.py'
 python3 qa/design6-isolation.py
 python3 qa/neo-ruhig-blau-isolation.py
@@ -187,8 +188,12 @@ stehen mit Begründung in `qa/fakten-freigaben.txt`.
   `qa/text-freigaben-vorschlag.json`; nichts wird automatisch freigegeben.
 - `python3 qa/text_guard.py --liste` zeigt auch bei Erfolg alle Stellen,
   die nur über eine Freigabe abgedeckt sind.
+- Seiten mit sechs oder mehr Texteinheiten brauchen mindestens eine
+  Quellendeckung. Ausnahmen stehen mit Bild-Hash in
+  `qa/text-dateien-freigaben.json`; ändert sich das Bild, schlägt die
+  Prüfung fehl.
 - Die Tests decken Normalisierung, HTML-Text, Satzzerlegung, Treffer,
-  Freigaben und die Faktenprüfung ab.
+  Freigaben, Faktenprüfung, Seitenabdeckung, Bild-Hashes und Downloads ab.
 
 Der Guard ersetzt keine redaktionelle Prüfung. Er verhindert, dass neue
 Texte unbemerkt ohne Quelle oder bewusste Freigabe entstehen; ob eine
@@ -196,6 +201,11 @@ Quelle selbst richtig ist, bleibt eine inhaltliche Entscheidung. Der
 eingefrorene Stand ist für die Migrationsphase gedacht; nach dem Cutover
 bleibt er als Referenz erhalten und wird nicht mehr gegen die neue Seite
 aktualisiert.
+
+`qa/download_guard.py` prüft zusätzlich, dass jeder Download-Eintrag auf
+eine vorhandene Datei unter `assets/downloads/` zeigt, dass der Pfad das
+Verzeichnis nicht verlässt und dass angegebene Seitenzahlen, ZIP-Anzahlen
+und Word-Formate zur Datei passen.
 
 Weitere Prüfungen:
 
