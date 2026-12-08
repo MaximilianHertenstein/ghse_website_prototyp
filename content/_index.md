@@ -20,8 +20,6 @@ naechster_termin:
     Informationsveranstaltungen für alle Vollzeitschularten statt.
   bild: "/bilder/infoabend-2027.webp"
   bildAlt: "Infotag am Mittwoch, 20.01.2027: 16 Uhr Tag der offenen Tür für das Technische Gymnasium und das Sozialwissenschaftliche Gymnasium, 19 Uhr Infoabend für TG, SG, ein- und zweijährige Berufsfachschulen sowie Berufskolleg."
-  url: "/infoveranstaltung/"
-  linktext: "Zum Infoabend"
 
 # Karten im Abschnitt „Unsere Schularten“ (Auswahl und Reihenfolge)
 schularten_karten:

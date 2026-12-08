@@ -281,11 +281,8 @@ haupt:
     name: für alle anderen Schularten
     pageRef: /anmeldeformulare
     weight: 92
-  - identifier: anmeldung-infoveranstaltung
-    parent: anmeldung
-    name: Infoveranstaltung
-    pageRef: /infoveranstaltung
-    weight: 93
+  # Infoveranstaltung bleibt als Seitenkopie erreichbar, ist auf der
+  # Live-Startseite aber nicht verlinkt und steht deshalb nicht im Menü.
 
   - identifier: mint
     name: MINT

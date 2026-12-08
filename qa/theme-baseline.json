@@ -1,5 +1,5 @@
 {
- "base": "ca1e9f1",
+ "base": "a138e9d",
  "files": {
   "assets/css/design-06.css": "4d2e74cdc54d3f41ebe7429465a50fe005660de637dcbad951f1e4dc302a1b5f",
   "assets/css/funktional.css": "687c6ed8cda54a1f9865c7d21373f1a0f34cf8604ecf7eb632a900d7605bf547",
@@ -80,7 +80,7 @@
   "assets/js/nav.js": "a7cbcf789c81573a21b319dc7a5a618de108a15f0a6dcce3e2f999036679c670",
   "assets/js/video.js": "0e9f1f48cd4009046cb0def06d4013ba71ce4f4c6b21739445162b5f0eb024db",
   "content/.hugo_build.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-  "content/_index.md": "a142d183d765116f207828997cedef1b2de87ba22a7d32374385625daf1e02ff",
+  "content/_index.md": "8c7899ba543a0427b27bb8c49abc3f9a364c48159c5734b78c78e7c6cf4ba08e",
   "content/anfahrt.md": "34f3b57934d3545417ca66d0b5e0ce291461024ae8a38a34546e6b7651097f20",
   "content/anmeldeformulare.md": "db33b0df2213bfa99ccc6f98047994d9998bb12543141163fd1a63aace931fbb",
   "content/av-dual-begleitung.md": "aaa8da14a0375668c6e5f397db4b6e4e5efb2eb03e31de6e536917bd2206165c",
@@ -144,7 +144,7 @@
   "content/fachgruppen.md": "4a08f8172f518b7760caab267eff3f1da4df251d05f93bd07ee13c985123d141",
   "content/foerderverein.md": "52f4fa78139af87a83f7c9d015882c99e157c13b1d92cf0f957762ecfebbbc49",
   "content/impressum.md": "10f8872665e328b60a72897fd5291aee161645038a760ec7fd52ad4379c831bf",
-  "content/infoveranstaltung.md": "6e38dcd3cf65208615b719756a7b00e95962caa1b87a682f6af791da3aaaaf5a",
+  "content/infoveranstaltung.md": "4dbcb917c40219fdbb19a200325c9b999672c3ecfddd65d7b2435158856c2096",
   "content/krankmeldung.md": "5cfb6cb4addc7cd785270046d3c74de5fe5a4a4974bee8f7bd24ee78c9885847",
   "content/mint.md": "5c998eecfb10cf1c7b9c91b407b858262225540a71b2e5db92db27883ab4d5a0",
   "content/news/_index.md": "1de0d4cd41862db29fd07caea1c92f8b2fc97692a81233451450e6ea596e79c5",
