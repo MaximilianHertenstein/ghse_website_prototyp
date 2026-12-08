@@ -57,7 +57,15 @@ jobs:
             eltern=(-p "$bisher")
           fi
 
-          python tools/instagram-feed.py --vorher "$arbeit/vorher.json" --ausgabe "$arbeit/neu.json"
+          status=0
+          python tools/instagram-feed.py --vorher "$arbeit/vorher.json" --ausgabe "$arbeit/neu.json" || status=$?
+          if [ "$status" -eq 2 ]; then
+            echo "::warning title=Instagram-Feed::Instagram blockiert den öffentlichen Abruf. Der zuletzt veröffentlichte Feed bleibt unverändert."
+            exit 0
+          fi
+          if [ "$status" -ne 0 ]; then
+            exit "$status"
+          fi
           if cmp -s "$arbeit/vorher.json" "$arbeit/neu.json"; then
             echo "Der veröffentlichte Feed ist bereits aktuell."
             exit 0

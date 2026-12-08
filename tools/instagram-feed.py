@@ -8,35 +8,79 @@ import json
 import re
 import sys
 import textwrap
+import time
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from PIL import Image, ImageOps
 
 INSTAGRAM = "https://www.instagram.com"
 KONTO = "ghse_emmendingen"
 PROFIL = f"{INSTAGRAM}/{KONTO}/embed/"
+PROFIL_BASIS = f"{INSTAGRAM}/{KONTO}/"
 PROFILDATEN = re.compile(r'"contextJSON"\s*:\s*("(?:\\.|[^"\\])*")')
 EMOJIS = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+")
 
+KOPFZEILEN = {
+    "User-Agent": ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
+                   "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"),
+    "Accept": ("text/html,application/xhtml+xml,application/xml;q=0.9,"
+               "image/avif,image/webp,*/*;q=0.8"),
+    "Accept-Language": "de-DE,de;q=0.9,en;q=0.8",
+    "Referer": "https://www.instagram.com/",
+    "Sec-Fetch-Dest": "document",
+    "Sec-Fetch-Mode": "navigate",
+    "Sec-Fetch-Site": "none",
+    "Upgrade-Insecure-Requests": "1",
+}
 
-class OhneUmleitung(HTTPRedirectHandler):
+ERLAUBTE_HOSTS = ("instagram.com", "cdninstagram.com", "fbcdn.net",
+                  "facebook.com")
+
+
+class InstagramBlockiert(Exception):
+    """Instagram liefert keine öffentlichen Profildaten mehr."""
+
+
+class Umleitung(HTTPRedirectHandler):
+    """Folgt nur Weiterleitungen zu Instagram/Facebook, nie woandershin."""
+
     def redirect_request(self, req, fp, code, msg, headers, newurl):
-        return None
+        host = (urlsplit(newurl).hostname or "").lower()
+        if not any(host == h or host.endswith("." + h) for h in ERLAUBTE_HOSTS):
+            return None
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-HTTP = build_opener(OhneUmleitung())
+HTTP = build_opener(Umleitung())
 
 
 def laden(url, max_bytes):
-    with HTTP.open(url, timeout=15) as antwort:
-        daten = antwort.read(max_bytes + 1)
-    if len(daten) > max_bytes:
-        raise ValueError("Instagram-Antwort ist zu groß.")
-    return daten
+    letzter = None
+    for versuch in range(3):
+        try:
+            req = Request(url, headers=KOPFZEILEN)
+            with HTTP.open(req, timeout=20) as antwort:
+                daten = antwort.read(max_bytes + 1)
+            if len(daten) > max_bytes:
+                raise ValueError("Instagram-Antwort ist zu groß.")
+            return daten
+        except HTTPError as fehler:
+            letzter = fehler
+            if fehler.code in (429, 500, 502, 503, 504) and versuch < 2:
+                time.sleep(2 ** versuch)
+                continue
+            raise
+        except URLError as fehler:
+            letzter = fehler
+            if versuch < 2:
+                time.sleep(2 ** versuch)
+                continue
+            raise
+    raise letzter
 
 
 def neueste_medien(html):
@@ -57,7 +101,22 @@ def neueste_medien(html):
                 key=lambda medium: medium["taken_at_timestamp"],
                 reverse=True,
             )[:4]
-    raise ValueError(f"Keine öffentlichen Beiträge für @{KONTO} im Profil gefunden.")
+    if "httpErrorPage" in html or "PolarisErrorRoot" in html:
+        raise InstagramBlockiert("Instagram zeigt eine Fehlerseite statt Profildaten.")
+    raise InstagramBlockiert(
+        f"Keine öffentlichen Beiträge für @{KONTO} im Profil gefunden.")
+
+
+def hole_medien():
+    fehler = []
+    for url in (PROFIL, PROFIL_BASIS):
+        try:
+            html = laden(url, 2 * 1024 * 1024).decode("utf-8", "ignore")
+            return neueste_medien(html)
+        except (HTTPError, URLError, OSError, ValueError,
+                InstagramBlockiert) as fehler_obj:
+            fehler.append(f"{url}: {fehler_obj}")
+    raise InstagramBlockiert("; ".join(fehler))
 
 
 def vorschaubild(url):
@@ -101,13 +160,16 @@ def main():
     args = parser.parse_args()
 
     try:
-        posts = [beitrag(medium) for medium in neueste_medien(laden(PROFIL, 2 * 1024 * 1024).decode())]
+        posts = [beitrag(medium) for medium in hole_medien()]
         vorher = args.vorher.read_text(encoding="utf-8") if args.vorher.is_file() else ""
         if vorher and json.loads(vorher).get("beitraege") == posts:
             args.ausgabe.write_text(vorher, encoding="utf-8")
         else:
             feed = {"stand": datetime.now(timezone.utc).isoformat(timespec="seconds"), "beitraege": posts}
             args.ausgabe.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except InstagramBlockiert as fehler:
+        print(f"Instagram blockiert den öffentlichen Abruf: {fehler}", file=sys.stderr)
+        return 2
     except (URLError, OSError, ValueError, KeyError, TypeError) as fehler:
         print(f"Instagram-Feed konnte nicht aktualisiert werden: {fehler}", file=sys.stderr)
         return 1

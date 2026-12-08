@@ -113,6 +113,8 @@ damit die Download-Links stabil bleiben.
 Die Aktionen brauchen die Workflows in `.github/workflows/`. Der Instagram-Job
 veröffentlicht den Feed auf dem Branch `instagram-feed`; die Website liest ihn
 erst beim Scrollen und fällt auf die Karten in `data/instagram.yaml` zurück.
+Blockiert Instagram den öffentlichen Abruf, bleibt der zuletzt veröffentlichte
+Feed unverändert und der Lauf meldet eine Warnung statt eines Fehlers.
 
 ### Redaktionsregeln
 
