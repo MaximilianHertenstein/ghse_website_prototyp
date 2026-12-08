@@ -6,6 +6,25 @@ untertitel: "Vom Hauptschulabschluss über die mittlere Reife und die Fachhochsc
 bild: "/bilder/hero-schule.webp"
 bildAlt: "Das Schulgebäude der GHSE in Emmendingen mit dem gelb markierten Gebäudeübergang, umgeben von Bäumen und Wiesen"
 
+# Ankündigung im Kopfbereich. Mit `text` erscheint eine große Meldung unter
+# dem Hero; ohne `text` bleibt der kompakte Termin-Hinweis. Nach `datum`
+# verschwindet der Eintrag beim nächsten Bau automatisch.
+naechster_termin:
+  titel: "Infoabend für alle Vollzeitschularten"
+  datum: "2027-01-20"
+  ort: "GHSE Emmendingen"
+  text: >-
+    Am Mittwoch, den 20.1.2027 findet der Infoabend für alle Vollzeitschularten
+    an den GHSE statt. Ab 16 Uhr findet ein Halbtag der offenen Tür statt, an
+    dem sich das Technische Gymnasium und das Sozialwissenschaftliche Gymnasium
+    vorstellen. Eine Anmeldung ist nicht nötig. Um 19 Uhr finden an
+    verschiedenen Orten im Schulgebäude die Informationsveranstaltungen für
+    alle Vollzeitschularten statt. Wir geben rechtzeitig bekannt, welche
+    Schulart wo vorgestellt wird. Vor Ort helfen am Infoabend Guides. Wir
+    freuen uns auf euer Kommen!
+  url: "/infoveranstaltung/"
+  linktext: "Zum Infoabend"
+
 # Karten im Abschnitt „Unsere Schularten“ (Auswahl und Reihenfolge)
 schularten_karten:
   - "schularten/technisches-gymnasium"

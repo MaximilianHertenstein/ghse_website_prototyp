@@ -1,6 +1,15 @@
 {{ define "inhalt" }}
 {{- $heute := now.Format "2006-01-02" -}}
 {{- $abschnitte := .Params.abschnitte | default dict -}}
+{{- $termin := .Params.naechster_termin -}}
+{{- $terminAktiv := false -}}
+{{- with $termin -}}
+  {{- if and .titel .datum -}}
+    {{- if ge ((time.AsTime .datum).Format "2006-01-02") $heute -}}
+      {{- $terminAktiv = true -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
 <section class="hero" aria-labelledby="hero-titel">
   <div class="container hero__innen">
     <div class="hero__text">
@@ -8,18 +17,14 @@
       <h1 class="hero__titel" id="hero-titel">{{ .Params.titel }}</h1>
       <p class="hero__unter">{{ .Params.untertitel }}</p>
 
-      {{- with .Params.naechster_termin }}
-        {{- if and .titel .datum .url }}
-          {{- if ge ((time.AsTime .datum).Format "2006-01-02") $heute }}
-          <a class="hero__ticket" href="{{ .url }}">
-            <span class="hero__ticket-datum"><time datetime="{{ .datum }}">{{ .datum | time.Format "02.01.2006" }}</time></span>
+      {{- if and $terminAktiv (not $termin.text) $termin.url }}
+          <a class="hero__ticket" href="{{ $termin.url }}">
+            <span class="hero__ticket-datum"><time datetime="{{ $termin.datum }}">{{ $termin.datum | time.Format "02.01.2006" }}</time></span>
             <span class="hero__ticket-text">
               <span class="hero__ticket-label">Nächster Termin</span>
-              <span class="hero__ticket-titel">{{ .titel }}{{ with .ort }} <span aria-hidden="true">·</span> {{ . }}{{ end }}</span>
+              <span class="hero__ticket-titel">{{ $termin.titel }}{{ with $termin.ort }} <span aria-hidden="true">·</span> {{ . }}{{ end }}</span>
             </span>
           </a>
-          {{- end }}
-        {{- end }}
       {{- end }}
       {{- /* Die Abschluss-Chips sehen wie Knöpfe aus – also verlinken sie auf
              die Schulart, die den Abschluss anbietet (Daten aus den
@@ -43,6 +48,10 @@
     </figure>
   </div>
 </section>
+
+{{- if and $terminAktiv $termin.text }}
+  {{ partial "ankuendigung.html" $termin }}
+{{- end }}
 
 <section class="band band--gelb" aria-labelledby="home-schularten">
   <div class="container">

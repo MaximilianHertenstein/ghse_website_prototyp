@@ -1246,6 +1246,88 @@ h2[id^="dl-"] {
   transform: rotate(-1.2deg);
 }
 
+/* ---------- Ankündigung ---------- */
+
+.ankuendigung {
+  background: var(--blau);
+  color: var(--weiss);
+  border-bottom: 4px solid var(--gelb);
+  padding: var(--r-8) 0;
+}
+
+.ankuendigung__innen {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.ankuendigung__datum {
+  margin: 0;
+  padding: var(--r-4) var(--r-6);
+  background: var(--gelb);
+  color: var(--tinte);
+  border: 3px solid var(--tinte);
+  box-shadow: 6px 6px 0 var(--orange);
+  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ankuendigung__text {
+  max-width: 72ch;
+}
+
+.ankuendigung__label {
+  margin: 0 0 0.35rem;
+  color: var(--gelb);
+  font-size: var(--t-xs);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.ankuendigung h2 {
+  margin: 0;
+  color: var(--weiss);
+  font-size: var(--t-h2);
+}
+
+.ankuendigung__ort {
+  margin: 0.35rem 0 0;
+  color: var(--gelb);
+  font-weight: 700;
+}
+
+.ankuendigung__beschreibung {
+  margin: 0.75rem 0 1.25rem;
+  color: rgba(255, 255, 255, 0.94);
+  line-height: 1.6;
+}
+
+/* Die Varianten setzen h2/p teilweise auf ihre dunkle Textfarbe. Auf dem
+   blauen Ankündigungsband bleibt die Schrift deshalb ausdrücklich hell. */
+:root[data-design] .ankuendigung h2,
+:root[data-design] .ankuendigung .ankuendigung__beschreibung {
+  color: #ffffff;
+}
+
+:root[data-design] .ankuendigung .ankuendigung__label,
+:root[data-design] .ankuendigung .ankuendigung__ort {
+  color: var(--gelb);
+}
+
+@media (max-width: 640px) {
+  .ankuendigung__innen {
+    grid-template-columns: 1fr;
+  }
+
+  .ankuendigung__datum {
+    justify-self: start;
+  }
+}
+
 /* ---------- Karten ---------- */
 
 .raster {
@@ -3201,10 +3283,20 @@ h2[id^="dl-"] {
   .hero__punkte li {
     border-color: #000;
   }
-  .band {
+  .band, .ankuendigung {
     border-top: 0;
     padding-block: 1.25rem;
     background: #fff !important;
+    color: #000 !important;
+  }
+  .ankuendigung__datum {
+    background: #fff;
+    color: #000;
+    border-color: #000;
+    box-shadow: none;
+  }
+  .ankuendigung h2, .ankuendigung__label, .ankuendigung__ort,
+  .ankuendigung__beschreibung {
     color: #000 !important;
   }
   .beitrag__bild {

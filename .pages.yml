@@ -273,8 +273,8 @@ content:
         type: string
         required: true
       - name: naechster_termin
-        label: Nächster Termin im Kopfbereich (optional)
-        description: Der Termin erscheint, sobald Bezeichnung, Datum und Link ausgefüllt sind, und verschwindet nach seinem Datum automatisch.
+        label: Ankündigung / nächster Termin (optional)
+        description: Mit Ankündigungstext erscheint eine große Meldung unter dem Kopfbereich. Ohne Text bleibt der kompakte Termin-Hinweis. Der Eintrag verschwindet nach seinem Datum automatisch.
         type: object
         fields:
           - name: titel
@@ -289,10 +289,20 @@ content:
           - name: ort
             label: Ort (optional)
             type: string
+          - name: text
+            label: Ankündigungstext (optional)
+            description: Mit Text erscheint die große Ankündigung unter dem Hero. Ohne Text bleibt der kompakte Termin-Hinweis.
+            type: text
+            options: { maxlength: 900 }
           - name: url
             component: redaktionslink
-            label: Link
-            description: Interner Pfad, vollständige HTTPS-Adresse oder mailto-Link.
+            label: Link zur Ankündigung (optional)
+            description: Interner Pfad, vollständige HTTPS-Adresse oder mailto-Link. Leer lassen, wenn nur der Text erscheinen soll.
+          - name: linktext
+            label: Linkbeschriftung (optional)
+            description: Nur ausfüllen, wenn ein Linkziel gesetzt ist. Ohne eigene Beschriftung steht dort «Mehr erfahren».
+            type: string
+            options: { maxlength: 45 }
       - name: schularten_karten
         label: Karten auf der Startseite
         description: Wähle ein bis vier Schularten für den Abschnitt „Unsere Schularten“. Die Reihenfolge entspricht der Anzeige.
