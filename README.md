@@ -81,11 +81,11 @@ GitHub-Pages-Bau aus.
 - **Navigation:** Hauptmenü und Schnellzugriff inklusive Reihenfolge.
 - **Website-Einstellungen:** Schulname, Adresse, Telefon, Fax, E-Mail und
   Standard-Meta-Beschreibung.
-- **Startseite:** Hero, Abschluss-Chips, Ankündigung / nächster Termin,
-  Schularten-Karten, Abschnittsüberschriften und Buttons, Termine,
-  Berufsinformation, Service-Karten, Instagram-Accounts, Schulleben und
-  Partnerlogos. Mit Ankündigungstext erscheint unter dem Hero eine große
-  Meldung; ohne Text bleibt der kompakte Termin-Hinweis.
+- **Startseite:** Hero, Abschluss-Chips, Ankündigung / nächster Termin
+  (mit optionalem Bild), Schularten-Karten, Abschnittsüberschriften und
+  Buttons, Termine, Berufsinformation, Service-Karten, Instagram-Accounts,
+  Schulleben und Partnerlogos. Mit Ankündigungstext erscheint unter dem
+  Hero eine große Meldung; ohne Text bleibt der kompakte Termin-Hinweis.
 - **Aktuelles:** Meldungen anlegen, planen (`publishDate`), ausblenden
   (`expiryDate`), hervorheben (`featured`) oder als Entwurf speichern.
 - **Schularten:** Bildungsgänge und Richtungen mit Bildern, Downloads,

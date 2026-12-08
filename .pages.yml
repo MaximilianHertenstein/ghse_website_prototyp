@@ -291,9 +291,17 @@ content:
             type: string
           - name: text
             label: Ankündigungstext (optional)
-            description: Mit Text erscheint die große Ankündigung unter dem Hero. Ohne Text bleibt der kompakte Termin-Hinweis.
+            description: Kurzer Text für die große Ankündigung unter dem Hero. Einzelheiten gehören auf die verlinkte Seite. Ohne Text bleibt der kompakte Termin-Hinweis.
             type: text
-            options: { maxlength: 900 }
+            options: { maxlength: 600 }
+          - name: bild
+            label: Bild zur Ankündigung (optional)
+            component: bilddatei
+            description: Wird rechts neben der Ankündigung angezeigt. Geeignet sind Flyer oder fast quadratische Motive.
+          - name: bildAlt
+            label: Bildbeschreibung (Alt-Text)
+            description: Pflicht, sobald ein Bild gesetzt ist. Beschreibe den sichtbaren Inhalt des Bildes.
+            type: string
           - name: url
             component: redaktionslink
             label: Link zur Ankündigung (optional)

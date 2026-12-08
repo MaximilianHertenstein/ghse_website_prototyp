@@ -5,6 +5,8 @@ description: "Infoveranstaltungen der GHSE Emmendingen: Infoabend am 20.1.2027 f
 
 ## Infoveranstaltungen@ghse 2027
 
+{{< bild src="/bilder/infoabend-2027.webp" breite="voll" alt="Infotag am Mittwoch, 20.01.2027: 16 Uhr Tag der offenen Tür für das Technische Gymnasium und das Sozialwissenschaftliche Gymnasium, 19 Uhr Infoabend für TG, SG, ein- und zweijährige Berufsfachschulen sowie Berufskolleg." >}}
+
 Am Mittwoch, den 20.1.2027 findet der Infoabend für alle Vollzeitschularten an den GHSE statt.
 
 Ab 16 Uhr findet ein Halbtag der offenen Tür statt, an dem sich das Technische Gymnasium und das Sozialwissenschaftliche Gymnasium vorstellen. Eine Anmeldung ist nicht nötig.

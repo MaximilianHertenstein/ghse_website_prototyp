@@ -1251,37 +1251,50 @@ h2[id^="dl-"] {
 .ankuendigung {
   background: var(--blau);
   color: var(--weiss);
-  border-bottom: 4px solid var(--gelb);
-  padding: var(--r-8) 0;
+  border-block: 6px solid var(--gelb);
+  padding: clamp(2.5rem, 6vw, 5rem) 0;
 }
 
 .ankuendigung__innen {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: center;
+}
+
+.ankuendigung__innen--mit-bild {
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(2rem, 4vw, 4rem);
+}
+
+.ankuendigung__inhalt {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+}
+
+.ankuendigung__kopf {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
 .ankuendigung__datum {
   margin: 0;
-  padding: var(--r-4) var(--r-6);
+  padding: 0.65rem 1rem;
   background: var(--gelb);
   color: var(--tinte);
   border: 3px solid var(--tinte);
   box-shadow: 6px 6px 0 var(--orange);
-  font-size: clamp(1.2rem, 2.4vw, 1.8rem);
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
 
-.ankuendigung__text {
-  max-width: 72ch;
-}
-
 .ankuendigung__label {
-  margin: 0 0 0.35rem;
+  margin: 0;
   color: var(--gelb);
   font-size: var(--t-xs);
   font-weight: 800;
@@ -1291,19 +1304,35 @@ h2[id^="dl-"] {
 .ankuendigung h2 {
   margin: 0;
   color: var(--weiss);
-  font-size: var(--t-h2);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.05;
+  max-width: 20ch;
 }
 
 .ankuendigung__ort {
-  margin: 0.35rem 0 0;
+  margin: 0;
   color: var(--gelb);
   font-weight: 700;
 }
 
 .ankuendigung__beschreibung {
-  margin: 0.75rem 0 1.25rem;
+  margin: 0.25rem 0 1rem;
   color: rgba(255, 255, 255, 0.94);
+  font-size: clamp(1rem, 1.2vw, 1.1rem);
   line-height: 1.6;
+  max-width: 64ch;
+}
+
+.ankuendigung__bild {
+  margin: 0;
+}
+
+.ankuendigung__bild img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 4px solid #ffffff;
+  box-shadow: 10px 10px 0 var(--orange);
 }
 
 /* Die Varianten setzen h2/p teilweise auf ihre dunkle Textfarbe. Auf dem
@@ -1318,13 +1347,24 @@ h2[id^="dl-"] {
   color: var(--gelb);
 }
 
-@media (max-width: 640px) {
-  .ankuendigung__innen {
+@media (max-width: 900px) {
+  .ankuendigung__innen--mit-bild {
     grid-template-columns: 1fr;
   }
 
-  .ankuendigung__datum {
-    justify-self: start;
+  .ankuendigung__innen--mit-bild .ankuendigung__bild {
+    order: -1;
+    max-width: 32rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .ankuendigung__kopf {
+    gap: 0.6rem;
+  }
+
+  .ankuendigung h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
   }
 }
 
@@ -3292,6 +3332,10 @@ h2[id^="dl-"] {
   .ankuendigung__datum {
     background: #fff;
     color: #000;
+    border-color: #000;
+    box-shadow: none;
+  }
+  .ankuendigung__bild img {
     border-color: #000;
     box-shadow: none;
   }

@@ -2,16 +2,29 @@
 {{- $ziel := $t.url | default "" -}}
 {{- if hasPrefix $ziel "/" }}{{ $ziel = strings.TrimPrefix "/" $ziel | relURL }}{{ end -}}
 <section class="ankuendigung" aria-labelledby="ankuendigung-titel">
-  <div class="container ankuendigung__innen">
-    <p class="ankuendigung__datum">
-      <time datetime="{{ $t.datum }}">{{ $t.datum | time.Format "02.01.2006" }}</time>
-    </p>
-    <div class="ankuendigung__text">
-      <p class="ankuendigung__label">Ankündigung</p>
+  <div class="container ankuendigung__innen{{ if $t.bild }} ankuendigung__innen--mit-bild{{ end }}">
+    <div class="ankuendigung__inhalt">
+      <div class="ankuendigung__kopf">
+        <p class="ankuendigung__datum">
+          <time datetime="{{ $t.datum }}">{{ $t.datum | time.Format "02.01.2006" }}</time>
+        </p>
+        <p class="ankuendigung__label">Ankündigung</p>
+      </div>
       <h2 id="ankuendigung-titel">{{ $t.titel }}</h2>
       {{ with $t.ort }}<p class="ankuendigung__ort">{{ . }}</p>{{ end }}
       <p class="ankuendigung__beschreibung">{{ $t.text }}</p>
       {{ with $ziel }}<a class="btn btn--akzent" href="{{ . }}">{{ $t.linktext | default "Mehr erfahren" }} <span aria-hidden="true">→</span></a>{{ end }}
     </div>
+    {{ with $t.bild }}
+      {{- $pfad := strings.TrimPrefix "/" . -}}
+      {{- with imageConfig (printf "static/%s" $pfad) }}
+      <figure class="ankuendigung__bild">
+        <img src="{{ $pfad | relURL }}"
+             alt="{{ $t.bildAlt | default $t.titel }}"
+             width="{{ .Width }}" height="{{ .Height }}"
+             loading="lazy" decoding="async">
+      </figure>
+      {{- end }}
+    {{ end }}
   </div>
 </section>
