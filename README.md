@@ -113,8 +113,10 @@ damit die Download-Links stabil bleiben.
 Die Aktionen brauchen die Workflows in `.github/workflows/`. Der Instagram-Job
 veröffentlicht den Feed auf dem Branch `instagram-feed`; die Website liest ihn
 erst beim Scrollen und fällt auf die Karten in `data/instagram.yaml` zurück.
-Blockiert Instagram den öffentlichen Abruf, bleibt der zuletzt veröffentlichte
-Feed unverändert und der Lauf meldet eine Warnung statt eines Fehlers.
+Blockiert Instagram den öffentlichen Abruf, versucht der Job die Embed-Seite
+über den öffentlichen Jina Reader zu laden. Schlägt auch das fehl, bleibt der
+zuletzt veröffentlichte Feed unverändert und der Lauf meldet eine Warnung
+statt eines Fehlers.
 
 ### Redaktionsregeln
 

@@ -21,6 +21,7 @@ INSTAGRAM = "https://www.instagram.com"
 KONTO = "ghse_emmendingen"
 PROFIL = f"{INSTAGRAM}/{KONTO}/embed/"
 PROFIL_BASIS = f"{INSTAGRAM}/{KONTO}/"
+JINA = "https://r.jina.ai/" + PROFIL
 PROFILDATEN = re.compile(r'"contextJSON"\s*:\s*("(?:\\.|[^"\\])*")')
 EMOJIS = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+")
 
@@ -58,11 +59,13 @@ class Umleitung(HTTPRedirectHandler):
 HTTP = build_opener(Umleitung())
 
 
-def laden(url, max_bytes):
+def laden(url, max_bytes, extra_headers=None):
     letzter = None
     for versuch in range(3):
         try:
-            req = Request(url, headers=KOPFZEILEN)
+            kopf = dict(KOPFZEILEN)
+            kopf.update(extra_headers or {})
+            req = Request(url, headers=kopf)
             with HTTP.open(req, timeout=20) as antwort:
                 daten = antwort.read(max_bytes + 1)
             if len(daten) > max_bytes:
@@ -109,9 +112,17 @@ def neueste_medien(html):
 
 def hole_medien():
     fehler = []
-    for url in (PROFIL, PROFIL_BASIS):
+    # GitHub-Actions-IPs werden von Instagram regelmäßig blockiert. Der
+    # öffentliche Jina-Reader holt dieselbe Embed-Seite von einer anderen
+    # Adresse und liefert sie als HTML zurück.
+    versuche = (
+        (PROFIL, None),
+        (PROFIL_BASIS, None),
+        (JINA, {"x-respond-with": "html"}),
+    )
+    for url, extra in versuche:
         try:
-            html = laden(url, 2 * 1024 * 1024).decode("utf-8", "ignore")
+            html = laden(url, 2 * 1024 * 1024, extra).decode("utf-8", "ignore")
             return neueste_medien(html)
         except (HTTPError, URLError, OSError, ValueError,
                 InstagramBlockiert) as fehler_obj:
