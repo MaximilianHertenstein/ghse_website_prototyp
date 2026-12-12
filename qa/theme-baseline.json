@@ -1,5 +1,5 @@
 {
- "base": "cc56d65",
+ "base": "337cee2",
  "files": {
   "assets/css/design-06.css": "f4014ccca91dd4dabe148352bd2d971e0e8bb05524628fc99fa86101465286c7",
   "assets/css/funktional.css": "687c6ed8cda54a1f9865c7d21373f1a0f34cf8604ecf7eb632a900d7605bf547",
@@ -239,7 +239,7 @@
   "layouts/_partials/zeile-download.html": "c6d99bde96a210a6a50f7a24abb9eedd37804b0095328ffb1bab76ad3588d646",
   "layouts/baseof.html": "7cd68dc60df9a00b662b11a79c40ef3ce384d873b2c2e786e4d5197a15d19f74",
   "layouts/downloads/section.html": "cff4b345cb8f9b8fcf4f1cc90eb580423ff676a253f00ead6c452e133153d3d2",
-  "layouts/home.html": "852aa61795f09d17794eb445968b628cfad8be06d4c5e7e604c98a68b990ebcb",
+  "layouts/home.html": "407e449521038de5dd6241f21fb83319afcd219c8f6b9d05a13a3aa1d7aaf72e",
   "layouts/news/page.html": "7670a1fe4b0a130c40d45433a1df715009a87392495b03c79eaa5bc1dab56159",
   "layouts/news/section.html": "62e3d22e241f9e7c24e4bc9bc0a9f5a19ac1aead4fd5ed72e5c9763fa43765e1",
   "layouts/robots.txt": "7cb7bfa077060b2b7b0b004029fa759f65640023d6969ae67a6bea8032f5e279",
@@ -251,7 +251,7 @@
   "layouts/shortcodes/hinweis.html": "ac82a0fbc1b7ef0d11fad3d35a4cbd79db6621433f7a5dfb9b0a5296705c87d1",
   "layouts/shortcodes/karten.html": "876d8345bb885b917bbc0f06c5358364cb235f2af200b74e1961982806a43635",
   "layouts/shortcodes/mehr.html": "4dce29bb466af84118289fcf05c6e0253123bfc23402d0ef6ec0a249b4313668",
-  "layouts/shortcodes/video.html": "9697f42600957c7431d3430661bfc8e84c7bc9ff564cf14accbda14f256199ff",
+  "layouts/shortcodes/video.html": "6b734ca4c875be9b1443e8bc83b24144057113113f1cb2f10556c7f18e7e6e91",
   "layouts/shortcodes/werte.html": "819f07aaff2691d52b5120de549ddfdecde3a3c742c39469d485252f25ba0a13",
   "static/bilder/2bkik.webp": "a4d234f02eb0513cd7bcd27713160bb799748695b3687906403f598ed839b035",
   "static/bilder/av-dual-reiter.webp": "9385421a59d17cd664b44d6b4e9ff45be7a9d63e114e95df8aa8f44c3a28372a",

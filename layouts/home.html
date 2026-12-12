@@ -18,7 +18,7 @@
       <p class="hero__unter">{{ .Params.untertitel }}</p>
 
       {{- if and $terminAktiv (not $termin.text) $termin.url }}
-          <a class="hero__ticket" href="{{ $termin.url }}">
+          <a class="hero__ticket" href="{{ strings.TrimPrefix "/" $termin.url | relURL }}">
             <span class="hero__ticket-datum"><time datetime="{{ $termin.datum }}">{{ $termin.datum | time.Format "02.01.2006" }}</time></span>
             <span class="hero__ticket-text">
               <span class="hero__ticket-label">Nächster Termin</span>
@@ -166,11 +166,11 @@
        aus seinem Meldungs-Feed, unsere Kopie würde sonst Angebote von 2024
        dauerhaft einfrieren. Einträge mit Zukunftsdatum bleiben stehen, ist
        keiner übrig, entfällt die ganze Sektion (die Datenpflege steht im
-       CMS). Datum steht als TT.MM.JJJJ im Front-Matter. */}}
+        CMS). */}}
 {{- $aktuelle_angebote := slice }}
 {{- range .Params.berufsinfo }}
-  {{- with .datum | time }}
-    {{- if .After now }}{{ $aktuelle_angebote = $aktuelle_angebote | append $ }}{{ end }}
+  {{- if and .datum ((time.AsTime .datum).After now) }}
+    {{- $aktuelle_angebote = $aktuelle_angebote | append . }}
   {{- end }}
 {{- end }}
 {{- if $aktuelle_angebote }}
@@ -188,7 +188,7 @@
         <p class="meta"><span class="marke">{{ .datum | time.Format "02.01.2006" }}</span></p>
         <h3 class="infozeile__titel">{{ .titel }}</h3>
         <p class="infozeile__text">{{ .teaser }}</p>
-        {{ with .url }}<a class="linkpfeil" href="{{ . | relURL }}">Weiterlesen<span aria-hidden="true">↗</span></a>{{ end }}
+        {{ with .url }}<a class="linkpfeil" href="{{ strings.TrimPrefix "/" . | relURL }}">Weiterlesen<span aria-hidden="true">↗</span></a>{{ end }}
       </li>
       {{ end }}
     </ul>

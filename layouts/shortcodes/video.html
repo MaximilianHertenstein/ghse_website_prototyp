@@ -10,7 +10,7 @@
    Browser ohne JavaScript sehen das Vorschaubild und den Link auf die
    Datei. */ -}}
 {{- $src := strings.TrimPrefix "/" (.Get "src") -}}
-{{- $poster := .Get "poster" | default (index site.Data.videobilder (path.BaseName $src)) -}}
+{{- $poster := .Get "poster" | default (index hugo.Data.videobilder (path.BaseName $src)) -}}
 <figure class="video">
   <button class="video__knopf" type="button" data-video-src="{{ $src | relURL }}"
           aria-label="Video abspielen: {{ .Get "alt" | default "GHSE-Video" }}">

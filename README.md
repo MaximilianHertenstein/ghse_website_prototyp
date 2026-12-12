@@ -74,6 +74,9 @@ jedem Bau geprüft.
 ein Commit auf dem gewählten Branch; ein Push auf `main` löst den
 GitHub-Pages-Bau aus.
 
+Der erste Menüpunkt **Wo ändere ich was?** zeigt die [Kurzanleitung](REDAKTION.md)
+schreibgeschützt im CMS. Sie liegt außerhalb der öffentlichen Website.
+
 ### Bearbeitbar sind
 
 - **Hinweisleiste:** Text, Link und Anzeigezeitraum. Der Hinweis verschwindet
@@ -82,11 +85,12 @@ GitHub-Pages-Bau aus.
 - **Website-Einstellungen:** Schulname, Adresse, Telefon, Fax, E-Mail,
   Standard-Meta-Beschreibung und Logo. Das Logo erscheint im Kopfbereich und
   dient als Standard-Vorschaubild beim Teilen.
-- **Startseite:** Hero, Abschluss-Chips, Ankündigung / nächster Termin
+- **Startseite:** Hauptüberschrift, Startbild, Ankündigung / nächster Termin
   (mit optionalem Bild), Schularten-Karten, Abschnittsüberschriften und
   Buttons, Termine, Berufsinformation, Service-Karten, Instagram-Accounts,
-  Schulleben und Partnerlogos. Mit Ankündigungstext erscheint unter dem
-  Hero eine große Meldung; ohne Text bleibt der kompakte Termin-Hinweis.
+  Schulleben und Partnerlogos. Titel und Datum sind für beide Terminformate
+  nötig. Mit Text erscheint eine große Meldung, ohne Text und mit Link
+  ein kompakter Hinweis.
 - **Instagram-Ersatzkarten:** die vier Karten, die erscheinen, solange der
   automatische Feed nicht geladen werden kann.
 - **Aktuelles:** Meldungen anlegen, planen (`publishDate`), ausblenden
@@ -132,7 +136,7 @@ damit die Download-Links stabil bleiben.
 ### Aktionen
 
 - **Instagram-Feed aktualisieren** startet den stündlichen Feed-Job manuell.
-- **Website jetzt neu bauen** startet den GitHub-Pages-Build.
+- **Vorschau erneut aktualisieren** startet den GitHub-Pages-Build.
 
 Die Aktionen brauchen die Workflows in `.github/workflows/`. Der Instagram-Job
 veröffentlicht den Feed auf dem Branch `instagram-feed`; die Website liest ihn
@@ -151,8 +155,8 @@ statt eines Fehlers.
   ergänzt du anschließend unter «Navigation».
 - Technische Felder wie `build` werden beim Speichern erhalten; die
   Download-Seiten erben `build.render: never` aus `content/downloads/_index.md`.
-- Richtungsseiten erben «keine eigene Karte» von ihrer Schulart. Die Karte
-  wird deshalb nicht im CMS gepflegt und erscheint nur als Untertafel.
+- Richtungsseiten erscheinen nicht als eigene Karten in der Schulartenübersicht.
+  Bild und Text ihrer Karten auf der übergeordneten Seite sind im CMS änderbar.
 - Bilder brauchen einen Alternativtext. Bei Zeitungsscans beschreibt er den
   sichtbaren Ausschnitt.
 

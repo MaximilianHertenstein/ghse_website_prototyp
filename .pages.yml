@@ -15,19 +15,20 @@ actions:
     workflow: instagram-feed.yml
     confirm:
       title: Instagram-Feed aktualisieren?
-      message: Der Feed wird aus dem öffentlichen Profil neu erzeugt. Das dauert etwa eine Minute.
-      button: Feed aktualisieren
+      message: Die Website ruft die neuesten Beiträge vom Schulprofil ab. Ist Instagram nicht erreichbar, bleiben die bisherigen Beiträge sichtbar.
+      button: Beiträge abrufen
   - name: website-neu-bauen
-    label: Website jetzt neu bauen
+    label: Vorschau erneut aktualisieren
     workflow: deploy.yml
     confirm:
-      title: Website neu bauen?
-      message: Der GitHub-Pages-Build wird gestartet. Das dauert etwa eine Minute.
-      button: Neu bauen
+      title: Gespeicherten Stand erneut prüfen?
+      message: Nach dem Speichern auf «main» aktualisiert sich die Vorschau automatisch. Starte die Prüfung hier erneut, wenn sie unterbrochen wurde. Speichere offene Änderungen zuerst.
+      button: Vorschau aktualisieren
 
 media:
   - name: images
     label: Bilder
+    icon: Image01
     input: static/bilder
     output: /bilder
     extensions: [png, jpg, jpeg, webp]
@@ -47,75 +48,99 @@ components:
     type: string
     required: true
   metabeschreibung:
-    label: Meta-Beschreibung
+    label: Kurzbeschreibung für Suchergebnisse
+    description: Fasse den Inhalt in ein bis zwei Sätzen zusammen. Dieser Text erscheint auch in der Vorschau beim Teilen.
     type: text
+  seiteneinstieg:
+    label: Einleitung unter der Überschrift
+    description: Dieser Text erscheint auch in Suchergebnissen und beim Teilen. Leer lassen, wenn die Seite direkt mit dem Inhalt beginnen soll.
+    type: text
+  bildbeschreibung:
+    label: Bildbeschreibung (Alt-Text)
+    type: string
+    description: Beschreibe kurz, was Menschen auf dem Bild erkennen sollen. Passe den Text beim Bildwechsel an.
   seiteninhalt:
-    label: Inhalt
+    label: Seitentext
     type: rich-text
     description: >-
-      Bilder im Text lassen sich anklicken und direkt gegen ein anderes Bild
-      aus der Mediathek tauschen. Der Alternativtext steht im Bilddialog.
+      Tippe `/`, um ein Bild einzufügen. Wähle ein Bild im Text aus, um es zu
+      ersetzen oder den Alt-Text zu ändern. Lass Bausteine in doppelten
+      geschweiften Klammern stehen.
     options:
       media: images
       preserve: [hugo-shortcodes]
   bilddatei:
     label: Bild
     type: image
-    description: Bild aus der Mediathek wählen oder direkt hochladen.
+    description: Wähle ein Bild aus der Mediathek oder lade ein neues hoch (JPG, PNG oder WebP bis 10 MB).
     options:
       media: images
   bildraster:
     type: object
     label: Bildergalerie
     description: >-
-      Bilder hinzufügen oder zum Sortieren verschieben. Neue Galerien erscheinen
-      unter dem Text. Der Baustein «bilder» im Text legt bei bestehenden
-      Galerien die Position fest. Motive können auf 4:3 zugeschnitten werden.
+      Öffne einen Eintrag, um das Bild zu wechseln. Ziehe die Einträge in die gewünschte Reihenfolge.
+      Die Galerie erscheint beim Baustein «bilder», sonst unter dem Text.
     list:
       collapsible:
         collapsed: true
-        summary: "{name} {alt} ({bild})"
+        summary: "{index}. {name} {alt}"
     fields:
       - name: bild
         component: bilddatei
         required: true
       - name: alt
-        label: Alternativtext
+        label: Bildbeschreibung (Alt-Text)
         description: Beschreibe das Bild, wenn die Bildunterschrift es nicht schon erklärt.
         type: string
       - name: funktion
-        label: Funktion (optional)
+        label: Rolle der Person (optional)
+        description: Steht über dem Namen, zum Beispiel «Schulleiter».
         type: string
       - name: name
-        label: Bildunterschrift (optional)
+        label: Name oder Bildunterschrift (optional)
         type: string
   redaktionslink:
     label: Linkziel
     type: string
+    description: 'Eigene Seite: `/anfahrt/`. Andere Website: vollständige Adresse mit `https://`. E-Mail: `mailto:poststelle@ghse.de`.'
     pattern:
       regex: '^(?:/(?!/)[^\\\s]*|https://[^\\\s]+|mailto:[^\\\s]+)$'
-      message: Gib einen Seitenpfad mit /, eine HTTPS-Adresse oder einen mailto-Link ein.
+      message: 'Beginne mit / für eine eigene Seite, https:// für eine andere Website oder mailto: für eine E-Mail. Entferne Leerzeichen.'
   menuebezeichnung:
     label: Beschriftung
     type: string
     required: true
   menuereihenfolge:
     label: Reihenfolge
-    description: Kleinere Zahlen erscheinen auf derselben Menüebene zuerst. 10er-Schritte lassen Platz zum Einschieben.
+    description: Kleinere Zahlen stehen auf derselben Menüebene weiter vorn. Zwischen 10 und 20 passt zum Beispiel 15.
     type: number
     required: true
-    options: { step: 10 }
+    options: { step: 1 }
 
 content:
+  - name: redaktionshilfe
+    label: Wo ändere ich was?
+    type: file
+    path: REDAKTION.md
+    operations: false
+    fields:
+      - name: body
+        label: Kurzanleitung für die Redaktion
+        type: rich-text
+        readonly: true
+        options: { media: false, switcher: false }
+
   - name: hinweisleiste
     label: Hinweisleiste
     type: file
     path: data/hinweisleiste.yaml
     operations: false
+    description: Kurzer Hinweis über dem Menü auf allen Seiten. Für einen Termin mit Bild öffne «Startseite».
     fields:
       - name: aktiv
-        label: Hinweis auf der Website anzeigen
-        description: Der Hinweis erscheint mit ausgefülltem Text über der Navigation auf allen Seiten.
+        label: Hinweis auf allen Seiten anzeigen
+        description: Trage den Hinweistext ein und schalte die Anzeige ein. Zum Ausblenden genügt es, den Schalter auszuschalten.
         type: boolean
         default: false
       - name: titel
@@ -124,7 +149,7 @@ content:
         options: { maxlength: 60 }
       - name: text
         label: Hinweistext
-        description: Ein kurzer Hinweis reicht. Einzelheiten kannst du verlinken.
+        description: Ohne diesen Text bleibt der Hinweis unsichtbar. Für Einzelheiten kannst du unten einen Link ergänzen.
         type: text
         options: { maxlength: 280 }
       - name: von
@@ -135,8 +160,8 @@ content:
         options:
           format: yyyy-MM-dd
       - name: bis
-        label: Anzeigen bis (optional)
-        description: Der Hinweis verschwindet nach diesem Tag automatisch beim nächsten Website-Bau.
+        label: Letzter sichtbarer Tag (optional)
+        description: Leer lassen, wenn du den Hinweis später selbst ausschalten möchtest.
         type: date
         default: ""
         options:
@@ -144,161 +169,51 @@ content:
       - name: url
         component: redaktionslink
         label: Linkziel (optional)
-        description: Zum Beispiel /#termine oder eine vollständige HTTPS-Adresse.
+        description: Zum Beispiel `/#termine` oder eine vollständige Adresse mit `https://`.
       - name: linktext
         label: Linkbeschriftung (optional)
         description: Nur ausfüllen, wenn ein Linkziel gesetzt ist. Ohne eigene Beschriftung steht dort «Details zum Hinweis».
         type: string
         options: { maxlength: 45 }
 
-  - name: navigation
-    label: Navigation
-    type: file
-    path: config/_default/menus.yaml
-    operations: false
-    fields:
-      - name: haupt
-        label: Hauptmenü
-        description: Die sichtbare Reihenfolge legst du über die Zahlen im Feld «Reihenfolge» fest.
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{name} ({identifier})"
-        fields:
-          - { name: name, component: menuebezeichnung }
-          - name: identifier
-            label: Menü-ID
-            description: Eindeutiger Kurzname, z. B. schule. Nach dem Anlegen nicht mehr ändern, sonst brechen Unterordnungen.
-            type: string
-            required: true
-            pattern:
-              regex: '^[a-z][a-z0-9-]*$'
-              message: Beginne mit einem Kleinbuchstaben. Verwende Kleinbuchstaben, Zahlen und Bindestriche.
-          - name: parent
-            label: Unterordnen unter (Menü-ID)
-            description: Leer für einen Hauptpunkt. Für einen Unterpunkt gib die Menü-ID des übergeordneten Eintrags ein; sie steht in der Liste in Klammern hinter dem Namen.
-            type: string
-            pattern: '^[a-z][a-z0-9-]*$'
-          - name: pageRef
-            label: Interne Seite
-            description: Seitenpfad, z. B. /anmeldeformulare. Für einen Sprung zu einem Abschnitt verwende stattdessen «Link oder Sprungziel».
-            type: string
-            pattern:
-              regex: '^/(?!/)[^?#\\\s]*$'
-              message: Gib einen Seitenpfad mit / und ohne # oder ? ein.
-          - name: url
-            component: redaktionslink
-            label: Link oder Sprungziel
-            description: Für einen externen Link oder z. B. /#termine. Bei einer Zwischenüberschrift im Untermenü bleiben beide Zielfelder leer.
-          - { name: weight, component: menuereihenfolge }
-      - name: schnell
-        label: Schnellzugriff
-        description: Links in der oberen Kopfleiste und im mobilen Menü.
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{name}"
-        fields:
-          - { name: name, component: menuebezeichnung }
-          - { name: url, component: redaktionslink, required: true }
-          - { name: weight, component: menuereihenfolge }
-
-  - name: website
-    label: Website-Einstellungen
-    type: file
-    path: config/_default/params.toml
-    operations: false
-    description: Schullogo, Schulname und Kontaktdaten.
-    fields:
-      - name: schulname
-        label: Vollständiger Schulname
-        type: string
-        required: true
-      - name: kurzform
-        label: Kurzname
-        type: string
-        required: true
-      - name: beschreibung
-        label: Standard-Meta-Beschreibung
-        description: Wird verwendet, wenn eine Seite keine eigene Beschreibung hat.
-        type: text
-        required: true
-      - name: logo
-        label: Logo im Kopfbereich
-        component: bilddatei
-        description: Erscheint oben links und beim Teilen. Die Variante «Wegweiser» hat ein eigenes Logo.
-        required: true
-      - name: logoAlt
-        label: Bildbeschreibung des Logos
-        type: string
-        required: true
-      - name: strasse
-        label: Straße und Hausnummer
-        type: string
-        required: true
-      - name: ort
-        label: Postleitzahl und Ort
-        type: string
-        required: true
-      - name: telefon
-        label: Telefon (Anzeige)
-        type: string
-        required: true
-      - name: telefonLink
-        label: Telefon (Wählformat)
-        description: Nur Ziffern und ein führendes Plus, z. B. +497641465100.
-        type: string
-        required: true
-        pattern:
-          regex: '^\+?[0-9]+$'
-          message: Bitte nur Ziffern und ein optionales führendes Plus eingeben.
-      - name: fax
-        label: Fax
-        type: string
-      - name: mail
-        label: E-Mail
-        type: string
-        required: true
-        pattern:
-          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
-          message: Bitte eine gültige E-Mail-Adresse eingeben.
-
   - name: startseite
     label: Startseite
     type: file
     path: content/_index.md
     operations: false
+    description: Hier änderst du das große Bild, die Ankündigung und die Abschnitte der Startseite. Meldungen pflegst du unter «Aktuelles».
     fields:
       - name: titel
-        label: Überschrift im Kopfbereich
+        label: Hauptüberschrift der Startseite
         type: string
         required: true
       - name: untertitel
-        label: Unterzeile
+        label: Text unter der Hauptüberschrift
         type: text
       - name: description
         component: metabeschreibung
       - name: bild
-        label: Bild im Kopfbereich
+        label: Großes Bild oben auf der Startseite
         component: bilddatei
-        description: Querformat 4:3 verwenden.
+        description: Wähle ein Querformat (4:3). Das Schullogo änderst du unter «Website-Einstellungen».
         required: true
       - name: bildAlt
-        label: Bildbeschreibung (Alt-Text)
-        type: string
+        component: bildbeschreibung
         required: true
       - name: naechster_termin
-        label: Ankündigung / nächster Termin (optional)
-        description: Mit Ankündigungstext erscheint eine große Meldung unter dem Kopfbereich. Ohne Text bleibt der kompakte Termin-Hinweis. Der Eintrag verschwindet nach seinem Datum automatisch.
+        label: Ankündigung oder nächster Termin
+        description: >-
+          Gib Titel und Datum ein. **Große Ankündigung:** ergänze den Text, auf Wunsch mit Bild.
+          **Kleiner Termin:** lass den Text leer und gib ein Linkziel an.
+          Zum Ausblenden vor dem Veranstaltungstag lösche das Datum.
         type: object
         fields:
           - name: titel
-            label: Bezeichnung
+            label: Titel der Veranstaltung
             type: string
           - name: datum
-            label: Datum
+            label: Veranstaltungstag
+            description: Der Termin bleibt bis einschließlich dieses Tages sichtbar und verschwindet bei der nächsten Aktualisierung.
             type: date
             default: ""
             options:
@@ -308,28 +223,27 @@ content:
             type: string
           - name: text
             label: Ankündigungstext (optional)
-            description: Kurzer Text für die große Ankündigung unter dem Hero. Einzelheiten gehören auf die verlinkte Seite. Ohne Text bleibt der kompakte Termin-Hinweis.
+            description: Mit Text erscheint die Ankündigung unter dem großen Startbild. Bis zu 600 Zeichen.
             type: text
             options: { maxlength: 600 }
           - name: bild
             label: Bild zur Ankündigung (optional)
             component: bilddatei
-            description: Wird rechts neben der Ankündigung angezeigt. Geeignet sind Flyer oder fast quadratische Motive.
+            description: Nur bei einer großen Ankündigung sichtbar. Wähle zum Beispiel einen Flyer.
           - name: bildAlt
-            label: Bildbeschreibung (Alt-Text)
-            description: Pflicht, sobald ein Bild gesetzt ist. Beschreibe den sichtbaren Inhalt des Bildes.
-            type: string
+            component: bildbeschreibung
+            description: Beschreibe bei einem Flyer vor allem Angaben, die im Ankündigungstext fehlen.
           - name: url
             component: redaktionslink
-            label: Link zur Ankündigung (optional)
-            description: Interner Pfad, vollständige HTTPS-Adresse oder mailto-Link. Leer lassen, wenn nur der Text erscheinen soll.
+            label: Linkziel des Termins
+            description: Für den kleinen Termin nötig, bei der großen Ankündigung freiwillig. Nutze zum Beispiel `/#termine` oder eine vollständige Adresse mit `https://`.
           - name: linktext
             label: Linkbeschriftung (optional)
-            description: Nur ausfüllen, wenn ein Linkziel gesetzt ist. Ohne eigene Beschriftung steht dort «Mehr erfahren».
+            description: Nur für die große Ankündigung mit Link. Leer lassen für «Mehr erfahren».
             type: string
             options: { maxlength: 45 }
       - name: schularten_karten
-        label: Karten auf der Startseite
+        label: Unsere Schularten – Auswahl und Reihenfolge
         description: Wähle ein bis vier Schularten in der gewünschten Reihenfolge. Das Bild änderst du unter «Schularten» beim jeweiligen Bildungsgang.
         type: select
         options:
@@ -346,29 +260,30 @@ content:
             - { value: "schularten/berufskolleg-informationstechnische-assistenten", label: "Berufskolleg Informationstechnik" }
             - { value: "schularten/einjahrige-berufsfachschulen", label: "Einjährige Berufsfachschulen" }
       - name: abschnitte
-        label: Überschriften und Buttons
-        description: Die sichtbaren Überschriften und Schaltflächen der Startseite.
+        label: Überschriften und Schaltflächen
+        description: Hier änderst du die Beschriftung. Die verlinkten Seiten bleiben gleich. Leere Felder zeigen den jeweiligen Standardtext.
         type: object
         fields:
           - { name: schularten_titel, label: "Unsere Schularten – Überschrift", type: string }
-          - { name: schularten_alle_text, label: "Unsere Schularten – Button", type: string }
+          - { name: schularten_alle_text, label: "Schularten – Text der Schaltfläche", type: string }
           - { name: insta_titel, label: "Instagram – Überschrift", type: string }
-          - { name: insta_folgen_text, label: "Instagram – Button", type: string }
+          - { name: insta_folgen_text, label: "Instagram – Text der Schaltfläche", type: string }
           - { name: news_titel, label: "Aktuelles – Überschrift", type: string }
-          - { name: news_alle_text, label: "Aktuelles – Button", type: string }
+          - { name: news_alle_text, label: "Aktuelles – Text der Schaltfläche", type: string }
           - { name: termine_titel, label: "Termine – Überschrift", type: string }
           - { name: berufsinfo_titel, label: "Berufsinformation – Überschrift", type: string }
-          - { name: berufsinfo_mehr_text, label: "Berufsinformation – Button", type: string }
+          - { name: berufsinfo_mehr_text, label: "Berufsinformation – Text der Schaltfläche", type: string }
           - { name: service_titel, label: "Service – Überschrift", type: string }
           - { name: schulleben_titel, label: "Schulleben – Überschrift", type: string }
-          - { name: schulleben_mehr_text, label: "Schulleben – Button", type: string }
+          - { name: schulleben_mehr_text, label: "Schulleben – Text der Schaltfläche", type: string }
           - { name: partner_titel, label: "Partner – Überschrift", type: string }
           - { name: partner_text, label: "Partner – Einleitung", type: text }
       - name: termine_text
         label: Termine – Einleitung
         type: text
       - name: termine
-        label: Terminkalender
+        label: Termine – Links zu den Kalendern
+        description: Ein Eintrag pro Kalender. Einzelne Termine änderst du im jeweiligen Kalender selbst.
         type: object
         list:
           collapsible:
@@ -381,11 +296,12 @@ content:
             required: true
           - name: url
             component: redaktionslink
-            label: Link zum Kalender
+            label: Öffentlicher Kalenderlink
+            description: Kopiere die vollständige Freigabeadresse des Kalenders. Prüfe, ob sie sich ohne Anmeldung öffnen lässt.
             required: true
       - name: berufsinfo
         label: Berufs- und Studieninformation
-        description: Auf der Startseite erscheinen nur Einträge mit einem zukünftigen Datum.
+        description: Die Startseite zeigt nur Angebote mit einem Datum in der Zukunft. Ohne solche Angebote verschwindet der ganze Abschnitt.
         type: object
         list:
           collapsible:
@@ -404,7 +320,7 @@ content:
             options:
               format: yyyy-MM-dd
           - name: teaser
-            label: Anrisstext
+            label: Kurztext unter dem Titel
             type: text
           - name: url
             component: redaktionslink
@@ -415,7 +331,7 @@ content:
         required: true
       - name: service
         label: Service-Karten
-        description: Die Karten im Abschnitt „Service für Schüler/innen, Eltern und Lehrkräfte“.
+        description: Öffne eine Karte, um Text und Links zu ändern. Verschiebe die Karten, um ihre Reihenfolge auf der Startseite zu ändern.
         type: object
         list:
           collapsible:
@@ -451,7 +367,8 @@ content:
         label: Instagram – Einleitung
         type: text
       - name: insta_kanaele
-        label: Weitere Instagram-Accounts
+        label: Instagram – weitere Konten
+        description: Diese Liste steht unter den Beiträgen. Neue Beiträge ruft die Website automatisch vom Schulprofil ab.
         type: object
         list:
           collapsible:
@@ -459,15 +376,20 @@ content:
             summary: "@{name}"
         fields:
           - name: name
-            label: Account-Name
+            label: Benutzername ohne @
+            description: Zum Beispiel `ghse_emmendingen`. Das @ erscheint automatisch.
             type: string
             required: true
+            pattern:
+              regex: '^[A-Za-z0-9_.]+$'
+              message: Gib nur den Benutzernamen ein, ohne @, Leerzeichen oder Profiladresse.
           - name: beschreibung
             label: Beschreibung
             type: string
           - name: url
             component: redaktionslink
-            label: Link
+            label: Link zum Instagram-Profil
+            description: 'Beispiel: `https://www.instagram.com/ghse_emmendingen/`'
             required: true
       - name: schulleben_text
         label: Schulleben – Einleitung
@@ -478,97 +400,43 @@ content:
         required: true
       - name: schulleben_bilder
         label: Schulleben – Bilderreihe
-        description: Drei Bilder für den Streifen; Querformat verwenden.
+        description: Öffne das gewünschte Bild und wähle ein neues Querformat. Die Reihenfolge hier entspricht der Anzeige auf der Startseite.
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{bildAlt}"
+            summary: "{index}. {bildAlt}"
         fields:
           - name: bild
             component: bilddatei
             required: true
           - name: bildAlt
-            label: Bildbeschreibung (Alt-Text)
-            type: string
+            component: bildbeschreibung
       - name: partner_logos
         label: Partnerlogos
-        description: Logos erscheinen in quadratischen Kacheln; möglichst freigestellt und gut lesbar.
+        description: Wähle gut lesbare Logos. Ziehe die Einträge in die gewünschte Reihenfolge.
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{bildAlt}"
+            summary: "{index}. {bildAlt}"
         fields:
           - name: bild
             label: Logo
             component: bilddatei
             required: true
           - name: bildAlt
-            label: Bildbeschreibung (Alt-Text)
-            type: string
-
-  - name: videobilder
-    label: Video-Vorschaubilder
-    type: file
-    path: data/videobilder.yaml
-    operations: false
-    description: Wähle ein Querformat (16:9). Der Abspielknopf liegt in der Bildmitte.
-    fields:
-      - { name: tg-informationstechnik, label: "TG – Informationstechnik", component: bilddatei, required: true }
-      - { name: tg-technik-und-management, label: "TG – Technik und Management", component: bilddatei, required: true }
-      - { name: werbefilm-ghse, label: "Werbefilm der GHSE", component: bilddatei, required: true }
-
-  - name: instagram_ersatz
-    label: Instagram-Ersatzkarten
-    type: file
-    path: data/instagram.yaml
-    operations: false
-    description: >-
-      Diese Karten erscheinen, solange der automatische Instagram-Feed nicht
-      geladen werden kann. Der Feed aktualisiert sich stündlich selbst; die
-      Ersatzkarten dienen als Rückfall und werden nur bei Bedarf gepflegt.
-    fields:
-      - name: feed_url
-        label: Adresse des automatischen Feeds
-        description: Wird vom Instagram-Job veröffentlicht; hier nicht ändern.
-        type: string
-        readonly: true
-      - name: stand
-        label: Stand der Ersatzkarten
-        description: Sichtbarer Hinweis unter den Karten, z. B. «Dezember 2026».
-        type: string
-      - name: beitraege
-        label: Ersatzkarten
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{text}"
-        fields:
-          - name: bild
-            label: Bild
-            component: bilddatei
-            required: true
-          - name: bildAlt
-            label: Bildbeschreibung (Alt-Text)
-            type: string
-            required: true
-          - name: text
-            label: Beitragstext
-            type: text
-            required: true
-          - name: url
-            component: redaktionslink
-            label: Link zum Beitrag
-            required: true
+            component: bildbeschreibung
+            label: Name des Partners (Alt-Text)
+            description: Nenne den Partner und gegebenenfalls die Auszeichnung auf dem Logo.
 
   - name: news
     label: Aktuelles
+    icon: News01
     type: collection
     path: content/news
-    description: Presse- und Schulinformationen mit Datum, Quelle und optionalem Zeitungsbild.
-    create: { label: Neue Meldung }
+    description: Öffne eine Meldung zum Bearbeiten. Für eine unveröffentlichte Meldung schalte «Als Entwurf speichern» ein.
+    create: { label: Meldung anlegen }
     subfolders: false
     exclude: [_index.md]
     filename: "{primary}.md"
@@ -576,75 +444,79 @@ content:
       rename: false
     view:
       primary: title
-      fields: [bild, title, date, publishDate, expiryDate, featured, quelle, draft]
+      fields: [title, date, draft, featured, bild, quelle]
       search: [title, quelle, teaser]
       sort: [date, title]
       default: { sort: date, order: desc }
     fields:
       - name: title
         component: seitentitel
+        label: Überschrift der Meldung
+      - name: draft
+        label: Als Entwurf speichern
+        description: Ein Entwurf bleibt auch nach dem Veröffentlichungsdatum unsichtbar. Zum Veröffentlichen ausschalten und speichern.
+        type: boolean
+        default: false
       - name: date
-        label: Datum
-        description: Datum der Meldung; bestimmt die Reihenfolge in der Liste. Ein zukünftiges Datum hält die Meldung ebenfalls zurück.
+        label: Datum der Meldung
+        description: Die neuesten Meldungen stehen oben. Ein zukünftiges Datum hält die Meldung bis zu diesem Tag zurück, wenn «Sichtbar ab» leer ist.
         type: date
         required: true
         options:
           format: yyyy-MM-dd
       - name: publishDate
-        label: Veröffentlichen am (optional)
-        description: Frühester Veröffentlichungszeitpunkt. Leer lassen für sofort; zukünftige Meldungen erscheinen beim täglichen Bau.
+        label: Sichtbar ab (optional)
+        description: Leer lassen, um das Datum der Meldung zu verwenden. Für eine spätere Veröffentlichung wähle den gewünschten Tag.
         type: date
         default: ""
         options:
           format: yyyy-MM-dd
       - name: expiryDate
         label: Ausblenden ab (optional)
-        description: Die Meldung wird ab diesem Tag nicht mehr gebaut. Leer lassen, um sie dauerhaft anzuzeigen.
+        description: Ab diesem Tag verschwindet die Meldung bei der nächsten Aktualisierung. Leer lassen, wenn sie im Archiv bleiben soll.
         type: date
         default: ""
         options:
           format: yyyy-MM-dd
       - name: featured
         label: Auf der Startseite hervorheben
-        description: Hervorgehobene Meldungen erscheinen zuerst auf der Startseite, unabhängig vom Datum.
+        description: Die Startseite hat drei Plätze. Hervorgehobene Meldungen kommen zuerst, die neueste davon steht ganz vorn.
         type: boolean
         default: false
       - name: quelle
         label: Quelle (z. B. GHSE oder Zeitung)
         type: string
         required: true
-      - name: draft
-        label: Entwurf (nicht veröffentlichen)
-        description: Entwürfe erscheinen nicht auf der Website. Zum Veröffentlichen den Schalter ausschalten.
-        type: boolean
-        default: false
       - name: quelle_url
         component: redaktionslink
         label: Link zur Quelle (optional)
+        description: Füge die Adresse des Originalartikels ein. Ohne Link entfällt «Weiterlesen bei …».
       - name: description
         component: metabeschreibung
       - name: teaser
-        label: Teaser
+        label: Kurztext für die Übersicht
+        description: Dieser Text erscheint auf der Karte und unter der Überschrift der Meldung.
         type: text
       - name: bild
-        label: Bild oder Artikelabbildung
+        label: Zeitungsausschnitt – erste Abbildung
         component: bilddatei
-        description: Auf der Meldungsseite lässt sich das Bild vergrößern. Die Übersicht zeigt die Schlagzeile.
+        description: Mit einer Abbildung erscheint der Hinweis «Zeitungsausschnitt». Füge normale Fotos im Nachrichtentext ein.
       - name: bildAlt
-        label: Bildbeschreibung (Alt-Text)
-        type: string
+        component: bildbeschreibung
+        label: Erste Abbildung – Alt-Text
+        description: Nenne die Schlagzeile und beschreibe den sichtbaren Ausschnitt.
       - name: bild2
         label: Zweite Abbildung (optional)
         component: bilddatei
       - name: bild2Alt
-        label: Bildbeschreibung 2
-        type: string
+        component: bildbeschreibung
+        label: Zweite Abbildung – Alt-Text
       - name: bild3
         label: Dritte Abbildung (optional)
         component: bilddatei
       - name: bild3Alt
-        label: Bildbeschreibung 3
-        type: string
+        component: bildbeschreibung
+        label: Dritte Abbildung – Alt-Text
       - name: body
         label: Nachrichtentext (optional)
         component: seiteninhalt
@@ -653,8 +525,8 @@ content:
     label: Schularten
     type: collection
     path: content/schularten
-    description: Bildungsgänge und ihre Richtungen; Richtungsseiten erscheinen als Untertafeln, nicht als eigene Karten.
-    create: { label: Neuer Bildungsgang }
+    description: Öffne einen Bildungsgang für die Hauptseite oder seinen Ordner für einzelne Fachrichtungen.
+    create: { label: Bildungsgang anlegen }
     subfolders: true
     exclude: [_index.md]
     filename: "{primary}.md"
@@ -673,40 +545,46 @@ content:
       - name: description
         component: metabeschreibung
       - name: kategorie
-        label: Schulart-Gruppe
-        description: Bestimmt die Gruppe auf der Schularten-Übersicht.
+        label: Vollzeit oder Teilzeit
+        description: Die Gruppe steht unter «Auf einen Blick» und ordnet die Karten auf der Übersicht.
         type: select
         required: true
         options:
           values: [Vollzeitschularten, Teilzeitschularten]
       - name: kurz
-        label: Kurzbeschreibung
+        label: Einleitung zum Bildungsgang
+        description: Steht unter der Überschrift und auf der Karte, wenn du keinen eigenen Kartentext einträgst.
         type: text
       - name: abschluss
-        label: Abschluss / Ziel
+        label: Abschluss oder Ausbildungsziel
+        description: Erscheint im Kasten «Auf einen Blick».
         type: string
       - name: bild
-        label: Bild auf der Detailseite
+        label: Hauptbild des Bildungsgangs
         component: bilddatei
-        description: Erscheint in der Seitenleiste und, ohne eigenes Kartenbild, auch auf der Übersichtskarte. Querformat 4:3 verwenden.
+        description: Erscheint über «Auf einen Blick» und als Kartenbild. Wähle ein Querformat (4:3).
       - name: bildAlt
-        label: Bildbeschreibung (Alt-Text)
-        type: string
+        component: bildbeschreibung
+        label: Hauptbild – Alt-Text
+      - name: karteBild
+        label: Eigenes Kartenbild (optional)
+        component: bilddatei
+        description: Nur ausfüllen, wenn die Karte ein anderes Motiv zeigen soll. Das gilt auch für Karten auf der Startseite.
+      - name: karteBildAlt
+        component: bildbeschreibung
+        label: Kartenbild – Alt-Text
+        description: Beschreibe das eigene Kartenbild. Wenn du es entfernst, lösche auch diesen Text.
+      - name: karteText
+        label: Eigener Kartentext (optional)
+        description: Leer lassen, um die Einleitung zum Bildungsgang zu verwenden.
+        type: text
+      - name: body
+        component: seiteninhalt
       - name: bilder
         component: bildraster
-      - name: karteBild
-        label: Abweichendes Bild für die Übersichtskarte (optional)
-        component: bilddatei
-        description: Nur nötig, wenn die Karte ein anderes Motiv zeigen soll als die Detailseite. Querformat 4:3 verwenden.
-      - name: karteBildAlt
-        label: Bildbeschreibung für die Übersichtskarte
-        type: string
-      - name: karteText
-        label: Abweichender Text für die Übersichtskarte (optional)
-        type: text
       - name: downloads
         label: Zugehörige Downloads
-        description: Wähle die Dokumente aus, die auf dieser Schulart-Seite erscheinen.
+        description: Suche nach dem Dokumenttitel. Was fehlt, legst du zuerst unter «Downloads» an. Die Auswahl erscheint unter dem Seitentext.
         type: reference
         options:
           collection: downloads
@@ -718,15 +596,13 @@ content:
         label: Reihenfolge
         description: Kleinere Zahlen erscheinen in der Gruppe zuerst.
         type: number
-      - name: body
-        component: seiteninhalt
 
   - name: downloads
     label: Downloads
     type: collection
     path: content/downloads
-    description: PDF-, ZIP- und DOC-Dateien mit Titel, Kategorie und Reihenfolge.
-    create: { label: Neues Dokument }
+    description: Lege hier einen Eintrag an, damit die Datei auf der Website erscheint. Zum Austauschen öffne den bestehenden Eintrag.
+    create: { label: Download anlegen }
     subfolders: false
     exclude: [_index.md]
     filename: "{primary}.md"
@@ -744,7 +620,8 @@ content:
         type: string
         required: true
       - name: beschreibung
-        label: Beschreibung
+        label: Kurztext unter dem Dokumenttitel
+        description: Dateityp und Größe erscheinen automatisch. Falls du eine Seitenzahl nennst, prüfe sie nach jedem Dateitausch.
         type: text
       - name: kategorie
         label: Kategorie
@@ -760,14 +637,14 @@ content:
             - UNESCO
             - Projekte & Software
       - name: datei
-        label: Datei
-        description: Lege die Datei direkt in der Mediathek «Dokumente» ab, ohne Unterordner.
+        label: Datei zum Herunterladen
+        description: Wähle eine Datei aus «Dokumente» oder lade sie dort direkt hoch (bis 50 MB). Verwende keinen Unterordner.
         type: file
         required: true
         options:
           media: documents
         pattern:
-          regex: '^assets/downloads/[^/]+$'
+          regex: '^(?:assets)?/downloads/[^/]+$'
           message: Wähle eine Datei direkt aus der Mediathek «Dokumente» (ohne Unterordner).
       - name: weight
         label: Reihenfolge
@@ -775,7 +652,7 @@ content:
         type: number
 
   - name: einleitungen
-    label: Übersichtsseiten
+    label: Einleitungen der Übersichten
     type: group
     items:
       - name: news_einstieg
@@ -786,7 +663,7 @@ content:
         fields:
           - { name: title, component: seitentitel }
           - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
+          - { name: body, component: seiteninhalt, label: "Text über der Liste der Meldungen" }
       - name: schularten_einstieg
         label: Schularten – Einleitung
         type: file
@@ -795,7 +672,7 @@ content:
         fields:
           - { name: title, component: seitentitel }
           - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
+          - { name: body, component: seiteninhalt, label: "Text über den Schularten" }
       - name: downloads_einstieg
         label: Downloads – Einleitung
         type: file
@@ -804,14 +681,14 @@ content:
         fields:
           - { name: title, component: seitentitel }
           - { name: description, component: metabeschreibung }
-          - { name: body, component: seiteninhalt }
+          - { name: body, component: seiteninhalt, label: "Text über den Download-Kategorien" }
 
   - name: seiten
     label: Seiten
     type: collection
     path: content
-    description: Textseiten außer Startseite, Aktuelles, Schularten und Downloads.
-    create: { label: Neue Seite }
+    description: Suche nach Titel oder Text, zum Beispiel «Beratung». Für Schulleitung und Sekretariat öffne «Unsere Schule und Leitbild».
+    create: { label: Seite anlegen }
     subfolders: false
     exclude: [_index.md, unsere-schule.md]
     filename: "{primary}.md"
@@ -825,17 +702,19 @@ content:
       default: { sort: title, order: asc }
     fields:
       - { name: title, component: seitentitel }
-      - { name: description, component: metabeschreibung }
-      - { name: bilder, component: bildraster }
+      - { name: description, component: seiteneinstieg }
       - { name: body, component: seiteninhalt }
+      - { name: bilder, component: bildraster }
 
   - name: unsere_schule
     label: Unsere Schule und Leitbild
     type: file
     path: content/unsere-schule.md
+    operations: false
+    description: Schulleitung, Organigramm und Leitbild haben eigene Felder. Die Bilder und Angaben zum Sekretariat findest du im Seitentext.
     fields:
       - { name: title, component: seitentitel }
-      - { name: description, component: metabeschreibung }
+      - { name: description, component: seiteneinstieg }
       - name: organigramm
         label: Organigramm
         description: Die gewählte Datei erscheint auf der Seite und öffnet sich auch über «Organigramm vergrößern».
@@ -843,18 +722,22 @@ content:
         required: true
         fields:
           - { name: bild, component: bilddatei, required: true }
-          - { name: alt, label: Alternativtext, type: string, required: true }
-      - { name: bilder, component: bildraster, label: "Schulleitung – Porträts" }
+          - { name: alt, component: bildbeschreibung, required: true }
+      - name: bilder
+        component: bildraster
+        label: Schulleitung – Porträts
+        description: Öffne die Person, um Foto, Funktion oder Namen zu ändern. Die Bilder des Sekretariats stehen weiter unten im Seitentext.
       - name: leitbild_punkte
-        label: Leitbildpunkte
+        label: Leitbild – Werte und Farben
+        description: Die Reihenfolge hier entspricht der Anzeige. «Mehrfarbig» zeigt alle fünf Farben als Streifen.
         type: object
         list:
           collapsible:
             collapsed: true
-            summary: "{name}"
+            summary: "{index}. {name}"
         fields:
           - name: name
-            label: Punkt
+            label: Bezeichnung des Werts
             type: string
             required: true
           - name: farbe
@@ -862,5 +745,169 @@ content:
             type: select
             required: true
             options:
-              values: [blau, gelb, orange, gruen, magenta, vielfalt]
+              values:
+                - { value: blau, label: Blau }
+                - { value: gelb, label: Gelb }
+                - { value: orange, label: Orange }
+                - { value: gruen, label: Grün }
+                - { value: magenta, label: Magenta }
+                - { value: vielfalt, label: Mehrfarbig }
       - { name: body, component: seiteninhalt }
+
+  - name: videobilder
+    label: Video-Vorschaubilder
+    type: file
+    path: data/videobilder.yaml
+    operations: false
+    description: Hier änderst du das Standbild vor dem Abspielen. Wähle ein Querformat (16:9). Der Abspielknopf liegt in der Bildmitte.
+    fields:
+      - { name: tg-informationstechnik, label: "TG – Informationstechnik", component: bilddatei, required: true }
+      - { name: tg-technik-und-management, label: "TG – Technik und Management", component: bilddatei, required: true }
+      - { name: werbefilm-ghse, label: "Werbefilm der GHSE", component: bilddatei, required: true }
+
+  - name: instagram_ersatz
+    label: Instagram-Ersatzkarten
+    type: file
+    path: data/instagram.yaml
+    operations: false
+    description: Die Website ruft neue Beiträge stündlich ab. Diese Karten erscheinen, wenn die Beiträge nicht laden. Für einen sofortigen Abruf wähle «Instagram-Feed aktualisieren».
+    fields:
+      - name: stand
+        label: Stand der Ersatzkarten
+        description: Gib Monat und Jahr ein, zum Beispiel «Dezember 2026». Die Website ergänzt «Stand» automatisch.
+        type: string
+      - name: beitraege
+        label: Ersatzkarten
+        description: Öffne den Beitrag, um Bild, Text oder Link zu wechseln. Die neueste Karte gehört nach oben.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {text}"
+        fields:
+          - { name: bild, component: bilddatei, required: true }
+          - { name: bildAlt, component: bildbeschreibung, required: true }
+          - name: text
+            label: Text unter dem Bild
+            type: text
+            required: true
+          - name: url
+            component: redaktionslink
+            label: Link zum Beitrag
+            description: Kopiere den Link zum einzelnen Instagram-Beitrag, nicht die Adresse des Profils.
+            required: true
+      - { name: feed_url, label: Feed-Adresse, type: string, hidden: true, readonly: true }
+
+  - name: navigation
+    label: Navigation
+    type: file
+    path: config/_default/menus.yaml
+    operations: false
+    description: Ändere hier die Links im Menü. Die Inhalte einer verlinkten Seite bearbeitest du unter «Seiten» oder «Schularten».
+    fields:
+      - name: haupt
+        label: Hauptmenü
+        description: >-
+          Öffne den Menüpunkt und ändere die Beschriftung oder das Ziel.
+          Die Zahl am Anfang bestimmt die Reihenfolge. In Klammern steht die Menü-ID für Unterpunkte.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{weight}. {name} ({identifier})"
+        fields:
+          - { name: name, component: menuebezeichnung, label: "Sichtbarer Menütext" }
+          - name: identifier
+            label: Kurzname für Unterpunkte (Menü-ID)
+            description: Vergib für neue Einträge einen eindeutigen Kurznamen wie `schule`. Behalte bestehende IDs bei, damit die Unterpunkte zugeordnet bleiben.
+            type: string
+            required: true
+            pattern:
+              regex: '^[a-z][a-z0-9-]*$'
+              message: Beginne mit einem Kleinbuchstaben. Verwende nur a bis z, Zahlen und Bindestriche.
+          - name: parent
+            label: Übergeordneter Menüpunkt (optional)
+            description: Für einen Hauptpunkt leer lassen. Für einen Unterpunkt kopiere die Menü-ID aus der Liste ohne Klammern, zum Beispiel `schule`.
+            type: string
+            pattern:
+              regex: '^[a-z][a-z0-9-]*$'
+              message: Übernimm die Menü-ID ohne Klammern, Leerzeichen oder Schrägstrich.
+          - name: pageRef
+            label: Ziel auf der Schulwebsite
+            description: 'Beispiel: `/anmeldeformulare`. Fülle nur eines der beiden Zielfelder aus.'
+            type: string
+            pattern:
+              regex: '^/(?!/)[^?#\\\s]*$'
+              message: Beginne mit /. Für eine vollständige Adresse oder einen Abschnitt verwende das nächste Feld.
+          - name: url
+            component: redaktionslink
+            label: Anderes Ziel oder Abschnitt
+            description: 'Zum Beispiel `/#termine` oder eine Adresse mit `https://`. Nur für eine Zwischenüberschrift im Untermenü bleiben beide Ziele leer.'
+          - { name: weight, component: menuereihenfolge }
+      - name: schnell
+        label: Schnellzugriff über dem Hauptmenü
+        description: Diese Links erscheinen auch im Menü auf dem Smartphone.
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{weight}. {name}"
+        fields:
+          - { name: name, component: menuebezeichnung }
+          - { name: url, component: redaktionslink, required: true }
+          - { name: weight, component: menuereihenfolge }
+
+  - name: website
+    label: Website-Einstellungen
+    type: file
+    path: config/_default/params.toml
+    operations: false
+    description: Schullogo, Schulname und Kontaktdaten für die gesamte Website.
+    fields:
+      - name: logo
+        label: Schullogo oben links
+        component: bilddatei
+        description: Wähle ein Logo mit transparentem Hintergrund. Es dient auch als Vorschau beim Teilen von Seiten ohne Bild. «Wegweiser» hat ein eigenes Logo.
+        required: true
+      - name: logoAlt
+        component: bildbeschreibung
+        label: Schullogo – Alt-Text
+        description: Gib den Schulnamen an, damit er auch ohne Bild verständlich ist.
+        required: true
+      - name: schulname
+        label: Vollständiger Schulname
+        description: Erscheint unten auf jeder Seite im Bereich «Kontakt».
+        type: string
+        required: true
+      - name: kurzform
+        label: Kurzname für Suchmaschinen
+        type: string
+        required: true
+      - { name: strasse, label: Straße und Hausnummer, type: string, required: true }
+      - { name: ort, label: Postleitzahl und Ort, type: string, required: true }
+      - name: telefon
+        label: Telefonnummer auf der Website
+        description: 'Gib die Nummer gut lesbar ein, zum Beispiel `07641 465 100`. Aktualisiere auch die Nummer zum Anrufen.'
+        type: string
+        required: true
+      - name: telefonLink
+        label: Nummer zum Anrufen
+        description: 'Diese Nummer wählt das Telefon beim Antippen. Beispiel: `+497641465100`.'
+        type: string
+        required: true
+        pattern:
+          regex: '^\+?[0-9]+$'
+          message: Entferne Leerzeichen, Klammern und Bindestriche. Ein Plus am Anfang ist erlaubt.
+      - { name: fax, label: Faxnummer, type: string }
+      - name: mail
+        label: E-Mail-Adresse der Schule
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Gib die vollständige E-Mail-Adresse mit @ und ohne Leerzeichen ein.
+      - name: beschreibung
+        label: Standardtext für Suchergebnisse
+        description: Diesen Text verwenden Seiten ohne eigene Kurzbeschreibung auch beim Teilen.
+        type: text
+        required: true
