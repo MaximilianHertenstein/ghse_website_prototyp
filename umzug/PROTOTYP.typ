@@ -139,7 +139,8 @@
 
   Unter *FTP → Neuen FTP-Nutzer anlegen* den Zugriff auf den Testordner beschränken. Ein anderes Passwort als für den Browserzugang wählen. Beim Anmelden per FTPS muss `probe.txt` direkt im Startordner sichtbar sein.
 
-  Servername, FTP-Benutzername und Passwort über einen Passwortmanager oder einen sicheren Einmallink weitergeben.
+  Für den Upload weitergeben: *FTP-Servername, FTP-Benutzername und FTP-Passwort.* \
+  Dafür einen Passwortmanager oder einen sicheren Einmallink verwenden.
 
   #table(
     columns: (40mm, 1fr),
