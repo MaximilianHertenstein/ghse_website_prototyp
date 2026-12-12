@@ -79,13 +79,16 @@ GitHub-Pages-Bau aus.
 - **Hinweisleiste:** Text, Link und Anzeigezeitraum. Der Hinweis verschwindet
   nach seinem Enddatum beim nächsten Bau automatisch.
 - **Navigation:** Hauptmenü und Schnellzugriff inklusive Reihenfolge.
-- **Website-Einstellungen:** Schulname, Adresse, Telefon, Fax, E-Mail und
-  Standard-Meta-Beschreibung.
+- **Website-Einstellungen:** Schulname, Adresse, Telefon, Fax, E-Mail,
+  Standard-Meta-Beschreibung und Logo. Das Logo erscheint im Kopfbereich und
+  dient als Standard-Vorschaubild beim Teilen.
 - **Startseite:** Hero, Abschluss-Chips, Ankündigung / nächster Termin
   (mit optionalem Bild), Schularten-Karten, Abschnittsüberschriften und
   Buttons, Termine, Berufsinformation, Service-Karten, Instagram-Accounts,
   Schulleben und Partnerlogos. Mit Ankündigungstext erscheint unter dem
   Hero eine große Meldung; ohne Text bleibt der kompakte Termin-Hinweis.
+- **Instagram-Ersatzkarten:** die vier Karten, die erscheinen, solange der
+  automatische Feed nicht geladen werden kann.
 - **Aktuelles:** Meldungen anlegen, planen (`publishDate`), ausblenden
   (`expiryDate`), hervorheben (`featured`) oder als Entwurf speichern.
 - **Schularten:** Bildungsgänge und Richtungen mit Bildern, Downloads,
@@ -104,6 +107,20 @@ GitHub-Pages-Bau aus.
 
 Bilder werden als WebP hochgeladen. Dokumente liegen flach in der Mediathek,
 damit die Download-Links stabil bleiben.
+
+### Bilder ändern
+
+- **In einem Bildfeld:** auf das Bild klicken, «Select» wählen und ein
+  vorhandenes Bild aus der Mediathek nehmen oder direkt ein neues hochladen.
+- **Im Fließtext:** Bilder stehen als Markdown-Bild im Inhalt und werden in
+  Pages CMS als Bild angezeigt. Anklicken, im Dialog ersetzen und den
+  Alternativtext dort anpassen.
+- **Vorhandene Datei austauschen:** in der Mediathek «Bilder» die Datei
+  öffnen und «Replace» wählen. Der Dateiname und damit alle Verweise bleiben
+  gleich; das neue Bild erscheint überall, wo das alte verwendet wurde.
+- **Bild über die volle Lesespalte:** Im Markdown trägt es den Titel `voll`,
+  zum Beispiel `![Beschreibung](/bilder/datei.webp "voll")`. Beim Ersetzen
+  bleibt dieser Titel erhalten.
 
 ### Aktionen
 

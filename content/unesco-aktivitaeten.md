@@ -5,7 +5,7 @@ description: "Die UNESCO-Aktivitäten an der GHSE, Schuljahr für Schuljahr: von
 
 ## 2022/2023
 
-{{< bild src="/bilder/unesco-netzwerk.webp" breite="voll" alt="Gruppenaufnahme der Teilnehmenden am Banner des Netzwerks der UNESCO-Projektschulen Baden-Württemberg" >}}
+![Gruppenaufnahme der Teilnehmenden am Banner des Netzwerks der UNESCO-Projektschulen Baden-Württemberg](/bilder/unesco-netzwerk.webp "voll")
 
 Die Regionaltagung der UNESCO-Projektschulen Baden-Württemberg mit aktuell 34 Bildungseinrichtungen (Kitas, Schulen, Seminaren für Ausbildung und Fortbildung der Lehrkräfte und Einrichtungen der freien Jugendbildung) fand vom 26.10.22 – 28.10.22 in der Landesakademie für politische Bildung in Bad Urach statt. Unter dem Themenschwerpunkt Friedenspädagogik referierten Dr. Julia Hagen, Leiterin und Fachreferentin der Servicestelle Friedensbildung und Fachreferentin Dorothea Steinebrunner über Sicherheitslogik versus Friedenslogik. Beide Fachreferentinnen übten mit den Teilnehmenden der Regionaltagung Friedenspädagogische Methoden der Konfliktanalyse ein.
 

@@ -15,7 +15,7 @@ Der Schwerpunkt liegt hier in der fundierten Vermittlung von berufsfachlichen In
 
 Die Schüler/innen erwerben Grundlagen zur Bewältigung von Aufgaben im Haushalt, zum ernährungs- und verbraucherbewussten Verhalten sowie Kompetenzen, um soziale und pädagogische Aufgaben eines Privathaushaltes wahrzunehmen. In kleinen Praxisgruppen erlangen sie berufspraktische Kompetenzen in Nahrungszubereitung, Hygiene, Textilarbeit und Haushaltstechnik. Ein zweiwöchiges Betriebspraktikum dient zur Berufsorientierung und Berufsfindung.
 
-{{< bild src="/bilder/schularten/2bfh-1.webp" alt="Genähte Hipsterbeutel aus bunten Stoffen" >}}
+![Genähte Hipsterbeutel aus bunten Stoffen](/bilder/schularten/2bfh-1.webp)
 
 ## Wir würden das so kurz zusammenfassen:
 
@@ -69,7 +69,7 @@ Sonstige Fächer im Wahlbereich sind
 - Klassenfahrten
 - Vielzahl von Aktivitäten und Projekte für UNESCO
 
-{{< bild src="/bilder/schularten/2bfh-10.webp" alt="Genähte Utensilientasche im Streifenpatchwork" >}}
+![Genähte Utensilientasche im Streifenpatchwork](/bilder/schularten/2bfh-10.webp)
 
 ## Wenn Du noch mehr erfahren möchtest:
 
@@ -101,5 +101,5 @@ Besuch eines 3-jährigen Beruflichen Gymnasiums in unterschiedlichen Ausrichtung
 
 Nein, beide Abschlüsse entsprechen einem mittleren Bildungsabschluss. Die Fachschulreife ist höher anzusehen, da bereits berufsfachliche und berufspraktische Kompetenzen erlangt wurden, das teilweise zu Lehrzeitverkürzungen führen kann.
 
-{{< bild src="/bilder/schularten/2bfh-14.webp" alt="Eingetütete Backwaren auf einem Tisch" >}}
+![Eingetütete Backwaren auf einem Tisch](/bilder/schularten/2bfh-14.webp)
 

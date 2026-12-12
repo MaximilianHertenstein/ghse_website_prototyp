@@ -23,9 +23,9 @@ Sowohl in der Entwicklung neuer, als auch in der Instandhaltung/Wartung bestehen
 
 Wenn Ihr die Technologie nicht nur nutzen wollt, sondern euch auch für deren Funktionsweise interessiert, ist die Ausbildung an unserer Schule zum Informationstechnischen Assistenten die richtige Wahl.
 
-{{< bild src="/bilder/2bkik.webp" breite="voll" alt="Übersicht zum Fachunterricht mit hohem Labor- und Praxisanteil: Programmier-, Informations- und Kommunikationstechnik" >}}
+![Übersicht zum Fachunterricht mit hohem Labor- und Praxisanteil: Programmier-, Informations- und Kommunikationstechnik](/bilder/2bkik.webp "voll")
 
-{{< bild src="/bilder/bkik-stundentafel.webp" breite="voll" alt="Stundentafel als Tabelle für beide Schuljahre: Allgemeinbildung, Fachtheorie, Fachpraxis und Wahlpflichtbereich mit zusammen 35 beziehungsweise 33 Wochenstunden; darunter Deutsch II, Englisch II und Mathematik II als Zusatzunterricht zum Erwerb der Fachhochschulreife" >}}
+![Stundentafel als Tabelle für beide Schuljahre: Allgemeinbildung, Fachtheorie, Fachpraxis und Wahlpflichtbereich mit zusammen 35 beziehungsweise 33 Wochenstunden; darunter Deutsch II, Englisch II und Mathematik II als Zusatzunterricht zum Erwerb der Fachhochschulreife](/bilder/bkik-stundentafel.webp "voll")
 
 ## Inhalte der Ausbildung
 

@@ -18,7 +18,7 @@ weight: 62
 
 Die Berufsfachschule Holztechnik ist die Schulart für alle, die Spaß am Gestalten und ein gutes handwerkliches Gespür haben. Individuelle und clevere Lösungen sind gefragt. Wer gerne natürliche Materialien verarbeitet, kann hier seiner Phantasie freien Lauf lassen und sich selbst verwirklichen.
 
-{{< bild src="/bilder/schularten/1bfz-1.webp" alt="Holzwerkstatt mit Sägen, Werkbänken und einer Kranbahn unter der Decke" >}}
+![Holzwerkstatt mit Sägen, Werkbänken und einer Kranbahn unter der Decke](/bilder/schularten/1bfz-1.webp)
 
 ## Die Dauer
 

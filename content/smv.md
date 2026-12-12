@@ -3,7 +3,7 @@ title: "SMV"
 description: "Die SMV an der GHSE – Schüler mit Verantwortung: wer sie ist, wie sie das Schulleben gestaltet, wo sie sitzt und wann sie sich trifft."
 ---
 
-{{< bild src="/bilder/smv-folie.webp" breite="voll" alt="Präsentationsfolie „SMV an der GHSE – Schüler mit Verantwortung“ mit vier Abschnitten und einem Gruppenfoto am Gipfelkreuz" >}}
+![Präsentationsfolie „SMV an der GHSE – Schüler mit Verantwortung“ mit vier Abschnitten und einem Gruppenfoto am Gipfelkreuz](/bilder/smv-folie.webp "voll")
 
 ## Vorstellung der SMV
 

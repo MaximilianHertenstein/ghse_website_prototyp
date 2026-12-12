@@ -3,7 +3,7 @@ title: "GHSE Emmendingen ist Erasmus+ akkreditiert – Europa erleben!"
 description: "Seit Januar 2026 ist die GHSE Emmendingen offiziell Erasmus+ akkreditiert: Mobilitäten für Schülerinnen und Schüler, Projekte im Klassenverband und Fortbildungen für Lehrkräfte."
 ---
 
-{{< bild src="/bilder/erasmus-gruppe.webp" alt="" breite="voll" >}}
+![](/bilder/erasmus-gruppe.webp "voll")
 
 Seit Januar 2026 ist die GHSE Emmendingen offiziell Erasmus+ akkreditiert. Diese Anerkennung durch die Europäische Union eröffnet unserer Schulgemeinschaft neue Wege der internationalen Zusammenarbeit und des interkulturellen Lernens.
 
@@ -19,7 +19,7 @@ Unsere Schule bietet:
 
 ## Ziele von Erasmus+
 
-{{< bild src="/bilder/erasmus-pflege.webp" alt="" breite="voll" >}}
+![](/bilder/erasmus-pflege.webp "voll")
 
 Das Erasmus+ Programm an den GHSE verfolgt zentrale Ziele:
 

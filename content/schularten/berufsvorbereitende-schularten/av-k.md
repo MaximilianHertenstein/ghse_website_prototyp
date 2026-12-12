@@ -32,8 +32,8 @@ Das AV-K bereitet Jugendliche auf eine Berufsausbildung oder eine berufliche Tä
 
 Der Abschluss des AV-K mit einem dem Hauptschulabschluss gleichwertigen Bildungsstand ist möglich.
 
-- {{< bild src="/bilder/avk-20190712_104702.webp" alt="Hände an einer Vorrichtung mit Metallstäben in der Metallwerkstatt" >}}
-- {{< bild src="/bilder/avk-20190712_113334_kf2.webp" alt="Teigstücke auf einer bemehlten Arbeitsfläche" >}}
+- ![Hände an einer Vorrichtung mit Metallstäben in der Metallwerkstatt](/bilder/avk-20190712_104702.webp)
+- ![Teigstücke auf einer bemehlten Arbeitsfläche](/bilder/avk-20190712_113334_kf2.webp)
 
 ## Wir würden das so kurz zusammenfassen:
 
@@ -50,8 +50,8 @@ Man könnte auch sagen: Was wünschen wir uns von unseren Schülern?
 - Arbeitsbereitschaft und Durchhaltevermögen im Betriebspraktikum
 - Lust mit anderen Schülerinnen und Schülern zusammen zu arbeiten und zu lernen
 
-- {{< bild src="/bilder/avk-20190712_105551.webp" alt="Werkstattraum mit Werkbänken und Werkzeugwänden" >}}
-- {{< bild src="/bilder/avk-20190712_113334_kf5.webp" alt="Schale mit Müsli, Beeren und Obst" >}}
+- ![Werkstattraum mit Werkbänken und Werkzeugwänden](/bilder/avk-20190712_105551.webp)
+- ![Schale mit Müsli, Beeren und Obst](/bilder/avk-20190712_113334_kf5.webp)
 
 ## Welche Fächer werden an der Berufsschule unterrichtet?
 
@@ -81,7 +81,7 @@ Durch das Praktikum werden sie motiviert, Kontakte zu Ausbildungsbetrieben zu kn
 - die Beratungslehrerinnen und Beratungslehrer
 - Nachhilfe von Schülern für Schüler
 
-{{< bild src="/bilder/avk-20190712_105058.webp" alt="Hämmer, Feilen und Löffel auf einer Werkbank neben einem Tablet" >}}
+![Hämmer, Feilen und Löffel auf einer Werkbank neben einem Tablet](/bilder/avk-20190712_105058.webp)
 
 ## Ansprechpartnerinnen
 

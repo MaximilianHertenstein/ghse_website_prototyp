@@ -345,6 +345,9 @@ def _saetze(text: str):
         zeile = re.sub(r"^\d+[.)]\s+", "", zeile)
         zeile = re.sub(r"^>\s*", "", zeile)
         zeile = zeile.replace("|", " ")
+        # Bildbeschreibungen sind Bildmetadaten wie `bildAlt` im Front
+        # Matter; sie zählen nicht als Fließtext.
+        zeile = re.sub(r"!\[[^\]]*\]\([^)]*\)", " ", zeile)
         zeile = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", zeile)
         zeile = re.sub(r"\*\*|__|\*|`", "", zeile)
         zeile = re.sub(r"<br\s*/?>", " ", zeile, flags=re.I)

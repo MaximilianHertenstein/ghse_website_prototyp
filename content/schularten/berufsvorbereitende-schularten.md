@@ -20,7 +20,7 @@ Dazu gehören an den GHSE [die Kooperationen mit einer Förderschule (AV-K)](av-
 
 ## AV-K
 
-{{< bild src="/bilder/bv-avk.webp" alt="Vier Zimtschnecken auf einer weißen Papierserviette" >}}
+![Vier Zimtschnecken auf einer weißen Papierserviette](/bilder/bv-avk.webp)
 
 Das AV-K schließt in der Regel mit einer Zusatzprüfung ab, die dem Hauptschulabschluss entspricht. Durch die enge Kooperation mit dem sonderpädagogischen Bildungs- und Beratungszentrum werden die Schülerinnen und Schüler über zwei Jahre von einem Lehrerteam aus beiden Schulen betreut.
 
@@ -28,7 +28,7 @@ Das AV-K schließt in der Regel mit einer Zusatzprüfung ab, die dem Hauptschula
 
 ## VABKW
 
-{{< bild src="/bilder/bv-vabkw.webp" alt="Schild der Fritz-Boechle-Grund- und Werkrealschule vor einem Gartenzaun" >}}
+![Schild der Fritz-Boechle-Grund- und Werkrealschule vor einem Gartenzaun](/bilder/bv-vabkw.webp)
 
 Auch das VABKW schließt in der Regel mit einer Zusatzprüfung ab, die dem Hauptschulabschluss entspricht. Durch die enge Kooperation mit Haupt- und Werkrealschulen werden die Schülerinnen und Schüler über zwei Jahre von einem Lehrerteam aus beiden Schulen betreut.
 
@@ -36,7 +36,7 @@ Auch das VABKW schließt in der Regel mit einer Zusatzprüfung ab, die dem Haupt
 
 ## Ausbildungsvorbereitung DUAL (AV Dual)
 
-{{< bild src="/bilder/bv-avdual.webp" alt="Zwei Hände führen ein Werkzeug an einer Wandkante, dahinter hängen Werkzeuge an der Wand" >}}
+![Zwei Hände führen ein Werkzeug an einer Wandkante, dahinter hängen Werkzeuge an der Wand](/bilder/bv-avdual.webp)
 
 Die Ausbildungsvorbereitung Dual besuchen Schülerinnen und Schüler mit und ohne Hauptschulabschluss. Sie schließt in der Regel mit einer Zusatzprüfung ab, die dem Hauptschulabschluss entspricht. Im AV-Dual sind auch Schülerinnen und Schüler, die nach erfolgreichem Erwerb eines Hauptschulabschlusses keinen Ausbildungs- oder Schulplatz an einer weiterführenden Schule gefunden haben. Es vertieft die Allgemeinbildung und verschafft Einblicke in verschiedene berufliche Arbeitsfelder.
 
@@ -44,7 +44,7 @@ Die Ausbildungsvorbereitung Dual besuchen Schülerinnen und Schüler mit und ohn
 
 ## BVE – Berufsvorbereitende Einrichtung
 
-{{< bild src="/bilder/bv-bve.webp" alt="Person mit Haube und Schürze bereitet in einer Küche Speisen an einem Schneidebrett zu" >}}
+![Person mit Haube und Schürze bereitet in einer Küche Speisen an einem Schneidebrett zu](/bilder/bv-bve.webp)
 
 Die Berufsvorbereitende Einrichtung hat zum Ziel, junge Menschen mit wesentlichem Unterstützungsbedarf entsprechend ihrer Kompetenzen zu fördern, sie möglichst umfassend auf das Arbeitsleben vorzubereiten und somit zur Arbeitsplatzreife zu führen.
 
@@ -52,7 +52,7 @@ Die Berufsvorbereitende Einrichtung hat zum Ziel, junge Menschen mit wesentliche
 
 ## VABO
 
-{{< bild src="/bilder/bv-vabo.webp" alt="Holzwerkbank mit einem geschnitzten Holzstück, Holzspänen, Hammer und Metallbeschlag" >}}
+![Holzwerkbank mit einem geschnitzten Holzstück, Holzspänen, Hammer und Metallbeschlag](/bilder/bv-vabo.webp)
 
 Das Vorqualifizierungsjahr Arbeit/Beruf mit Schwerpunkt Erwerb von Deutschkenntnissen (VABO) richtet sich an berufsschulpflichtige Jugendliche, insbesondere auch aus dem Kreis der nach Deutschland zugewanderten und geflüchteten Personen und EU-Ausländer, die über keine oder nur geringe Deutschkenntnisse verfügen.
 

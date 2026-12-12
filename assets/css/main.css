@@ -2263,8 +2263,15 @@ h2[id^="dl-"] {
 }
 
 .bild {
+  display: block;
   margin: 1.5rem auto;
   max-width: 26rem;
+}
+
+/* Markdown-Bilder stehen in einem Absatz; der Absatz selbst soll keinen
+   zusätzlichen Abstand beisteuern. */
+.fliesstext > p:has(> .bild) {
+  margin: 0;
 }
 
 .bild img {

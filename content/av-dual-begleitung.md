@@ -25,19 +25,19 @@ Alle Themen, die Dir wichtig sind, sind willkommen! Es gibt keine Tabus, kein Th
 
 ## AV-dual-Begleitung der GHSE
 
-{{< bild src="/bilder/av-dual-reiter.webp" >}}
+![](/bilder/av-dual-reiter.webp)
 
 **Nadja Reiter**  
 AV-dual-Begleitung  
 E-Mail: [nadja.reiter@ghse.de](mailto:nadja.reiter@ghse.de) · Telefon 07641-465 219 · Raum H209
 
-{{< bild src="/bilder/av-dual-rippa.webp" >}}
+![](/bilder/av-dual-rippa.webp)
 
 **Aneta Rippa**  
 AV-dual-Begleitung  
 E-Mail: [aneta.rippa@ghse.de](mailto:aneta.rippa@ghse.de) · Telefon 07641-465 217 · Raum H101
 
-{{< bild src="/bilder/av-dual-savio.webp" >}}
+![](/bilder/av-dual-savio.webp)
 
 **Andreas Savio**  
 Stellvertretender Fachbereichsleiter, AV-dual-Begleitung  
@@ -49,6 +49,6 @@ Die AV-dual Begleitung ist in Trägerschaft des Landratsamtes Emmendingen. Co-fi
 
 [https://www.landkreis-emmendingen.de/](https://www.landkreis-emmendingen.de/)
 
-- {{< bild src="/bilder/landratsamt-emmendingen.webp" alt="Logo des Landratsamtes Emmendingen" >}}
-- {{< bild src="/bilder/ministerium-wirtschaft-arbeit-tourismus.webp" alt="Logo des Ministeriums für Wirtschaft, Arbeit und Tourismus Baden-Württemberg" >}}
+- ![Logo des Landratsamtes Emmendingen](/bilder/landratsamt-emmendingen.webp)
+- ![Logo des Ministeriums für Wirtschaft, Arbeit und Tourismus Baden-Württemberg](/bilder/ministerium-wirtschaft-arbeit-tourismus.webp)
 

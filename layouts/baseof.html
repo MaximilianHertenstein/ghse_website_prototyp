@@ -71,9 +71,11 @@
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   {{- /* Das Vorschaubild fürs Teilen: das Seitenbild, sonst das Kachelbild
          (manche Seiten zeigen ihr Bild nur in der Kachel), sonst das Logo. */}}
-  {{- $bild := .Params.bild | default .Params.karteBild | default "/bilder/logo-zeichen.webp" -}}
+  {{- $bild := .Params.bild | default .Params.karteBild | default site.Params.logo | default "/bilder/logo-zeichen.webp" -}}
+  {{- $bildAlt := .Params.bildAlt | default $titel -}}
+  {{- if not (or .Params.bild .Params.karteBild) }}{{ $bildAlt = site.Params.logoAlt | default $titel }}{{ end -}}
   <meta property="og:image" content="{{ $bild | strings.TrimPrefix "/" | absURL }}">
-  <meta property="og:image:alt" content="{{ .Params.bildAlt | default $titel }}">
+  <meta property="og:image:alt" content="{{ $bildAlt }}">
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="{{ site.Title }}">
   <meta property="og:locale" content="de_DE">

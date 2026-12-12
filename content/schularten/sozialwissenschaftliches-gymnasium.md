@@ -29,7 +29,7 @@ Du fragst Dich, was ein gesunder Körper und eine stabile Psyche brauchen?
 
 Antworten bekommst Du am 6SG.
 
-{{< bild src="/bilder/schularten/sg-6-6.webp" alt="Klassenfahrt auf einer Wiese mit fliegendem Seil" >}}
+![Klassenfahrt auf einer Wiese mit fliegendem Seil](/bilder/schularten/sg-6-6.webp)
 
 [Mehr erfahren →](/schularten/sozialwissenschaftliches-gymnasium/sechsjaehriges-sozialwissenschaftliches-gymnasium/)
 
@@ -41,6 +41,6 @@ Du interessierst dich für Fragestellungen rund um das Thema „Erziehung“?
 
 Dann bist du am 3-SG genau richtig!
 
-{{< bild src="/bilder/schularten/sg-3-4.webp" alt="Hände vieler Menschen legen sich übereinander auf grünen Rasen" >}}
+![Hände vieler Menschen legen sich übereinander auf grünen Rasen](/bilder/schularten/sg-3-4.webp)
 
 [Mehr erfahren →](/schularten/sozialwissenschaftliches-gymnasium/dreijaehriges-sozialwissenschaftliches-gymnasium/)

@@ -32,7 +32,7 @@ Das 6-jährige Sozialwissenschaftliche Gymnasium ist ein Berufliches Gymnasium a
 
 Du bist Waldorf- oder (Werk-)Realschüler und wünschst dir eine neue Herausforderung? Du bist Gymnasiast und wünschst dir neue Schwerpunkte zu setzen? Dann bist du bei uns genau richtig!
 
-{{< bild src="/bilder/schularten/sg-6-6.webp" alt="Klassenfahrt auf einer Wiese mit fliegendem Seil" >}}
+![Klassenfahrt auf einer Wiese mit fliegendem Seil](/bilder/schularten/sg-6-6.webp)
 
 ## Welche Eigenschaften brauche ich um am 6SG erfolgreich zu sein:
 
@@ -47,7 +47,7 @@ Du bist Waldorf- oder (Werk-)Realschüler und wünschst dir eine neue Herausford
 - Realschüler können mit einem Schnitt von 2,3 in den Fächern Mathe, Deutsch, Englisch und 3,0 in allen maßgebenden Fächern zu uns wechseln.
 - Werkrealschüler und Waldorfschüler haben die Möglichkeit einen Aufnahmetest in den Fächern Deutsch, Englisch und Mathe abzulegen.
 
-{{< bild src="/bilder/schularten/sg-6-2.webp" alt="Zwei Kinder essen an einer Steinmauer" >}}
+![Zwei Kinder essen an einer Steinmauer](/bilder/schularten/sg-6-2.webp)
 
 ## Welche Fächer werden am 6SG angeboten?
 
@@ -87,7 +87,7 @@ ca. 32 bis 34 Wochenstunden in Klasse 8
 - Berufsorientierung mit Praktikumswoche (BOGY) in Klasse 9
 - Sprachreise/Schüleraustausch nach Südfrankreich bzw. Spanien in Klasse 10
 
-{{< bild src="/bilder/schularten/sg-6-5.webp" alt="Schülergruppe um ein blaues Zelt" >}}
+![Schülergruppe um ein blaues Zelt](/bilder/schularten/sg-6-5.webp)
 
 ## Wenn Du noch mehr erfahren möchtest:
 

@@ -5,7 +5,7 @@
 {{- $home := site.Home.Permalink -}}
 {{- $orgID := printf "%s#school" $home -}}
 {{- $websiteID := printf "%s#website" $home -}}
-{{- $logo := "/bilder/logo-zeichen.webp" | absURL -}}
+{{- $logo := site.Params.logo | default "/bilder/logo-zeichen.webp" | absURL -}}
 
 {{- $adresse := dict
       "@type" "PostalAddress"
@@ -59,7 +59,7 @@
 {{- end -}}
 
 {{- if and (eq .Section "news") (eq .Kind "page") -}}
-  {{- $bild := .Params.bild | default "/bilder/logo-zeichen.webp" -}}
+  {{- $bild := .Params.bild | default site.Params.logo | default "/bilder/logo-zeichen.webp" -}}
   {{- $mod := cond .Lastmod.IsZero .Date .Lastmod -}}
   {{- $artikel := dict
         "@type" "NewsArticle"

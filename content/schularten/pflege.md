@@ -50,25 +50,25 @@ Erfahren Sie mehr über Ihre Möglichkeiten, eine Ausbildung in der Pflege zu be
 
 ## Generalistische Pflegeausbildung
 
-{{< bild src="/bilder/pflege-kardex.webp" alt="Pflegedokumentation: Karteikarten und ein Beatmungsgerät auf einem Tisch" >}}
+![Pflegedokumentation: Karteikarten und ein Beatmungsgerät auf einem Tisch](/bilder/pflege-kardex.webp)
 
 [Mehr erfahren →](/schularten/pflege/generalistische-pflegeausbildung/)
 
 ## Einjährige Berufsfachschule Altenpflegehilfe (1BFAH)
 
-{{< bild src="/bilder/pflege-rr-manuell.webp" alt="Blutdruckmessung mit Manschette und Stethoskop am Arm" >}}
+![Blutdruckmessung mit Manschette und Stethoskop am Arm](/bilder/pflege-rr-manuell.webp)
 
 [Mehr erfahren →](/schularten/pflege/einjaehrige-berufsfachschule-altenpflegehilfe/)
 
 ## Zweijährige Berufsfachschule Altenpflegehilfe für Migrant*innen, bzw. mit intensiver Deutschförderung (2BFAHM)
 
-{{< bild src="/bilder/pflege-blutzucker-lanzette.webp" alt="Blutzuckermessung am Finger mit einem Messgerät" >}}
+![Blutzuckermessung am Finger mit einem Messgerät](/bilder/pflege-blutzucker-lanzette.webp)
 
 [Mehr erfahren →](/schularten/pflege/zweijaehrige-berufsfachschule-altenpflegehilfe/)
 
 ## Dreijährige Berufsfachschule für Altenpflege (BFA)
 
-{{< bild src="/bilder/pflege-pflegehilfe.webp" alt="Fußpflege: Nagelschneiden an einem Fuß" >}}
+![Fußpflege: Nagelschneiden an einem Fuß](/bilder/pflege-pflegehilfe.webp)
 
 [Mehr erfahren →](/schularten/pflege/dreijaehrige-berufsfachschule-fuer-altenpflege/)
 

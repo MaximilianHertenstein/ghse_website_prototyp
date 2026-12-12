@@ -20,7 +20,7 @@ Im Unterricht des Profilfaches Technik und Management werden Erfahrungen und Ein
 - Ingenieur- und wirtschaftswissenschaftliche Arbeitsmethoden, Analysieren, Problem lösen, experimentelles Arbeiten und Bewerten erlernen,
 - Umsetzen theoretischer Kenntnisse in die Praxis, Arbeiten im Team, systematische Darstellung und Beurteilung von Ergebnissen in einer Projektarbeit.
 
-{{< bild src="/bilder/schularten/tg-tm-11.webp" alt="Blaue Maschine mit Motor auf einem Arbeitstisch" >}}
+![Blaue Maschine mit Motor auf einem Arbeitstisch](/bilder/schularten/tg-tm-11.webp)
 
 Zugversuch
 
@@ -51,17 +51,17 @@ Was unsere Schülerinnen und Schüler in der TGTM zum Profil sagen
 
 Was Ehemalige zum Profil Technik & Management sagen.
 
-- {{< bild src="/bilder/tg-ballon-start.webp" alt="Schüler halten auf dem Pausenhof einen großen weißen Wetterballon" >}}
+- ![Schüler halten auf dem Pausenhof einen großen weißen Wetterballon](/bilder/tg-ballon-start.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/tg-ballon.webp" alt="Blick aus großer Höhe auf die Erde mit Wolkenbändern und schwarzem Weltraum" >}}
+- ![Blick aus großer Höhe auf die Erde mit Wolkenbändern und schwarzem Weltraum](/bilder/tg-ballon.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/schularten/tg-it-4.webp" alt="Blick aus großer Höhe auf die Erde mit Wolkenbändern" >}}
+- ![Blick aus großer Höhe auf die Erde mit Wolkenbändern](/bilder/schularten/tg-it-4.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/tg-sondergebiete-1.webp" alt="Zwei Schüler betrachten in der Werkstatt einen selbstgebauten Metallstuhl" >}}
+- ![Zwei Schüler betrachten in der Werkstatt einen selbstgebauten Metallstuhl](/bilder/tg-sondergebiete-1.webp)
   Sondergebiete der Technik: Der eigene Stuhl
-- {{< bild src="/bilder/schularten/tg-tm-12.webp" alt="Maschine mit Bildschirm in der Technikwerkstatt" >}}
+- ![Maschine mit Bildschirm in der Technikwerkstatt](/bilder/schularten/tg-tm-12.webp)
   CAD
-- {{< bild src="/bilder/schularten/tg-mt-8.webp" alt="Turm einer Kirche mit Figuren aus Gips" >}}
+- ![Turm einer Kirche mit Figuren aus Gips](/bilder/schularten/tg-mt-8.webp)
   Metallabor
 
 ## Welche Fächer werden am TG Technik und Management angeboten?
@@ -91,17 +91,17 @@ Was Ehemalige zum Profil Technik & Management sagen.
 - Studienfahrt in 13
 - Derzeit ist das TG Mechatronik eine iPad-Klasse.
 
-- {{< bild src="/bilder/schularten/tg-mt-6.webp" alt="Skulptur aus Metall auf einem Platz" >}}
+- ![Skulptur aus Metall auf einem Platz](/bilder/schularten/tg-mt-6.webp)
   Aktiv-Studienfahrt TG/SG
-- {{< bild src="/bilder/schularten/tg-mt-7.webp" alt="Schüler an einem Pavillon in einem Park" >}}
+- ![Schüler an einem Pavillon in einem Park](/bilder/schularten/tg-mt-7.webp)
   Aktiv-Studienfahrt TG/SG
-- {{< bild src="/bilder/schularten/tg-it-9.webp" alt="Segelboot bei Sonnenuntergang auf dem Meer" >}}
+- ![Segelboot bei Sonnenuntergang auf dem Meer](/bilder/schularten/tg-it-9.webp)
   Segeln im Wattenmeer TG/SG
-- {{< bild src="/bilder/schularten/tg-it-5.webp" alt="Segelboot auf ruhigem Wasser" >}}
+- ![Segelboot auf ruhigem Wasser](/bilder/schularten/tg-it-5.webp)
   Segeln im Wattenmeer
-- {{< bild src="/bilder/schularten/tg-it-7.webp" alt="Gruppe von Personen auf dem Wattmeer" >}}
+- ![Gruppe von Personen auf dem Wattmeer](/bilder/schularten/tg-it-7.webp)
   Segeln im Wattenmeer
-- {{< bild src="/bilder/schularten/tg-it-6.webp" alt="Sonnenuntergang über dem Meer" >}}
+- ![Sonnenuntergang über dem Meer](/bilder/schularten/tg-it-6.webp)
   Segeln im Wattenmeer TG/SG
 
 ## Häufige Fragen/FAQ

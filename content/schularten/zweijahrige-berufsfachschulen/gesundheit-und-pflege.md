@@ -96,5 +96,5 @@ Besuch eines 3-jährigen Beruflichen Gymnasiums in unterschiedlichen Ausrichtung
 
 Nein, beide Abschlüsse entsprechen einem mittleren Bildungsabschluss. Die Fachschulreife ist höher anzusehen, da bereits berufsfachliche und berufspraktische Kompetenzen erlangt wurden, das teilweise zu Lehrzeitverkürzungen führen kann.
 
-{{< bild src="/bilder/schularten/2bfp-9.webp" alt="Viele Menschen auf einem Platz mit einem roten Herz aus Steinen" >}}
+![Viele Menschen auf einem Platz mit einem roten Herz aus Steinen](/bilder/schularten/2bfp-9.webp)
 

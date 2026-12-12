@@ -5,7 +5,7 @@ description: "Beratung und Unterstützung an der GHSE: Schulsozialarbeit, AV-Beg
 
 Die GHSE verfügt über ein breit angelegtes Unterstützungssystem, das unseren Schülern innerhalb und außerhalb der Schule Hilfestellungen anbieten kann. Neben der [Schulsozialarbeit](/schulsozialarbeit/) und der [AV-Begleitung](/av-dual-begleitung/) stehen euch auch Beratungslehrerinnen und Beratungslehrer und eine Kollegin im Pädagogischen Dienst zur Verfügung.
 
-{{< bild src="/bilder/beratungssystem.webp" breite="voll" alt="Ausschnitt aus dem Unterstützungssystem der GHSE: Beratungslehrkräfte und Pädagogischer Dienst mit den Themen und den Kontaktdaten der drei Ansprechpartner" >}}
+![Ausschnitt aus dem Unterstützungssystem der GHSE: Beratungslehrkräfte und Pädagogischer Dienst mit den Themen und den Kontaktdaten der drei Ansprechpartner](/bilder/beratungssystem.webp "voll")
 
 ## Beratungslehrer
 

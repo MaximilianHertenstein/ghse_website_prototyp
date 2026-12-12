@@ -21,9 +21,13 @@
     <a class="marke-link" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }} – zur Startseite">
       {{- /* Zeichen des Schullogos als optimiertes WebP (aus der
            Logo-Vorlage extrahiert, getrimmt); Maße als Attribute, damit
-           der Kopf beim Laden nicht springt. */}}
-      <img src="{{ "bilder/logo-zeichen.webp" | relURL }}" width="269" height="224"
-           alt="GHSE – Gewerbliche und Hauswirtschaftlich-Sozialpflegerische Schulen Emmendingen">
+           der Kopf beim Laden nicht springt. Das Logo lässt sich in
+           Pages CMS unter «Website-Einstellungen» austauschen. */}}
+      {{- $logo := site.Params.logo | default "/bilder/logo-zeichen.webp" }}
+      {{- $logoPfad := strings.TrimPrefix "/" $logo }}
+      {{- $logoMasse := imageConfig (printf "static/%s" $logoPfad) }}
+      <img src="{{ $logoPfad | relURL }}" width="{{ with $logoMasse }}{{ .Width }}{{ else }}269{{ end }}" height="{{ with $logoMasse }}{{ .Height }}{{ else }}224{{ end }}"
+           alt="{{ site.Params.logoAlt | default "GHSE – Gewerbliche und Hauswirtschaftlich-Sozialpflegerische Schulen Emmendingen" }}">
     </a>
 
     <div class="kopf__ende">

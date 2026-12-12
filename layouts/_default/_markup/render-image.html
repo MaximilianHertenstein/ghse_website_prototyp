@@ -1,8 +1,25 @@
-{{- /* Pages CMS speichert Bilder aus der Mediathek als /bilder/… .
-       In der GitHub-Pages-Vorschau brauchen sie den Hugo-Basispfad. */ -}}
+{{- /* Bilder im Fließtext. Pages CMS schreibt sie als Markdown-Bild
+       (![Alt-Text](/bilder/…)) und kann sie dort direkt ersetzen. Damit
+       die Darstellung der früheren Shortcodes gleich bleibt, liefert der
+       Hook Breite, Höhe und Ladeverhalten aus der Datei mit.
+
+       Der Titel „voll“ setzt das Bild über die ganze Lesespalte. Er wird
+       nicht als Tooltip ausgegeben, sondern nur als Breitenangabe gelesen.
+
+       Das umschließende span ist absichtlich kein figure: Markdown-Bilder
+       stehen meist in einem Absatz, und ein Block-Element im p wäre
+       ungültig. Über display:block erfüllt das span denselben Zweck. */ -}}
 {{- $quelle := .Destination -}}
 {{- if hasPrefix $quelle "/bilder/" -}}
-  {{- $quelle = strings.TrimPrefix "/" $quelle | relURL -}}
+  {{- $pfad := strings.TrimPrefix "/" $quelle -}}
+  {{- $breit := eq .Title "voll" -}}
+  {{- with imageConfig (printf "static/%s" $pfad) -}}
+<span class="bild{{ if $breit }} bild--breit{{ end }}">
+  <img src="{{ $pfad | relURL }}" alt="{{ $.PlainText }}" width="{{ .Width }}" height="{{ .Height }}" style="--breite: {{ .Width }}px" loading="lazy" decoding="async">
+</span>
+  {{- else -}}
+    {{- warnf "Bild nicht gefunden: %s auf %s" $pfad $.Page.RelPermalink -}}
+  {{- end -}}
+{{- else -}}
+<img src="{{ $quelle }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
 {{- end -}}
-<img src="{{ $quelle }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>
-{{- /* Kein zusätzliches Leerzeichen bei Bildern im Fließtext. */ -}}

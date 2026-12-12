@@ -32,12 +32,14 @@ media:
     output: /bilder
     extensions: [png, jpg, jpeg, webp]
     rename: safe
+    maxsize: 10MB
   - name: documents
     label: Dokumente
     input: assets/downloads
     output: /downloads
     categories: [document, compressed]
     rename: false
+    maxsize: 50MB
 
 components:
   seitentitel:
@@ -50,19 +52,25 @@ components:
   seiteninhalt:
     label: Inhalt
     type: rich-text
+    description: >-
+      Bilder im Text lassen sich anklicken und direkt gegen ein anderes Bild
+      aus der Mediathek tauschen. Der Alternativtext steht im Bilddialog.
     options:
       media: images
       preserve: [hugo-shortcodes]
   bilddatei:
     label: Bild
     type: image
+    description: Bild aus der Mediathek wählen oder direkt hochladen.
     options:
       media: images
   bildraster:
     type: object
     label: Bilder im Raster
     description: >-
-      Der Hugo-Baustein «bilder» im Seitentext bestimmt, wo das Raster erscheint.
+      Der Hugo-Baustein «bilder» im Seitentext bestimmt, wo das Raster
+      erscheint. Jedes Bild lässt sich hier austauschen; im Raster werden
+      Querformat-Bilder im Verhältnis 4:3 beschnitten.
     list:
       collapsible:
         collapsed: true
@@ -216,6 +224,15 @@ content:
         label: Standard-Meta-Beschreibung
         description: Wird verwendet, wenn eine Seite keine eigene Beschreibung hat.
         type: text
+        required: true
+      - name: logo
+        label: Logo im Kopfbereich
+        component: bilddatei
+        description: Erscheint oben links und dient als Standard-Vorschaubild beim Teilen. Am besten ein freigestelltes Logo mit transparentem Hintergrund.
+        required: true
+      - name: logoAlt
+        label: Bildbeschreibung des Logos
+        type: string
         required: true
       - name: strasse
         label: Straße und Hausnummer
@@ -461,6 +478,7 @@ content:
         required: true
       - name: schulleben_bilder
         label: Schulleben – Bilderreihe
+        description: Drei Bilder für den Streifen; Querformat verwenden.
         type: object
         list:
           collapsible:
@@ -475,6 +493,7 @@ content:
             type: string
       - name: partner_logos
         label: Partnerlogos
+        description: Logos erscheinen in quadratischen Kacheln; möglichst freigestellt und gut lesbar.
         type: object
         list:
           collapsible:
@@ -488,6 +507,50 @@ content:
           - name: bildAlt
             label: Bildbeschreibung (Alt-Text)
             type: string
+
+  - name: instagram_ersatz
+    label: Instagram-Ersatzkarten
+    type: file
+    path: data/instagram.yaml
+    operations: false
+    description: >-
+      Diese Karten erscheinen, solange der automatische Instagram-Feed nicht
+      geladen werden kann. Der Feed aktualisiert sich stündlich selbst; die
+      Ersatzkarten dienen als Rückfall und werden nur bei Bedarf gepflegt.
+    fields:
+      - name: feed_url
+        label: Adresse des automatischen Feeds
+        description: Wird vom Instagram-Job veröffentlicht; hier nicht ändern.
+        type: string
+        readonly: true
+      - name: stand
+        label: Stand der Ersatzkarten
+        description: Sichtbarer Hinweis unter den Karten, z. B. «Dezember 2026».
+        type: string
+      - name: beitraege
+        label: Ersatzkarten
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{text}"
+        fields:
+          - name: bild
+            label: Bild
+            component: bilddatei
+            required: true
+          - name: bildAlt
+            label: Bildbeschreibung (Alt-Text)
+            type: string
+            required: true
+          - name: text
+            label: Beitragstext
+            type: text
+            required: true
+          - name: url
+            component: redaktionslink
+            label: Link zum Beitrag
+            required: true
 
   - name: news
     label: Aktuelles
@@ -555,6 +618,7 @@ content:
       - name: bild
         label: Bild oder Artikelabbildung
         component: bilddatei
+        description: Zeitungsausschnitt oder Foto; erscheint auf der Meldungsseite und als Kartenmotiv. Querformat verwenden.
       - name: bildAlt
         label: Bildbeschreibung (Alt-Text)
         type: string
@@ -613,6 +677,7 @@ content:
       - name: bild
         label: Bild auf der Detailseite
         component: bilddatei
+        description: Erscheint in der Seitenleiste und, ohne eigenes Kartenbild, auch auf der Übersichtskarte. Querformat 4:3 verwenden.
       - name: bildAlt
         label: Bildbeschreibung (Alt-Text)
         type: string
@@ -621,6 +686,7 @@ content:
       - name: karteBild
         label: Abweichendes Bild für die Übersichtskarte (optional)
         component: bilddatei
+        description: Nur nötig, wenn die Karte ein anderes Motiv zeigen soll als die Detailseite. Querformat 4:3 verwenden.
       - name: karteBildAlt
         label: Bildbeschreibung für die Übersichtskarte
         type: string

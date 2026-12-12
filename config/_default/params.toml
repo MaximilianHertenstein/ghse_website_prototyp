@@ -8,6 +8,10 @@ telefonLink = "+497641465100"
 fax = "07641 465 199"
 mail = "poststelle@ghse.de"
 
+# Markenbild im Kopfbereich und als Standard-Vorschaubild beim Teilen.
+logo = "/bilder/logo-zeichen.webp"
+logoAlt = "GHSE – Gewerbliche und Hauswirtschaftlich-Sozialpflegerische Schulen Emmendingen"
+
 # Einstieg ohne gespeicherte Wahl. ?design=<id> und der Umschalter wechseln
 # die Variante; Neo steht in main.css, alle anderen haben eine eigene CSS-Datei.
 design = "klar"

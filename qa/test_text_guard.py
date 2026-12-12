@@ -39,6 +39,18 @@ class SaetzeTest(unittest.TestCase):
         saetze = list(tg._saetze("- **Erster Satz.** Zweiter Satz!\n# Titel"))
         self.assertEqual(saetze, ["Erster Satz.", "Zweiter Satz!", "Titel"])
 
+    def test_markdown_bilder_zaehlen_nicht_als_text(self):
+        saetze = list(tg._saetze(
+            "Vor dem Bild. ![Ein Alt-Text, der nicht zählt](/bilder/a.webp) Danach."
+        ))
+        self.assertEqual(saetze, ["Vor dem Bild.", "Danach."])
+
+    def test_markdown_bild_titel_zaehlt_nicht(self):
+        saetze = list(tg._saetze(
+            '![Breites Bild](/bilder/a.webp "voll") Nur dieser Satz bleibt.'
+        ))
+        self.assertEqual(saetze, ["Nur dieser Satz bleibt."])
+
     def test_yaml_skippt_bilder_und_urls(self):
         aus = []
         tg._yaml_texte({

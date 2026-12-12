@@ -17,7 +17,7 @@ Die Einjährigen Berufsfachschulen sind die ideale Voraussetzung um sich ein Bil
 
 ## Metalltechnik (1BFM)
 
-{{< bild src="/bilder/schularten/1bf-1.webp" alt="Schüler an einer Maschine in der Metallwerkstatt" >}}
+![Schüler an einer Maschine in der Metallwerkstatt](/bilder/schularten/1bf-1.webp)
 
 Du arbeitest gerne handwerklich auch mit Metall, weißt aber noch nicht so recht, wie es nach dem Haupt-, oder Realschulabschluss weitergehen soll?Oder du hast keinen Ausbildungsplatz bekommen, dann könnte die Einjährige Berufsfachschule das richtige für dich sein.
 
@@ -25,7 +25,7 @@ Du arbeitest gerne handwerklich auch mit Metall, weißt aber noch nicht so recht
 
 ## Holztechnik (1BFZ)
 
-{{< bild src="/bilder/schularten/1bf-3.webp" alt="Holzwerkstatt mit Maschinen, Werkbänken und Kranbahn" >}}
+![Holzwerkstatt mit Maschinen, Werkbänken und Kranbahn](/bilder/schularten/1bf-3.webp)
 
 Die Berufsfachschule Holztechnik ist die Schulart für alle, die Spaß am Gestalten und ein gutes handwerkliches Gespür haben. Individuelle und clevere Lösungen sind gefragt. Wer gerne natürliche Materialien verarbeitet, kann hier seiner Phantasie freien Lauf lassen und sich selbst verwirklichen.
 
@@ -33,7 +33,7 @@ Die Berufsfachschule Holztechnik ist die Schulart für alle, die Spaß am Gestal
 
 ## Fahrzeugtechnik (1bFR)
 
-{{< bild src="/bilder/schularten/1bf-2.webp" alt="Fahrzeugwerkstatt mit mehreren Autos und Werkzeugmaschinen" >}}
+![Fahrzeugwerkstatt mit mehreren Autos und Werkzeugmaschinen](/bilder/schularten/1bf-2.webp)
 
 „Kfz-Mechatroniker – weil Superheld kein offizieller Beruf ist“
 

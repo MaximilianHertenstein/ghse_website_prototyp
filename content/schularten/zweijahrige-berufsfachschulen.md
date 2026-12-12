@@ -17,7 +17,7 @@ downloads:
 
 ## Metalltechnik (2BFM)
 
-{{< bild src="/bilder/schularten/2bf-3.webp" alt="Schüler mit Schutzbrille an einer Fräsmaschine mit digitaler Anzeige" >}}
+![Schüler mit Schutzbrille an einer Fräsmaschine mit digitaler Anzeige](/bilder/schularten/2bf-3.webp)
 
 Du möchtest wissen, wie man mit Metall arbeitet und selber lernen, wie man Metall bearbeitet?
 
@@ -31,7 +31,7 @@ Du möchtest anschließend vielleicht einen Beruf erlernen oder eine weiterführ
 
 ## Elektrotechnik (2BFE)
 
-{{< bild src="/bilder/schularten/2bf-1.webp" alt="Zwei Aufnahmen einer Steuer- und Schalttafel mit Messgeräten, ein Schüler zeigt auf die Anzeige" >}}
+![Zwei Aufnahmen einer Steuer- und Schalttafel mit Messgeräten, ein Schüler zeigt auf die Anzeige](/bilder/schularten/2bf-1.webp)
 
 Du möchtest wissen, wie elektrische Geräte funktionieren?
 
@@ -45,7 +45,7 @@ Du möchtest anschließend vielleicht einen Beruf erlernen oder eine weiterführ
 
 ## Hauswirtschaft und Ernährung (2BFH)
 
-{{< bild src="/bilder/schularten/2bf-2.webp" alt="Zwei Aufnahmen: ein Salatteller mit Blüten und ein ausgerollter Teig mit Teigschaber" >}}
+![Zwei Aufnahmen: ein Salatteller mit Blüten und ein ausgerollter Teig mit Teigschaber](/bilder/schularten/2bf-2.webp)
 
 Du willst einen mittleren Schulabschluss erwerben und interessierst dich für Ernährung, Erziehung und Haushaltsmanagement.
 
@@ -53,7 +53,7 @@ Du willst einen mittleren Schulabschluss erwerben und interessierst dich für Er
 
 ## Gesundheit und Pflege (2BFP)
 
-{{< bild src="/bilder/schularten/2bf-4.webp" alt="Zwei Aufnahmen: ein Baby in der Pflege und eine Person im Rollstuhl mit Begleitung" >}}
+![Zwei Aufnahmen: ein Baby in der Pflege und eine Person im Rollstuhl mit Begleitung](/bilder/schularten/2bf-4.webp)
 
 Dein Ziel ist der mittlere Bildungsabschluss sowie Kenntnisse über die Gesunderhaltung in allen Lebensphasen. Du bringst Sensibilität für Menschen mit.
 

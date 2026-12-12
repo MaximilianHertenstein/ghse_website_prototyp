@@ -88,7 +88,7 @@ Das Berufliche Gymnasium ist eigentlich für Schülerinnen und Schüler, welche 
 
 Gymnasiasten können ganz regulär nach der 9. Klasse wechseln, viele entscheiden sich jedoch für einen Wechsel nach der 10. Klasse.
 
-{{< bild src="/bilder/schularten/tg-21.webp" alt="Hand mit aufgestemmtem Daumen" >}}
+![Hand mit aufgestemmtem Daumen](/bilder/schularten/tg-21.webp)
 
 ## Die drei Ausbildungsrichtungen
 

@@ -27,7 +27,7 @@ Weitere Ziele des Unterrichts sind im Einzelnen:
 - die Einsicht vermitteln, dass die Realisierung technischer Ideen von einer Vielzahl von Faktoren wie z. B. von Werkstoffen, Fertigungsverfahren, ökonomischen und ökologischen Aspekten oder gesellschaftlicher Akzeptanz abhängt sowie
 - durch verantwortungsbewusstes Handeln und Beachtung von Umweltschutz- und Sicherheitsvorschriften negative Auswirkungen des Arbeitsprozesses auf die Umwelt zu minimieren.
 
-{{< bild src="/bilder/schularten/tg-mt-11.webp" alt="Hände montieren ein Ventil an einer Pneumatikübungsplatte" >}}
+![Hände montieren ein Ventil an einer Pneumatikübungsplatte](/bilder/schularten/tg-mt-11.webp)
 
 Metall- und Elektrotechnik
 
@@ -50,15 +50,15 @@ Man könnte auch sagen: Was wünschen wir uns von unseren Schülern?
 - Aufgeschlossenheit gegenüber Neuem
 - positives Sozialverhalten
 
-- {{< bild src="/bilder/tg-sondergebiete-1.webp" alt="Zwei Schüler betrachten in der Werkstatt einen selbstgebauten Metallstuhl" >}}
+- ![Zwei Schüler betrachten in der Werkstatt einen selbstgebauten Metallstuhl](/bilder/tg-sondergebiete-1.webp)
   Sondergebiete der Technik: Der eigene Stuhl
-- {{< bild src="/bilder/tg-ballon-start.webp" alt="Schüler halten auf dem Pausenhof einen großen weißen Wetterballon" >}}
+- ![Schüler halten auf dem Pausenhof einen großen weißen Wetterballon](/bilder/tg-ballon-start.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/tg-ballon.webp" alt="Blick aus großer Höhe auf die Erde mit Wolkenbändern und schwarzem Weltraum" >}}
+- ![Blick aus großer Höhe auf die Erde mit Wolkenbändern und schwarzem Weltraum](/bilder/tg-ballon.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/schularten/tg-it-4.webp" alt="Blick aus großer Höhe auf die Erde mit Wolkenbändern" >}}
+- ![Blick aus großer Höhe auf die Erde mit Wolkenbändern](/bilder/schularten/tg-it-4.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/schularten/tg-it-3.webp" alt="Blick von oben auf Felder und Wälder aus dem Flugzeug" >}}
+- ![Blick von oben auf Felder und Wälder aus dem Flugzeug](/bilder/schularten/tg-it-3.webp)
   Seminarkurs: Stratosphärenballon
 
 ## Welche Fächer werden am TG Mechatronik angeboten?
@@ -87,17 +87,17 @@ Man könnte auch sagen: Was wünschen wir uns von unseren Schülern?
 - Studienfahrt in 13
 - Derzeit ist das TG Mechatronik eine iPad-Klasse.
 
-- {{< bild src="/bilder/schularten/tg-mt-6.webp" alt="Skulptur aus Metall auf einem Platz" >}}
+- ![Skulptur aus Metall auf einem Platz](/bilder/schularten/tg-mt-6.webp)
   Aktiv-Studienfahrt TG/SG
-- {{< bild src="/bilder/schularten/tg-mt-7.webp" alt="Schüler an einem Pavillon in einem Park" >}}
+- ![Schüler an einem Pavillon in einem Park](/bilder/schularten/tg-mt-7.webp)
   Aktiv-Studienfahrt TG/SG
-- {{< bild src="/bilder/schularten/tg-it-9.webp" alt="Segelboot bei Sonnenuntergang auf dem Meer" >}}
+- ![Segelboot bei Sonnenuntergang auf dem Meer](/bilder/schularten/tg-it-9.webp)
   Segeln im Wattenmeer TG/SG
-- {{< bild src="/bilder/schularten/tg-it-5.webp" alt="Segelboot auf ruhigem Wasser" >}}
+- ![Segelboot auf ruhigem Wasser](/bilder/schularten/tg-it-5.webp)
   Segeln im Wattenmeer
-- {{< bild src="/bilder/schularten/tg-it-7.webp" alt="Gruppe von Personen auf dem Wattmeer" >}}
+- ![Gruppe von Personen auf dem Wattmeer](/bilder/schularten/tg-it-7.webp)
   Segeln im Wattenmeer
-- {{< bild src="/bilder/schularten/tg-it-6.webp" alt="Sonnenuntergang über dem Meer" >}}
+- ![Sonnenuntergang über dem Meer](/bilder/schularten/tg-it-6.webp)
   Segeln im Wattenmeer TG/SG
 
 ## Häufige Fragen/FAQ

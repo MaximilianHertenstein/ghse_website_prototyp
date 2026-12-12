@@ -3,7 +3,7 @@ title: "Schulsanitätsdienst"
 description: "Der Schulsanitätsdienst (SSD) der GHSE: was er tut, wie oft er sich trifft und wie man mitmacht."
 ---
 
-{{< bild src="/bilder/schulsanitaetsdienst-flyer.webp" breite="voll" alt="Flyer des Schulsanitätsdienstes mit drei Abschnitten zur Aufgabe, zu den Aktionen und zur Teilnahme neben der Zeichnung eines Sanitäters" >}}
+![Flyer des Schulsanitätsdienstes mit drei Abschnitten zur Aufgabe, zu den Aktionen und zur Teilnahme neben der Zeichnung eines Sanitäters](/bilder/schulsanitaetsdienst-flyer.webp "voll")
 
 ## Schulsanitätsdienst, was ist das überhaupt?
 

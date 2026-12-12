@@ -35,7 +35,7 @@ Absolventinnen und Absolventen eines Beruflichen Gymnasiums erhalten das Zeugnis
 - Du wirst in die Oberstufe versetzt oder hast bereits einen Mittleren Bildungsabschluss mit einem Notendurchschnitt von mindestens 3,0 in den Fächern Deutsch, Englisch und Mathematik? Und jedes dieser Fächer ist mindestens mit „ausreichend“ bewertet?
 - Du bist jünger als 19 Jahre (oder bei Nachweis einer abgeschlossenen Berufsausbildung jünger als 22 Jahre)?
 
-{{< bild src="/bilder/schularten/sg-3-5.webp" alt="Unterricht im Klassenzimmer mit Tablet und Beamer" >}}
+![Unterricht im Klassenzimmer mit Tablet und Beamer](/bilder/schularten/sg-3-5.webp)
 
 ## Welche Fächer bieten wir an?
 
@@ -62,7 +62,7 @@ Ergänzend zum Profilfach Pädagogik/Psychologie sind folgende Fächer als Wahl(
 - Sondergebiete der Ernährungswissenschaften: Ohne naturwissenschaftliche Grundlagen vorauszusetzen, steht der Zusammenhang zwischen Ernährung und Psychologie, Medizin, Sport, Umwelt, Gesellschaft sowie Geschichte im Mittelpunkt. Auch in diesem Fach ist die Verknüpfung von Theorie und Praxis ein wichtiges Element.
 - Sondergebiete der Biowissenschaften: Das Ergänzungsfach bietet die Auseinandersetzung mit aktuellen biologischen Fragestellungen, zum Beispiel aus dem Bereich der „Ökologie, Stoffwechsel und Umwelttoxikologie“ oder „Entwicklungsbiologie, Evolution und Reproduktionsmedizin“; Schwerpunkte können aber auch „Neurobiologische Grundlagen von Lernen und Verhalten“ sowie „Infektions- und Immunbiologie“ sein. Wie in allen berufsbezogenen Fächern wird auch hier auf einen Praxisbezug geachtet, zum Beispiel durch Modellversuche, Labor-Übungen oder Exkursionen.
 
-- {{< bild src="/bilder/schularten/sg-3-3.webp" alt="Gruppenfoto vor antiken Säulen" >}}
+- ![Gruppenfoto vor antiken Säulen](/bilder/schularten/sg-3-3.webp)
 
 
 ## Was tun wir für eine gute Klassen- bzw. Schulgemeinschaft?
@@ -80,6 +80,6 @@ Ergänzend zum Profilfach Pädagogik/Psychologie sind folgende Fächer als Wahl(
 - Weitere Infos über unsere Schule bzw. das SG bietet auch unser [Flyer](/downloads/)
 - Wenn dann noch Fragen offen sind, kannst Du Dich auch direkt an die Leiterin des SG wenden: Frau StD’in Birgül Yilmaz-Das, Tel. 07641/465147; E-Mail: [yil@ghse.de](mailto:jil@ghse.de)
 
-{{< bild src="/bilder/schularten/sg-3-4.webp" alt="Gruppe an einem Tisch bei einer Aktion im Wald" >}}
+![Gruppe an einem Tisch bei einer Aktion im Wald](/bilder/schularten/sg-3-4.webp)
 
 {{< bilder >}}

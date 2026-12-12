@@ -19,9 +19,9 @@ Voraussetzungen:
 
 Anmelden kann sich, wer über einen Hauptschulabschluss oder einen gleich- oder höherwertigen Abschluss verfügt und einen Vorvertrag zum Berufsausbildungsvertrag oder eine schriftliche Ausbildungsplatzzusage besitzt. Sofern noch Plätze frei sind, ist eine Teilnahme auch ohne Vorvertrag bzw. Ausbildungsplatzzusage möglich. Anmeldung: persönlich vom 1.Februar bis 1.März des Kalenderjahres mit beglaubigter Kopie des Halbjahreszeugnisses und des Lebenslaufs.
 
-- {{< bild src="/bilder/schularten/1bfm-3.webp" alt="Schüler in Arbeitsjacke an einer Bearbeitungsmaschine mit Bedienpult" >}}
+- ![Schüler in Arbeitsjacke an einer Bearbeitungsmaschine mit Bedienpult](/bilder/schularten/1bfm-3.webp)
   Bohrmaschine
-- {{< bild src="/bilder/schularten/1bfm-4.webp" alt="Schüler an einer roten Laserschneidmaschine in der Werkstatt" >}}
+- ![Schüler an einer roten Laserschneidmaschine in der Werkstatt](/bilder/schularten/1bfm-4.webp)
   Laserschneidmaschine
 
 ## Was erwartet dich in dieser Schulart?
@@ -40,31 +40,31 @@ Alle wichtigen Informationen zu diesen Schularten findest du in unserem Flyer, d
 
 ## Bilder aus unseren Werkstätten
 
-- {{< bild src="/bilder/schularten/1bfm-8.webp" alt="Schüler in der Schweißkabine unter dem Absaugarm" >}}
+- ![Schüler in der Schweißkabine unter dem Absaugarm](/bilder/schularten/1bfm-8.webp)
   Schweißkabine
-- {{< bild src="/bilder/schularten/1bfm-4.webp" alt="Schüler an einer roten Laserschneidmaschine in der Werkstatt" >}}
+- ![Schüler an einer roten Laserschneidmaschine in der Werkstatt](/bilder/schularten/1bfm-4.webp)
   Laserschneidmaschine
-- {{< bild src="/bilder/schularten/1bfm-9.webp" alt="Werkstatt mit einer Gesenkbiegepresse an der Fensterfront" >}}
+- ![Werkstatt mit einer Gesenkbiegepresse an der Fensterfront](/bilder/schularten/1bfm-9.webp)
   Gesenkbiegepresse
-- {{< bild src="/bilder/schularten/1bfm-3.webp" alt="Schüler in Arbeitsjacke an einer Bearbeitungsmaschine mit Bedienpult" >}}
+- ![Schüler in Arbeitsjacke an einer Bearbeitungsmaschine mit Bedienpult](/bilder/schularten/1bfm-3.webp)
   Bohrmaschine
-- {{< bild src="/bilder/schularten/1bfm-1.webp" alt="Schüler an einer Fräsmaschine in der Metallwerkstatt" >}}
+- ![Schüler an einer Fräsmaschine in der Metallwerkstatt](/bilder/schularten/1bfm-1.webp)
   Fräsmaschine
 
 ## Projektarbeiten der 1BFM
 
 - Zeichnung Feuerkorb
-- {{< bild src="/bilder/schularten/1bfm-2.webp" alt="Feuerkorb aus Metallstäben" >}}
+- ![Feuerkorb aus Metallstäben](/bilder/schularten/1bfm-2.webp)
   Feuerkorb
-- {{< bild src="/bilder/schularten/1bfm-5.webp" alt="Selbst gebauter Schraubstock aus Stahl" >}}
+- ![Selbst gebauter Schraubstock aus Stahl](/bilder/schularten/1bfm-5.webp)
   Locher
-- {{< bild src="/bilder/schularten/1bfm-6.webp" alt="Hocker aus Metall mit runder Sitzplatte" >}}
+- ![Hocker aus Metall mit runder Sitzplatte](/bilder/schularten/1bfm-6.webp)
   Hocker
-- {{< bild src="/bilder/schularten/1bfm-7.webp" alt="Roter Feuerkorb aus Blech auf dem Werkstatttisch" >}}
+- ![Roter Feuerkorb aus Blech auf dem Werkstatttisch](/bilder/schularten/1bfm-7.webp)
   Hebelschere
-- {{< bild src="/bilder/schularten/1bfm-9.webp" alt="Werkstatt mit einer Gesenkbiegepresse an der Fensterfront" >}}
+- ![Werkstatt mit einer Gesenkbiegepresse an der Fensterfront](/bilder/schularten/1bfm-9.webp)
   Klebebandabroller
-- {{< bild src="/bilder/schularten/1bfm-10.webp" alt="Schonhammer mit grauem Stiel" >}}
+- ![Schonhammer mit grauem Stiel](/bilder/schularten/1bfm-10.webp)
   Unterstellbock
-- {{< bild src="/bilder/schularten/1bfm-11.webp" alt="Absauganlage mit Rohr und Filter in der Werkstatt" >}}
+- ![Absauganlage mit Rohr und Filter in der Werkstatt](/bilder/schularten/1bfm-11.webp)
   Schonhammer

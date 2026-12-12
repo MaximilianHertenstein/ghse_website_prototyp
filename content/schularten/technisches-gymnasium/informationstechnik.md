@@ -27,7 +27,7 @@ Das Fach Informationstechnik ist das prägende Fach mit folgenden Zielen:
 - Hinführen zum Verständnis technikgeschichtlicher Entwicklungen,
 - Erkennen der gesellschaftlichen Auswirkungen der Datenverarbeitung und Vernetzung, und der damit verbundenen Sicherheits- und Schutzmaßnahmen.
 
-{{< bild src="/bilder/schularten/tg-it-12.webp" alt="Bildschirm mit Quelltext eines Programms" >}}
+![Bildschirm mit Quelltext eines Programms](/bilder/schularten/tg-it-12.webp)
 
 {{< video src="/videos/tg-informationstechnik.mp4" poster="/bilder/tg-video-tgi.webp" alt="Video: Ehemaliger Schüler des TG Informationstechnik erzählt von seiner Ausbildung" >}}
 
@@ -52,11 +52,11 @@ Man könnte auch sagen: Was wünschen wir uns von unseren Schülern?
 - Aufgeschlossenheit gegenüber Neuem
 - positives Sozialverhalten
 
-- {{< bild src="/bilder/tg-ballon-start.webp" alt="Schüler halten auf dem Pausenhof einen großen weißen Wetterballon" >}}
+- ![Schüler halten auf dem Pausenhof einen großen weißen Wetterballon](/bilder/tg-ballon-start.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/tg-ballon.webp" alt="Blick aus großer Höhe auf die Erde mit Wolkenbändern und schwarzem Weltraum" >}}
+- ![Blick aus großer Höhe auf die Erde mit Wolkenbändern und schwarzem Weltraum](/bilder/tg-ballon.webp)
   Seminarkurs: Stratosphärenballon
-- {{< bild src="/bilder/schularten/tg-it-4.webp" alt="Blick aus großer Höhe auf die Erde mit Wolkenbändern" >}}
+- ![Blick aus großer Höhe auf die Erde mit Wolkenbändern](/bilder/schularten/tg-it-4.webp)
   Seminarkurs: Stratosphärenballon
 
 ## Welche Fächer werden am TG Informationstechnik angeboten?
@@ -84,13 +84,13 @@ Man könnte auch sagen: Was wünschen wir uns von unseren Schülern?
 - Sprachreisen in Klasse 12
 - Studienfahrt in 13
 
-- {{< bild src="/bilder/schularten/tg-it-9.webp" alt="Segelboot bei Sonnenuntergang auf dem Meer" >}}
+- ![Segelboot bei Sonnenuntergang auf dem Meer](/bilder/schularten/tg-it-9.webp)
   Segeln im Wattenmeer TG/SG
-- {{< bild src="/bilder/schularten/tg-it-5.webp" alt="Segelboot auf ruhigem Wasser" >}}
+- ![Segelboot auf ruhigem Wasser](/bilder/schularten/tg-it-5.webp)
   Segeln im Wattenmeer
-- {{< bild src="/bilder/schularten/tg-it-7.webp" alt="Gruppe von Personen auf dem Wattmeer" >}}
+- ![Gruppe von Personen auf dem Wattmeer](/bilder/schularten/tg-it-7.webp)
   Segeln im Wattenmeer
-- {{< bild src="/bilder/schularten/tg-it-6.webp" alt="Sonnenuntergang über dem Meer" >}}
+- ![Sonnenuntergang über dem Meer](/bilder/schularten/tg-it-6.webp)
   Segeln im Wattenmeer TG/SG
 
 ## Häufige Fragen/FAQ

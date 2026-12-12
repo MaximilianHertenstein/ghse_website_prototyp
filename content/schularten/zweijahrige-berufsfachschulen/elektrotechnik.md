@@ -17,7 +17,7 @@ Die „2-jährige Berufsfachschule Elektrotechnik“ bietet dir das alles – du
 
 Alle wichtigen Informationen zu diesen Schularten findest du in unserem Flyer, den du [hier herunterladen](/downloads/) oder im Sekretariat an der Schule (Tel. 07641/465-100) erhalten kannst.
 
-- {{< bild src="/bilder/schularten/2bfe-2.webp" alt="Verdrahtete Elektronik-Lehrtafel mit Stecksystemen, im Freien aufgebaut" >}}
+- ![Verdrahtete Elektronik-Lehrtafel mit Stecksystemen, im Freien aufgebaut](/bilder/schularten/2bfe-2.webp)
 
 
 ## Wir würden das so kurz zusammenfassen:
@@ -48,8 +48,8 @@ Man könnte auch sagen: Was wünschen wir uns von unseren Schülern?
 - positives Sozialverhalten
 - Teamfähigkeit
 
-- {{< bild src="/bilder/schularten/2bfe-3.webp" alt="Elektrische Installation an einer Holzwand mit Schaltern und Steckdosen" >}}
-- {{< bild src="/bilder/schularten/2bfe-4.webp" alt="Schülerin an einem Messgerät mit Display" >}}
+- ![Elektrische Installation an einer Holzwand mit Schaltern und Steckdosen](/bilder/schularten/2bfe-3.webp)
+- ![Schülerin an einem Messgerät mit Display](/bilder/schularten/2bfe-4.webp)
 
 
 ## Welche Fächer werden an der 2BFE angeboten?
@@ -73,7 +73,7 @@ Sonstige Fächer im Wahlbereich sind
 - Klassen-/Studienfahrten
 - Vielzahl von Aktivitäten und Projekten für die UNESCO
 
-{{< bild src="/bilder/schularten/2bfe-5.webp" alt="Satzwerkzeug mit Schraubendrehern und Schraubenschlüsseln" >}}
+![Satzwerkzeug mit Schraubendrehern und Schraubenschlüsseln](/bilder/schularten/2bfe-5.webp)
 
 ## Wenn Du noch mehr erfahren möchtest:
 

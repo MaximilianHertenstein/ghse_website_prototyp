@@ -22,7 +22,7 @@ Die „2-jährige Berufsfachschule Metall“ bietet dir das alles – du gewinns
 
 Alle wichtigen Informationen zu diesen Schularten findest du in unserem Flyer, den du [hier herunterladen](/downloads/) oder im Sekretariat an der Schule (Tel. 07641/465-100) erhalten kannst.
 
-- {{< bild src="/bilder/schularten/2bfm-6.webp" alt="Schüler an einer Bearbeitungsmaschine in der Werkstatt" >}}
+- ![Schüler an einer Bearbeitungsmaschine in der Werkstatt](/bilder/schularten/2bfm-6.webp)
 
 
 ## Wir würden das so kurz zusammenfassen:
@@ -56,8 +56,8 @@ Man könnte auch sagen: Was wünschen wir uns von unseren Schülern?
 - positives Sozialverhalten
 - Teamfähigkeit
 
-- {{< bild src="/bilder/schularten/2bfm-9.webp" alt="Zwei Personen in Arbeitsjacken an einem Arbeitstisch in der Werkstatt" >}}
-- {{< bild src="/bilder/schularten/2bfm-8.webp" alt="Schülerin am Computer in der Metallwerkstatt" >}}
+- ![Zwei Personen in Arbeitsjacken an einem Arbeitstisch in der Werkstatt](/bilder/schularten/2bfm-9.webp)
+- ![Schülerin am Computer in der Metallwerkstatt](/bilder/schularten/2bfm-8.webp)
 
 
 ## Welche Fächer werden an der 2BFM angeboten?
@@ -83,7 +83,7 @@ Sonstige Fächer im Wahlbereich sind
 - Klassen-/Studienfahrten
 - Vielzahl von Aktivitäten und Projekten für die UNESCO
 
-{{< bild src="/bilder/schularten/2bfm-7.webp" alt="Schüler in blauer Arbeitsjacke an einer Bandsägemaschine" >}}
+![Schüler in blauer Arbeitsjacke an einer Bandsägemaschine](/bilder/schularten/2bfm-7.webp)
 
 ## Wenn Du noch mehr erfahren möchtest:
 
