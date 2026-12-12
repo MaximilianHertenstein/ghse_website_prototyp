@@ -267,21 +267,32 @@ Veröffentlichung. Der Workflow prüft zusätzlich einen Produktionsbau für
 
 ### Test bei ALL-INKL
 
-**Ohne Domainkauf und ohne Änderungen bei IServ:** Mit der
-[Kurzanleitung zur Übergangsdomain](umzug/PROTOTYP-KAS.pdf) zuerst klären, ob
-ALL-INKL eine eigene HTTPS-Adresse für den getrennten Testordner bereitstellt.
-Die Übergangsdomain der Live-Website kann auf denselben WordPress-Ordner zeigen.
+**Testadresse: `https://prototyp.ghse-unterricht.de/`** – [Anleitung für den
+ALL-INKL-Administrator und die Website-Betreuung](umzug/PROTOTYP-UNTERRICHT.pdf).
+Die Nameserver von ALL-INKL liefern für den Testnamen bereits die Serveradresse
+(Stand 12.12.2026). Im KAS die Zuordnung zum eigenen Testordner, HTTPS und
+Verzeichnisschutz prüfen. Ein Domainkauf oder eine Änderung bei IServ entfällt.
 
-**Für `www.prototyp.ghse.de` ist die Schul-IT nötig.**
+Die Website-Betreuung baut den Teststand lokal in einem eigenen Ordner:
 
-Die [Anleitung für die Abteilungsleitung](umzug/PROTOTYP.pdf) beschreibt die
-Testadresse bei ALL-INKL, die DNS-Anfrage an die Schul-IT und die Übergabe
-des eingeschränkten FTPS-Zugangs. Für den Test ist ein separater Upload nötig.
-`deploy-ghse.yml` ist für die spätere Produktion vorgesehen.
+```bash
+hugo --baseURL https://prototyp.ghse-unterricht.de/ --minify --destination .cache/unterricht --cleanDestinationDir
+python3 qa/linkcheck.py .cache/unterricht
+```
+
+Nach erfolgreicher Prüfung nur den **Inhalt** von `.cache/unterricht/` über den
+eingeschränkten FTPS-Zugang übertragen. Keine Dateien im Ziel automatisch
+löschen, keine Produktions-`.htaccess` übertragen. Der KAS-Verzeichnisschutz
+muss erhalten bleiben. `deploy-ghse.yml` ist nur für die spätere Produktion.
+
+Frühere Varianten für andere Testadressen:
+[Übergangsdomain](umzug/PROTOTYP-KAS.pdf) und
+[`www.prototyp.ghse.de` mit DNS-Anfrage an die Schul-IT](umzug/PROTOTYP.pdf).
 
 PDFs aus der [Typst-Quelle](umzug/PROTOTYP.typ) erzeugen (Source Sans 3 und Source Code Pro):
 
 ```bash
+typst compile --root . --input adresse=unterricht umzug/PROTOTYP.typ umzug/PROTOTYP-UNTERRICHT.pdf
 typst compile --root . --input adresse=kas umzug/PROTOTYP.typ umzug/PROTOTYP-KAS.pdf
 typst compile --root . umzug/PROTOTYP.typ
 ```
