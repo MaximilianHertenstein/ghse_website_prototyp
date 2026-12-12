@@ -107,6 +107,53 @@
   Für den Upload die HTTPS-Testadresse, den FTP-Server und die neuen FTP-Zugangsdaten über einen Passwortmanager übermitteln. Beim Hochladen den Verzeichnisschutz beibehalten und anschließend die Prüfdatei entfernen.
 
   #hilfelinks[#link(hilfe + "kas/domain/einstellungen-bearbeiten/einstellungen-uebersicht_503.html")[Übergangsdomain] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
+] else if unterricht [
+  = Prototyp der Schulwebsite testen
+
+  Für den internen Test erhält der Prototyp eine eigene, passwortgeschützte Adresse. Die Schulwebsite auf `www.ghse.de` bleibt in Betrieb. Ob der Prototyp sie ablöst, ist offen.
+
+  Testadresse: #link(url)
+
+  == Subdomain und Testordner einrichten
+
+  Im #link(kas)[ALL-INKL-KAS] unter *Subdomain* nach #raw(host) suchen. Bei einem vorhandenen Eintrag zuerst prüfen, wofür der Zielordner genutzt wird. Nur einen eigenen Testordner verwenden. Bei IServ ist keine Änderung nötig.
+
+  Fehlt der Eintrag, in *WebFTP* den Ordner `/ghse-prototyp/` außerhalb der bestehenden Websites anlegen. Im KAS *Subdomain → Neue Subdomain anlegen* wählen:
+
+  #table(
+    columns: (40mm, 1fr),
+    [*Domain*], [`ghse-unterricht.de`],
+    [*Subdomain*], [`prototyp`],
+    [*Ziel*], [*Webspace* → `/ghse-prototyp/`],
+  )
+
+  Im Testordner die Datei `probe.txt` mit dem Text „GHSE-Prototyp“ speichern.
+
+  == HTTPS und Passwortschutz aktivieren
+
+  Bei der Subdomain unter *Bearbeiten → SSL-Schutz → bearbeiten* ein Zertifikat von #box[*Let’s Encrypt*] einbinden. Nach etwa zehn Minuten #link(url + "probe.txt") öffnen. Erscheint „GHSE-Prototyp“ ohne Zertifikatswarnung, *SSL erzwingen* aktivieren und speichern.
+
+  Unter *Tools → Verzeichnisschutz* für den Testordner Benutzername und Passwort festlegen. Nach 5–15 Minuten die Prüfdatei in einem privaten Browserfenster öffnen. Der Text darf erst nach der Anmeldung erscheinen.
+
+  == FTPS-Zugang für den Upload anlegen
+
+  Unter *FTP → Neuen FTP-Nutzer anlegen* den Zugriff auf den Testordner beschränken. Ein anderes Passwort als für den Browserzugang wählen. Beim Anmelden per FTPS muss `probe.txt` direkt im Startordner sichtbar sein.
+
+  Servername, FTP-Benutzername und Passwort über einen Passwortmanager oder einen sicheren Einmallink weitergeben.
+
+  #table(
+    columns: (40mm, 1fr),
+    [*Verbindung*], [FTPS mit explizitem TLS, Port `21`],
+    [*Zielordner*], [`.` (ein Punkt für den Startordner des FTP-Kontos)],
+  )
+
+  == Testversion hochladen und prüfen
+
+  Nur die für die Testadresse erstellten Dateien hochladen. Automatisches Löschen deaktivieren, `.htaccess` beibehalten und anschließend `probe.txt` entfernen.
+
+  Die Testadresse in einem neuen privaten Fenster öffnen. Passwortabfrage, Menü und Downloads am Computer und auf dem Smartphone prüfen.
+
+  #hilfelinks[#link(ssl)[Let’s Encrypt] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
 ] else [
 = Prototyp der Schulwebsite testen
 
@@ -114,31 +161,6 @@
 
 Testadresse: #link(url)
 
-#if unterricht [
-  == Subdomain bei ALL-INKL prüfen
-
-  ALL-INKL verwaltet die DNS-Einträge für `ghse-unterricht.de`. Die Testadresse verweist bereits auf den Server. Änderungen bei IServ sind nicht erforderlich.
-
-  In der technischen Verwaltung von ALL-INKL (KAS) unter #link(kas)[kas.all-inkl.com/login] anmelden. Im Menü *Subdomain* nach #raw(host) suchen.
-
-  Falls der Eintrag schon existiert, unter *Bearbeiten* den Zielordner prüfen. Ist er bereits für den Prototyp vorgesehen, seinen Pfad in den folgenden Schritten anstelle von `/ghse-prototyp/` verwenden. Bei unklarer Zuordnung vor einer Änderung die bisherige Nutzung klären.
-
-  == Testordner anlegen und der Subdomain zuweisen
-
-  Falls noch kein eigener Testordner existiert, in *WebFTP* den Ordner `/ghse-prototyp/` außerhalb der bestehenden Websites anlegen. Im Testordner die Datei `probe.txt` mit dem Text #box[„GHSE-Prototyp“] speichern.
-
-  Fehlt die Subdomain, im KAS *Subdomain → Neue Subdomain anlegen* wählen und folgende Angaben speichern:
-
-  #table(
-    columns: (40mm, 1fr),
-    [*Domain*], [`ghse-unterricht.de`],
-    [*Subdomain*], [`prototyp`],
-    [*Ziel*], [*Webspace* → `/ghse-prototyp/` (keine Weiterleitung)],
-  )
-
-  #https-anleitung
-  #hilfelinks[#link("https://all-inkl.com/login/zugang")[KAS und WebFTP] #h(4mm) #link(ssl)[Let’s Encrypt] #h(4mm) #link("https://all-inkl.com/kontakt")[Support kontaktieren]]
-] else [
 Für diese Testadresse ist ein DNS-Eintrag bei IServ erforderlich. Die Einstellungen für `www.ghse.de`, `ghse.de` und E-Mail bleiben unverändert.
 
 == Eigenen Ordner und Subdomain anlegen
@@ -169,12 +191,11 @@ Die Testadresse verweist bei IServ derzeit auf `ghse.de` (Stand: #stand). Lassen
 *Optionale Kontrolle:* Geben Sie in der Eingabeaufforderung oder im Terminal `nslookup www.prototyp.ghse.de` ein. Vergleichen Sie die Adresse in der Antwort mit der bestätigten IP-Adresse des Webservers.
 
 #hilfelinks[#link("https://all-inkl.com/login/zugang")[KAS und WebFTP] #h(4mm) #link("https://all-inkl.com/kontakt")[Support kontaktieren]]
-]
 
 #pagebreak()
 = Zugriff und Dateiübertragung
 
-#if not unterricht { https-anleitung }
+#https-anleitung
 
 == Testseite mit einem Passwort schützen
 
@@ -202,18 +223,9 @@ Für den Upload genügen die folgenden Angaben. Die Zugangsdaten über einen Pas
   [`FTP_DIR`], [`.` (ein Punkt für den Startordner, kein Serverpfad)],
 )
 
-#if unterricht [
-  Die Testversion für #link(url) erstellen. Nur den Inhalt des Ausgabeordners per FTPS übertragen. Die automatische Löschfunktion deaktivieren und die vorhandene `.htaccess` für den Passwortschutz beibehalten. Den Upload für `www.ghse.de` nicht starten.
-
-  == Funktion der Testseite prüfen
-
-  + Nach dem Upload `probe.txt` entfernen. Die Testadresse in einem neuen privaten Browserfenster öffnen und prüfen, ob die Passwortabfrage erscheint.
-  + Nach der Anmeldung über das Menü eine Schulart und eine Meldung aufrufen. Eine Datei aus dem Bereich „Downloads“ herunterladen und öffnen.
-  + Die Darstellung und das Menü auf einem Smartphone und am Computer vergleichen. Bei Fehlern die betroffene Adresse und das Gerät notieren.
-  + Prüfen, ob `ghse-unterricht.de` und `www.ghse.de` weiterhin die bisherigen Seiten anzeigen.
-] else [#hinweis(gelb: true)[
+#hinweis(gelb: true)[
   Testversion für #raw(host) bauen und separat per FTPS hochladen. Den Produktionsworkflow für `www.ghse.de` nicht starten. Keine automatische Löschung; Schutzdateien wie `.htaccess` erhalten. Danach `probe.txt` entfernen und Startseite, Passwortschutz und einen Download prüfen.
-]]
+]
 
 #hilfelinks[#link(ssl)[Let’s Encrypt] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
 ]
