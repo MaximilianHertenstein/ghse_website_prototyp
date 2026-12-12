@@ -1,5 +1,10 @@
 // Im Projektordner: typst compile --root . umzug/PROTOTYP.typ
-#set document(title: "GHSE – Testwebsite bei ALL-INKL einrichten", description: "Anleitung für die Abteilungsleitung zur Einrichtung von www.prototyp.ghse.de")
+// Ohne DNS-Änderung: typst compile --root . --input adresse=kas umzug/PROTOTYP.typ umzug/PROTOTYP-KAS.pdf
+#let nur-kas = sys.inputs.at("adresse", default: "iserv") == "kas"
+#set document(
+  title: "GHSE – Testwebsite bei ALL-INKL einrichten",
+  description: if nur-kas { "Übergangsdomain ohne Domainkauf und ohne DNS-Änderung prüfen" } else { "Anleitung für die Abteilungsleitung zur Einrichtung von www.prototyp.ghse.de" },
+)
 #let blau = rgb("#114c92")
 #let tinte = rgb("#172c40")
 #let leise = rgb("#42586d")
@@ -33,7 +38,7 @@
   footer: [
     #line(length: 100%, stroke: 0.6pt + linie)
     #v(1mm)
-    #text(size: 9.5pt, fill: leise)[#host #h(1fr) Stand: #stand #h(6mm) #context counter(page).display("1 / 1", both: true)]
+    #text(size: 9.5pt, fill: leise)[#if nur-kas [ALL-INKL · Übergangsdomain] else [#host] #h(1fr) Stand: #stand #h(6mm) #context counter(page).display("1 / 1", both: true)]
   ],
 )
 #show heading.where(level: 1): set text(size: 24pt, fill: blau)
@@ -53,6 +58,40 @@
   text(size: 10pt, fill: leise)[*ALL-INKL* #h(3mm) #body]
 }
 
+#if nur-kas [
+  = Website ohne Domainkauf testen
+
+  *Ziel für die Abteilungsleitung:* Eine eigene Testadresse bei ALL-INKL nutzen, ohne die Schul-IT einzubinden. Die bestehende Website, das DNS bei IServ und die E-Mail-Einstellungen bleiben unverändert.
+
+  == Übergangsdomain im KAS prüfen
+
+  Öffnen Sie #link(kas)[kas.all-inkl.com/login] und wählen Sie *Domain → Bearbeiten*. Lesen Sie das Feld *Übergangsdomain* ab. Über diese Adresse lässt sich der Webspace unabhängig von den DNS-Einstellungen der Schule erreichen.
+
+  #hinweis(gelb: true)[
+    *Wichtig:* Die angezeigte Adresse kann zum selben Ordner wie die aktuelle Website führen. Ändern Sie dort kein Ziel und speichern Sie nichts. Für den Test brauchen wir eine Adresse, die ausschließlich den Testordner öffnet.
+  ]
+
+  == Eigene Testadresse bestätigen lassen
+
+  Wenn keine separate HTTPS-Adresse für den Testordner erkennbar ist, senden Sie dem #link("https://all-inkl.com/kontakt")[ALL-INKL-Support] diese Anfrage:
+
+  #hinweis[
+    Wir möchten eine zweite, statische Website in unserem bestehenden Tarif testen. Gibt es dafür eine separate Übergangsdomain mit gültigem HTTPS-Zertifikat, die nur auf `/ghse-prototyp/` zeigt? Wie richten wir sie im KAS ohne Zusatzkosten, Domainbestellung oder Änderungen an der Live-Website und am externen DNS ein?
+  ]
+
+  *Falls das nicht möglich ist:* Für die Ansicht der Website nutzen wir die bereits vorhandene #link("https://maximilianhertenstein.github.io/ghse_website_prototyp/")[GitHub-Pages-Vorschau]. Sie ist öffentlich und testet nicht den ALL-INKL-Server.
+
+  == Nur bei bestätigter Testadresse: Zugang einrichten
+
+  + Legen Sie in *WebFTP* den leeren Ordner `/ghse-prototyp/` außerhalb von WordPress an. Ordnen Sie ihm nur die separate Testadresse nach Auskunft von ALL-INKL zu.
+  + Erstellen Sie dort `probe.txt` mit dem Text *GHSE-Prototyp*. Öffnen Sie die Datei über die Testadresse mit HTTPS. Der Text muss ohne Zertifikatswarnung erscheinen.
+  + Für einen internen Test: Richten Sie unter *Tools → Verzeichnisschutz* für diesen Ordner ein eigenes Passwort ein. Prüfen Sie die Abfrage im privaten Browserfenster.
+  + Unter *FTP → Neuen FTP-Nutzer anlegen* beschränken Sie den Pfad auf `/ghse-prototyp/`. Prüfen Sie per FTPS (explizites TLS, Port 21), dass `probe.txt` direkt sichtbar ist und andere Website-Ordner nicht erreichbar sind.
+
+  *Übergabe:* Teilen Sie der Website-Betreuung die vollständige HTTPS-Testadresse, den FTP-Server und die neuen FTP-Zugangsdaten über einen Passwortmanager mit. Der KAS-Zugang bleibt bei Ihnen. Die Betreuung lädt den Teststand separat hoch, erhält den Verzeichnisschutz und entfernt die Prüfdatei.
+
+  #hilfelinks[#link(hilfe + "kas/domain/einstellungen-bearbeiten/einstellungen-uebersicht_503.html")[Übergangsdomain] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
+] else [
 = Testwebsite bei ALL-INKL einrichten
 
 #text(size: 15pt, weight: "semibold")[#link(url)]
@@ -133,3 +172,4 @@ Teilen Sie die folgenden Angaben über den schulischen Passwortmanager oder eine
 ]
 
 #hilfelinks[#link(ssl)[Let’s Encrypt] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
+]

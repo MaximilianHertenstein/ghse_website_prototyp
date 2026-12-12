@@ -265,15 +265,26 @@ Textabgleich; ein ungedeckter oder nicht freigegebener Satz blockiert die
 Veröffentlichung. Der Workflow prüft zusätzlich einen Produktionsbau für
 `https://www.ghse.de/`, erzeugt die `.htaccess` und prüft alle Links.
 
-### Test auf www.prototyp.ghse.de
+### Test bei ALL-INKL
+
+**Ohne Domainkauf und ohne Änderungen bei IServ:** Mit der
+[Kurzanleitung zur Übergangsdomain](umzug/PROTOTYP-KAS.pdf) zuerst klären, ob
+ALL-INKL eine eigene HTTPS-Adresse für den getrennten Testordner bereitstellt.
+Die Übergangsdomain der Live-Website kann auf denselben WordPress-Ordner zeigen.
+
+**Für `www.prototyp.ghse.de` ist die Schul-IT nötig.**
 
 Die [Anleitung für die Abteilungsleitung](umzug/PROTOTYP.pdf) beschreibt die
 Testadresse bei ALL-INKL, die DNS-Anfrage an die Schul-IT und die Übergabe
 des eingeschränkten FTPS-Zugangs. Für den Test ist ein separater Upload nötig.
 `deploy-ghse.yml` ist für die spätere Produktion vorgesehen.
 
-PDF aus der [Typst-Quelle](umzug/PROTOTYP.typ) erzeugen:
-`typst compile --root . umzug/PROTOTYP.typ` (Source Sans 3 und Source Code Pro).
+PDFs aus der [Typst-Quelle](umzug/PROTOTYP.typ) erzeugen (Source Sans 3 und Source Code Pro):
+
+```bash
+typst compile --root . --input adresse=kas umzug/PROTOTYP.typ umzug/PROTOTYP-KAS.pdf
+typst compile --root . umzug/PROTOTYP.typ
+```
 
 ### Umzug auf www.ghse.de
 
