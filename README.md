@@ -265,6 +265,16 @@ Textabgleich; ein ungedeckter oder nicht freigegebener Satz blockiert die
 Veröffentlichung. Der Workflow prüft zusätzlich einen Produktionsbau für
 `https://www.ghse.de/`, erzeugt die `.htaccess` und prüft alle Links.
 
+### Test auf www.prototyp.ghse.de
+
+Die [Anleitung für die Abteilungsleitung](umzug/PROTOTYP.pdf) beschreibt die
+Testadresse bei ALL-INKL, die DNS-Anfrage an die Schul-IT und die Übergabe
+des eingeschränkten FTPS-Zugangs. Für den Test ist ein separater Upload nötig.
+`deploy-ghse.yml` ist für die spätere Produktion vorgesehen.
+
+PDF aus der [Typst-Quelle](umzug/PROTOTYP.typ) erzeugen:
+`typst compile --root . umzug/PROTOTYP.typ` (Source Sans 3 und Source Code Pro).
+
 ### Umzug auf www.ghse.de
 
 Der Cutover ist vorbereitet, aber noch nicht ausgeführt. `www.ghse.de` läuft

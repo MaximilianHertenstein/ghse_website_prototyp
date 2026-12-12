@@ -1,0 +1,135 @@
+// Im Projektordner: typst compile --root . umzug/PROTOTYP.typ
+#set document(title: "GHSE – Testwebsite bei ALL-INKL einrichten", description: "Anleitung für die Abteilungsleitung zur Einrichtung von www.prototyp.ghse.de")
+#let blau = rgb("#114c92")
+#let tinte = rgb("#172c40")
+#let leise = rgb("#42586d")
+#let linie = rgb("#c0cfde")
+#let stand = "12.12.2026"
+#let host = "www.prototyp.ghse.de"
+#let url = "https://" + host + "/"
+#let kas = "https://kas.all-inkl.com/login"
+#let hilfe = "https://all-inkl.com/wichtig/anleitungen/"
+#let ssl = hilfe + "kas/ssl-schutz/ssl-zertifikat/einbindung-lets-encrypt-zertifikat_470.html"
+#let schutz = hilfe + "kas/tools/administrative-werkzeuge/verzeichnisschutz_110.html"
+#let ftps = hilfe + "programme/ftp/winscp/verbinden-und-dateien-hochladen_452.html"
+
+#set text(font: "Source Sans 3", size: 12pt, lang: "de", fill: tinte, hyphenate: false)
+#set par(leading: 0.53em, spacing: 0.98em)
+#show raw: set text(font: "Source Code Pro", size: 1.08em)
+#show raw.where(block: false): it => box(it)
+#show link: it => text(fill: blau, underline(it))
+#set page(
+  paper: "a4",
+  margin: (x: 19mm, top: 29mm, bottom: 23mm),
+  header: [
+    #set text(size: 10pt, fill: blau, weight: "bold")
+    #grid(columns: (auto, 1fr, auto), align: horizon, column-gutter: 3mm,
+      image("../static/bilder/logo-zeichen.webp", height: 8mm, alt: "GHSE"),
+      [GHSE Emmendingen],
+      [Schulwebsite #h(2mm) / #h(2mm) Testbetrieb])
+    #v(2mm)
+    #line(length: 100%, stroke: 0.7pt + blau)
+  ],
+  footer: [
+    #line(length: 100%, stroke: 0.6pt + linie)
+    #v(1mm)
+    #text(size: 9.5pt, fill: leise)[#host #h(1fr) Stand: #stand #h(6mm) #context counter(page).display("1 / 1", both: true)]
+  ],
+)
+#show heading.where(level: 1): set text(size: 24pt, fill: blau)
+#show heading.where(level: 1): set heading(numbering: none)
+#show heading.where(level: 2): set text(size: 15pt, fill: blau)
+#show heading.where(level: 2): set block(above: 1.35em, below: 0.7em)
+#set heading(numbering: (..ns) => if ns.pos().len() == 2 { str(ns.pos().last()) + "." })
+#set table(stroke: (x: none, y: 0.5pt + linie), inset: (x: 2mm, y: 1.5mm))
+#let hinweis(body, gelb: false) = block(
+  width: 100%, inset: (x: 4mm, y: 3mm),
+  fill: if gelb { rgb("#fff8da") } else { rgb("#eff5fc") },
+  stroke: (left: 3pt + if gelb { rgb("#f6dc56") } else { blau }),
+  body,
+)
+#let hilfelinks(body) = {
+  v(1fr)
+  text(size: 10pt, fill: leise)[*ALL-INKL* #h(3mm) #body]
+}
+
+= Testwebsite bei ALL-INKL einrichten
+
+#text(size: 15pt, weight: "semibold")[#link(url)]
+
+*Sie als Abteilungsleitung* richten die Testadresse und den Zugang bei ALL-INKL ein.
+Die Schul-IT verbindet die Adresse mit dem Server. Die Website-Betreuung übernimmt anschließend den Upload aus dem Git-Repository.
+
+#hinweis(gelb: true)[
+  *Nur für den Test:* Bitte lassen Sie die Einstellungen für `www.ghse.de` (WordPress), `ghse.de` (IServ) und E-Mail unverändert. Sie benötigen keinen GitHub-Zugang.
+]
+
+== Eigenen Ordner und Subdomain anlegen
+
+Legen Sie über *WebFTP* im Hauptverzeichnis des Webspace den Ordner `ghse-prototyp` an. Er muss leer sein und außerhalb des WordPress-Ordners liegen. Erstellen Sie darin eine Datei `probe.txt` mit dem Text *GHSE-Prototyp*.
+
+Öffnen Sie die technische Verwaltung unter #link(kas)[kas.all-inkl.com/login]. Wählen Sie *Subdomain → Neue Subdomain anlegen* und speichern Sie diese Angaben:
+
+#table(
+  columns: (40mm, 1fr),
+  [*Domain*], [`ghse.de`],
+  [*Name davor*], [`www.prototyp` (mit Punkt, ohne `https://`)],
+  [*Ziel*], [*Webspace* → `/ghse-prototyp/`],
+)
+
+*Prüfen:* Steht dort genau `www.prototyp.ghse.de`? Wenn die Domain fehlt, der Name schon belegt ist oder das KAS den Punkt ablehnt, klären Sie die Zuordnung mit dem ALL-INKL-Support. Bearbeiten Sie dafür nicht den Eintrag der Live-Website.
+
+== Schul-IT um den DNS-Eintrag bitten
+
+Die Testadresse verweist bei IServ derzeit auf `ghse.de` (Stand: #stand). Lassen Sie sich die aktuelle IPv4-Adresse des Webservers von ALL-INKL bestätigen. Passen Sie die IP-Adresse in der Nachricht bei Bedarf an und senden Sie diese an die Schul-IT:
+
+#hinweis[
+  Bitte richten Sie für `www.prototyp.ghse.de` einen *A-Eintrag* auf `85.13.130.100` ein (Zone `ghse.de`, Name `www.prototyp`). Ersetzen Sie den bisherigen CNAME mit Ziel `ghse.de` nur, wenn er ausdrücklich für diesen Testnamen gesetzt ist. Stammt er aus einer Wildcard, genügt der zusätzliche A-Eintrag. Bitte die Wildcard und alle anderen Einträge unverändert lassen.
+]
+
+*Erst weiter, wenn die Schul-IT bestätigt:* `www.prototyp.ghse.de` zeigt auf den richtigen Webserver. Ein vorhandener IPv6-Eintrag (AAAA) muss ebenfalls dorthin führen.
+
+*Optionale Kontrolle:* Geben Sie in der Eingabeaufforderung oder im Terminal `nslookup www.prototyp.ghse.de` ein. Vergleichen Sie die Adresse in der Antwort mit der bestätigten IP-Adresse des Webservers.
+
+#hilfelinks[#link("https://all-inkl.com/login/zugang")[KAS und WebFTP] #h(4mm) #link("https://all-inkl.com/kontakt")[Support kontaktieren]]
+
+#pagebreak()
+= Zugang einrichten und übergeben
+
+== HTTPS für die Testadresse aktivieren
+
+Öffnen Sie im KAS *Subdomain → #host → Bearbeiten → SSL-Schutz → bearbeiten*. Wählen Sie *SSL Zertifikat (Let’s Encrypt)*, prüfen und akzeptieren Sie die Bedingungen und lassen Sie das Zertifikat beziehen und einbinden.
+
+Öffnen Sie nach etwa zehn Minuten #link(url + "probe.txt"). Erscheint #box[*GHSE-Prototyp*] ohne Zertifikatswarnung, aktivieren Sie *SSL erzwingen* und speichern Sie. Bei einer Warnung oder Weiterleitung zu IServ zuerst DNS und Zielordner prüfen lassen.
+
+== Für einen internen Test: Passwortschutz einrichten
+
+Ohne Passwort ist die Testadresse öffentlich erreichbar. Wählen Sie für einen internen Test *Tools → Verzeichnisschutz → Verzeichnisschutz anlegen*. Geben Sie `/ghse-prototyp/` an und vergeben Sie einen Benutzernamen und ein eigenes Passwort für die Testgruppe. Speichern Sie.
+
+Öffnen Sie die Prüfdatei nach 5–15 Minuten in einem privaten Browserfenster. Sie darf erst nach der Anmeldung lesbar sein. Die Testgruppe erhält nur diesen Browserzugang.
+
+== Upload auf den Testordner beschränken
+
+Wählen Sie im KAS *FTP → Neuen FTP-Nutzer anlegen*. Beschränken Sie den *Pfad* auf `/ghse-prototyp/`, vergeben Sie ein eigenes zufälliges Passwort und speichern Sie.
+
+*Test in WinSCP:* Wählen Sie *FTP*, *Explizites TLS/SSL* und Port *21*. Melden Sie sich mit dem FTP-Server aus dem KAS und dem neuen Nutzer an. Sie müssen `probe.txt` direkt sehen. Bei Zertifikatswarnungen oder Zugriff auf andere Website-Ordner bitte abbrechen und die Einstellungen prüfen.
+
+== An die Website-Betreuung übergeben
+
+Teilen Sie die folgenden Angaben über den schulischen Passwortmanager oder einen sicheren Einmallink. KAS-Zugang, Hauptpasswort und SSH-Schlüssel bleiben bei Ihnen.
+
+#table(
+  columns: (46mm, 1fr),
+  [*Testadresse*], [#url],
+  [`FTP_HOST`], [FTP-Servername aus dem KAS, ohne `ftp://`],
+  [`FTP_USER`], [Benutzername des neuen, eingeschränkten Zugangs],
+  [`FTP_PASSWORD`], [Passwort nur für diesen FTP-Nutzer],
+  [`FTP_PORT`], [`21` (FTPS mit explizitem TLS)],
+  [`FTP_DIR`], [`.` (ein Punkt für den Startordner, kein Serverpfad)],
+)
+
+#hinweis(gelb: true)[
+  *Für die Website-Betreuung:* Testversion für #raw(host) bauen und separat per FTPS hochladen. Den Produktionsworkflow für `www.ghse.de` nicht starten. Keine automatische Löschung; Schutzdateien wie `.htaccess` erhalten. Danach `probe.txt` entfernen und Startseite, Passwortschutz und einen Download prüfen.
+]
+
+#hilfelinks[#link(ssl)[Let’s Encrypt] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
