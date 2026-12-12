@@ -5,11 +5,11 @@ Schulen Emmendingen, gebaut mit Hugo und redaktionell gepflegt über Pages CMS.
 
 **Vorschau:** <https://maximilianhertenstein.github.io/ghse_website_prototyp/>
 **Live-Messwerte:** [METRIKEN.md](METRIKEN.md)
-**Produktivziel (vorbereitet):** <https://www.ghse.de/>
+**Bestehende Schulwebsite:** <https://www.ghse.de/>
 
-Die Seite ersetzt den WordPress-Auftritt inhaltlich und optisch. Bis zur
-Umstellung läuft `www.ghse.de` weiter auf dem alten System; die Vorschau wird
-bei jedem Push auf `main` über GitHub Pages neu gebaut.
+Dieses Repository enthält einen Prototyp der Schulwebsite. Ob er den
+WordPress-Auftritt ablösen soll, ist noch offen. Bei jedem Push auf `main`
+aktualisiert GitHub Pages die Vorschau.
 
 ---
 
@@ -267,13 +267,13 @@ Veröffentlichung. Der Workflow prüft zusätzlich einen Produktionsbau für
 
 ### Test bei ALL-INKL
 
-**Testadresse: `https://prototyp.ghse-unterricht.de/`** – [Anleitung für den
-ALL-INKL-Administrator und die Website-Betreuung](umzug/PROTOTYP-UNTERRICHT.pdf).
+**Testadresse: `https://prototyp.ghse-unterricht.de/`** – [Testumgebung
+einrichten und prüfen](umzug/PROTOTYP-UNTERRICHT.pdf).
 Die Nameserver von ALL-INKL liefern für den Testnamen bereits die Serveradresse
 (Stand 12.12.2026). Im KAS die Zuordnung zum eigenen Testordner, HTTPS und
 Verzeichnisschutz prüfen. Ein Domainkauf oder eine Änderung bei IServ entfällt.
 
-Die Website-Betreuung baut den Teststand lokal in einem eigenen Ordner:
+Testversion lokal in einem eigenen Ordner erstellen:
 
 ```bash
 hugo --baseURL https://prototyp.ghse-unterricht.de/ --minify --destination .cache/unterricht --cleanDestinationDir
@@ -297,11 +297,10 @@ typst compile --root . --input adresse=kas umzug/PROTOTYP.typ umzug/PROTOTYP-KAS
 typst compile --root . umzug/PROTOTYP.typ
 ```
 
-### Umzug auf www.ghse.de
+### Möglicher Umzug auf www.ghse.de
 
-Der Cutover ist vorbereitet, aber noch nicht ausgeführt. `www.ghse.de` läuft
-weiter auf dem alten WordPress-Bestand; `ghse.de` ohne www und der IServ-Pfad
-bleiben unberührt.
+Die folgenden Schritte gelten nur für einen späteren, ausdrücklich
+freigegebenen Umzug. `www.ghse.de` läuft derzeit mit WordPress.
 
 1. Produktionsbau und Regeln erzeugen:
    ```bash

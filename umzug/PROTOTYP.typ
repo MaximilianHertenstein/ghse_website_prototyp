@@ -7,8 +7,8 @@
 #let unterricht = adresse == "unterricht"
 #let host = if unterricht { "prototyp.ghse-unterricht.de" } else { "www.prototyp.ghse.de" }
 #set document(
-  title: "GHSE – Testwebsite bei ALL-INKL einrichten",
-  description: if nur-kas { "Übergangsdomain ohne Domainkauf und ohne DNS-Änderung prüfen" } else { "Anleitung für die Abteilungsleitung zur Einrichtung von " + host },
+  title: "GHSE – Prototyp der Schulwebsite bei ALL-INKL testen",
+  description: if nur-kas { "Übergangsdomain ohne Domainkauf und ohne DNS-Änderung prüfen" } else { "Testumgebung auf " + host + " einrichten und prüfen" },
 )
 #let blau = rgb("#114c92")
 #let tinte = rgb("#172c40")
@@ -65,17 +65,19 @@
 #let https-anleitung = [
   == HTTPS für die Testadresse aktivieren
 
-  Öffnen Sie im KAS *Subdomain → #host → Bearbeiten → SSL-Schutz → bearbeiten*. Wählen Sie *SSL Zertifikat (Let’s Encrypt)*, prüfen und akzeptieren Sie die Bedingungen und lassen Sie das Zertifikat beziehen und einbinden.
+  Im KAS unter *Subdomain* bei #raw(host) auf *Bearbeiten* klicken. Unter *SSL-Schutz → bearbeiten* die Option *SSL Zertifikat (Let’s Encrypt)* wählen. Die Bedingungen prüfen und akzeptieren, dann das Zertifikat beziehen und einbinden.
 
-  Öffnen Sie nach etwa zehn Minuten #link(url + "probe.txt"). Erscheint #box[*GHSE-Prototyp*] ohne Zertifikatswarnung, aktivieren Sie *SSL erzwingen* und speichern Sie. #if unterricht [
-    Bei einer Warnung oder einem falschen Inhalt prüfen Sie Zertifikat und Zielordner, bevor Sie fortfahren.
-  ] else [Bei einer Warnung oder Weiterleitung zu IServ zuerst DNS und Zielordner prüfen lassen.]
+  Nach etwa zehn Minuten #link(url + "probe.txt") öffnen. Wenn der Text „GHSE-Prototyp“ ohne Zertifikatswarnung erscheint, *SSL erzwingen* aktivieren und speichern. Andernfalls zuerst das Zertifikat und den Zielordner prüfen.
+]
+
+#let zweck = [
+  Auf einer passwortgeschützten Testseite lässt sich der Prototyp der GHSE-Schulwebsite am Computer und auf dem Smartphone erproben. Die bestehende Website unter `www.ghse.de` bleibt in Betrieb. Über eine Ablösung ist noch nicht entschieden.
 ]
 
 #if nur-kas [
   = Website ohne Domainkauf testen
 
-  *Ziel für die Abteilungsleitung:* Eine eigene Testadresse bei ALL-INKL nutzen, ohne die Schul-IT einzubinden. Die bestehende Website, das DNS bei IServ und die E-Mail-Einstellungen bleiben unverändert.
+  #zweck
 
   == Übergangsdomain im KAS prüfen
 
@@ -102,49 +104,42 @@
   + Für einen internen Test: Richten Sie unter *Tools → Verzeichnisschutz* für diesen Ordner ein eigenes Passwort ein. Prüfen Sie die Abfrage im privaten Browserfenster.
   + Unter *FTP → Neuen FTP-Nutzer anlegen* beschränken Sie den Pfad auf `/ghse-prototyp/`. Prüfen Sie per FTPS (explizites TLS, Port 21), dass `probe.txt` direkt sichtbar ist und andere Website-Ordner nicht erreichbar sind.
 
-  *Übergabe:* Teilen Sie der Website-Betreuung die vollständige HTTPS-Testadresse, den FTP-Server und die neuen FTP-Zugangsdaten über einen Passwortmanager mit. Der KAS-Zugang bleibt bei Ihnen. Die Betreuung lädt den Teststand separat hoch, erhält den Verzeichnisschutz und entfernt die Prüfdatei.
+  Für den Upload die HTTPS-Testadresse, den FTP-Server und die neuen FTP-Zugangsdaten über einen Passwortmanager übermitteln. Beim Hochladen den Verzeichnisschutz beibehalten und anschließend die Prüfdatei entfernen.
 
   #hilfelinks[#link(hilfe + "kas/domain/einstellungen-bearbeiten/einstellungen-uebersicht_503.html")[Übergangsdomain] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
 ] else [
-= Testwebsite bei ALL-INKL einrichten
+= Prototyp der Schulwebsite testen
 
-#text(size: 15pt, weight: "semibold")[#link(url)]
+#zweck
+
+Testadresse: #link(url)
 
 #if unterricht [
-  *Sie als ALL-INKL-Administrator* richten die Subdomain, den Passwortschutz und einen eingeschränkten Zugang ein. Die Website-Betreuung übernimmt den Upload aus dem Git-Repository. Sie benötigen dafür keinen GitHub-Zugang.
+  == Subdomain bei ALL-INKL prüfen
 
-  #hinweis[
-    *Vorab geprüft am #stand:* ALL-INKL verwaltet die DNS-Einträge von `ghse-unterricht.de`. Die Testadresse zeigt bereits auf `85.13.130.100`. Der Server meldete „404 – nicht gefunden“ und lieferte noch kein passendes HTTPS-Zertifikat. Ein Domainkauf oder eine Änderung bei IServ ist nicht nötig.
-  ]
+  ALL-INKL verwaltet die DNS-Einträge für `ghse-unterricht.de`. Die Testadresse verweist bereits auf den Server. Änderungen bei IServ sind nicht erforderlich.
 
-  == Prüfen, ob die Testadresse schon vergeben ist
+  In der technischen Verwaltung von ALL-INKL (KAS) unter #link(kas)[kas.all-inkl.com/login] anmelden. Im Menü *Subdomain* nach #raw(host) suchen.
 
-  Melden Sie sich unter #link(kas)[kas.all-inkl.com/login] an. Öffnen Sie *Subdomain* und suchen Sie nach #raw(host). Eine allgemeine DNS-Regel für alle Subdomains kann die Adresse bereits zum Server führen, auch wenn sie hier noch fehlt.
+  Falls der Eintrag schon existiert, unter *Bearbeiten* den Zielordner prüfen. Ist er bereits für den Prototyp vorgesehen, seinen Pfad in den folgenden Schritten anstelle von `/ghse-prototyp/` verwenden. Bei unklarer Zuordnung vor einer Änderung die bisherige Nutzung klären.
 
-  *Eintrag vorhanden?* Prüfen Sie unter *Bearbeiten* das Webspace-Ziel. Gibt es bereits einen eigenen Testordner, verwenden Sie dessen Pfad in allen Schritten anstelle von `/ghse-prototyp/`. Bei unklarer Nutzung klären Sie zuerst, wem der Ordner gehört.
+  == Testordner anlegen und der Subdomain zuweisen
 
-  == Testordner und Subdomain zuordnen
+  Falls noch kein eigener Testordner existiert, in *WebFTP* den Ordner `/ghse-prototyp/` außerhalb der bestehenden Websites anlegen. Im Testordner die Datei `probe.txt` mit dem Text #box[„GHSE-Prototyp“] speichern.
 
-  Falls noch kein Testordner existiert, legen Sie in *WebFTP* den leeren Ordner `/ghse-prototyp/` außerhalb der bestehenden Websites an. Erstellen Sie im Testordner die Datei `probe.txt` mit dem Text *GHSE-Prototyp*.
-
-  Fehlt die Subdomain, wählen Sie *Subdomain → Neue Subdomain anlegen*. Tragen Sie die folgenden Werte ein und speichern Sie:
+  Fehlt die Subdomain, im KAS *Subdomain → Neue Subdomain anlegen* wählen und folgende Angaben speichern:
 
   #table(
     columns: (40mm, 1fr),
     [*Domain*], [`ghse-unterricht.de`],
-    [*Name davor*], [`prototyp` (ohne `www`, ohne Punkt und ohne `https://`)],
+    [*Subdomain*], [`prototyp`],
     [*Ziel*], [*Webspace* → `/ghse-prototyp/` (keine Weiterleitung)],
   )
 
   #https-anleitung
   #hilfelinks[#link("https://all-inkl.com/login/zugang")[KAS und WebFTP] #h(4mm) #link(ssl)[Let’s Encrypt] #h(4mm) #link("https://all-inkl.com/kontakt")[Support kontaktieren]]
 ] else [
-*Sie als Abteilungsleitung* richten die Testadresse und den Zugang bei ALL-INKL ein.
-Die Schul-IT verbindet die Adresse mit dem Server. Die Website-Betreuung übernimmt anschließend den Upload aus dem Git-Repository.
-
-#hinweis(gelb: true)[
-  *Nur für den Test:* Bitte lassen Sie die Einstellungen für `www.ghse.de` (WordPress), `ghse.de` (IServ) und E-Mail unverändert. Sie benötigen keinen GitHub-Zugang.
-]
+Für diese Testadresse ist ein DNS-Eintrag bei IServ erforderlich. Die Einstellungen für `www.ghse.de`, `ghse.de` und E-Mail bleiben unverändert.
 
 == Eigenen Ordner und Subdomain anlegen
 
@@ -177,25 +172,25 @@ Die Testadresse verweist bei IServ derzeit auf `ghse.de` (Stand: #stand). Lassen
 ]
 
 #pagebreak()
-= Zugang einrichten und übergeben
+= Zugriff und Dateiübertragung
 
 #if not unterricht { https-anleitung }
 
-== Für einen internen Test: Passwortschutz einrichten
+== Testseite mit einem Passwort schützen
 
-Ohne Passwort ist die Testadresse öffentlich erreichbar. Wählen Sie für einen internen Test *Tools → Verzeichnisschutz → Verzeichnisschutz anlegen*. Geben Sie `/ghse-prototyp/` an und vergeben Sie einen Benutzernamen und ein eigenes Passwort für die Testgruppe. Speichern Sie.
+Im KAS *Tools → Verzeichnisschutz → Verzeichnisschutz anlegen* öffnen. Als Verzeichnis `/ghse-prototyp/` angeben. Für den Zugriff im Browser einen Benutzernamen und ein eigenes Passwort festlegen und speichern.
 
-Öffnen Sie die Prüfdatei nach 5–15 Minuten in einem privaten Browserfenster. Sie darf erst nach der Anmeldung lesbar sein. Die Testgruppe erhält nur diesen Browserzugang.
+Nach 5–15 Minuten #link(url + "probe.txt") in einem privaten Browserfenster aufrufen. Der Text der Prüfdatei darf erst nach der Anmeldung erscheinen.
 
-== Upload auf den Testordner beschränken
+== FTPS-Zugang auf den Testordner beschränken
 
-Wählen Sie im KAS *FTP → Neuen FTP-Nutzer anlegen*. Beschränken Sie den *Pfad* auf `/ghse-prototyp/`, vergeben Sie ein eigenes zufälliges Passwort und speichern Sie.
+Unter *FTP → Neuen FTP-Nutzer anlegen* den Pfad auf `/ghse-prototyp/` beschränken. Für die Dateiübertragung ein anderes Passwort als für den Browserzugang verwenden.
 
-*Test in WinSCP:* Wählen Sie *FTP*, *Explizites TLS/SSL* und Port *21*. Melden Sie sich mit dem FTP-Server aus dem KAS und dem neuen Nutzer an. Sie müssen `probe.txt` direkt sehen. Bei Zertifikatswarnungen oder Zugriff auf andere Website-Ordner bitte abbrechen und die Einstellungen prüfen.
+In WinSCP *FTP*, *Explizites TLS/SSL* und Port *21* wählen. Mit dem Servernamen aus dem KAS und dem neuen FTP-Konto anmelden. Die Datei `probe.txt` muss direkt im Startordner sichtbar sein. Bei einer Zertifikatswarnung oder Zugriff auf andere Website-Ordner die Verbindung trennen und die Einstellungen prüfen.
 
-== An die Website-Betreuung übergeben
+== Zugangsdaten für den Upload
 
-Teilen Sie die folgenden Angaben über den schulischen Passwortmanager oder einen sicheren Einmallink. KAS-Zugang, Hauptpasswort und SSH-Schlüssel bleiben bei Ihnen.
+Für den Upload genügen die folgenden Angaben. Die Zugangsdaten über einen Passwortmanager oder einen sicheren Einmallink übermitteln.
 
 #table(
   columns: (46mm, 1fr),
@@ -208,17 +203,16 @@ Teilen Sie die folgenden Angaben über den schulischen Passwortmanager oder eine
 )
 
 #if unterricht [
-  #hinweis(gelb: true)[
-    *Für die Website-Betreuung:* Bauen Sie die Website für #link(url) und übertragen Sie nur den Inhalt des neuen Ausgabeordners per FTPS. Erhalten Sie die Schutzdateien im Ziel, insbesondere `.htaccess`. Verwenden Sie weder die automatische Löschfunktion noch den Produktionsworkflow für `www.ghse.de`.
-  ]
+  Die Testversion für #link(url) erstellen. Nur den Inhalt des Ausgabeordners per FTPS übertragen. Die automatische Löschfunktion deaktivieren und die vorhandene `.htaccess` für den Passwortschutz beibehalten. Den Upload für `www.ghse.de` nicht starten.
 
-  == Gemeinsam testen
+  == Funktion der Testseite prüfen
 
-  + Entfernen Sie `probe.txt` nach dem Upload. Öffnen Sie die Testadresse in einem neuen privaten Fenster. Vor der Anmeldung dürfen keine Inhalte sichtbar sein.
-  + Melden Sie sich mit dem Browserzugang an. Öffnen Sie eine Schulart, eine Meldung und einen Download. Prüfen Sie die Menüführung auch auf einem Smartphone.
-  + Prüfen Sie, ob `ghse-unterricht.de` und `www.ghse.de` weiterhin ihre bisherigen Seiten zeigen. Melden Sie Fehler mit der betroffenen Adresse an die Website-Betreuung.
+  + Nach dem Upload `probe.txt` entfernen. Die Testadresse in einem neuen privaten Browserfenster öffnen und prüfen, ob die Passwortabfrage erscheint.
+  + Nach der Anmeldung über das Menü eine Schulart und eine Meldung aufrufen. Eine Datei aus dem Bereich „Downloads“ herunterladen und öffnen.
+  + Die Darstellung und das Menü auf einem Smartphone und am Computer vergleichen. Bei Fehlern die betroffene Adresse und das Gerät notieren.
+  + Prüfen, ob `ghse-unterricht.de` und `www.ghse.de` weiterhin die bisherigen Seiten anzeigen.
 ] else [#hinweis(gelb: true)[
-  *Für die Website-Betreuung:* Testversion für #raw(host) bauen und separat per FTPS hochladen. Den Produktionsworkflow für `www.ghse.de` nicht starten. Keine automatische Löschung; Schutzdateien wie `.htaccess` erhalten. Danach `probe.txt` entfernen und Startseite, Passwortschutz und einen Download prüfen.
+  Testversion für #raw(host) bauen und separat per FTPS hochladen. Den Produktionsworkflow für `www.ghse.de` nicht starten. Keine automatische Löschung; Schutzdateien wie `.htaccess` erhalten. Danach `probe.txt` entfernen und Startseite, Passwortschutz und einen Download prüfen.
 ]]
 
 #hilfelinks[#link(ssl)[Let’s Encrypt] #h(4mm) #link(schutz)[Verzeichnisschutz] #h(4mm) #link(ftps)[WinSCP mit FTPS]]
