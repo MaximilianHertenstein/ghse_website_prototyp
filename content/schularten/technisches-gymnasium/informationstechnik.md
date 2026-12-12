@@ -29,7 +29,7 @@ Das Fach Informationstechnik ist das prägende Fach mit folgenden Zielen:
 
 ![Bildschirm mit Quelltext eines Programms](/bilder/schularten/tg-it-12.webp)
 
-{{< video src="/videos/tg-informationstechnik.mp4" poster="/bilder/tg-video-tgi.webp" alt="Video: Ehemaliger Schüler des TG Informationstechnik erzählt von seiner Ausbildung" >}}
+{{< video src="/videos/tg-informationstechnik.mp4" alt="Video: Ehemaliger Schüler des TG Informationstechnik erzählt von seiner Ausbildung" >}}
 
 ## Wir würden das so kurz zusammenfassen:
 

@@ -16,8 +16,10 @@
    Telefonnummern und Zuständigkeiten stehen ohnehin am Platz. Fehlt
    die Datei, bleibt die Stelle leer, statt ein kaputtes Bild zu
    zeigen. */ -}}
-{{- $pfad := strings.TrimPrefix "/" (.Get "src") -}}
-{{- $alt := .Get "alt" | default "" -}}
+{{- $bild := dict "bild" (.Get "src") "alt" (.Get "alt") -}}
+{{- with .Get "feld" }}{{ $bild = index $.Page.Params . }}{{ end -}}
+{{- $pfad := strings.TrimPrefix "/" $bild.bild -}}
+{{- $alt := $bild.alt | default "" -}}
 {{- $klasse := cond (eq (.Get "breite") "voll") "bild bild--breit" "bild" -}}
 {{- with imageConfig (printf "static/%s" $pfad) }}
 <figure class="{{ $klasse }}">

@@ -2,6 +2,7 @@
        relativ (Untertafel) oder fremd (extern → ↗, neues Fenster).
        Eigener Text über label (zum Beispiel „Organigramm vergrößern“). */ -}}
 {{- $ziel := .Get "ziel" -}}
+{{- with .Get "bildfeld" }}{{ $ziel = (index $.Page.Params .).bild }}{{ end -}}
 {{- $href := $ziel -}}
 {{- /* Wurzel-absolute Pfade ("/bilder/…") laufen unter dem Unterpfad
        sonst ins Leere – deshalb den führenden Schrägstrich vorher

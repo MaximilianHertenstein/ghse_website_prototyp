@@ -1,7 +1,6 @@
 {{- /* Video mit Vorschaubild.
 
    Aufruf:  {{< video src="/videos/tg-informationstechnik.mp4"
-                       poster="/bilder/tg-video-tgi.webp"
                        alt="Ehemaliger Schüler des TG Informationstechnik erzählt von seiner Ausbildung" >}}
 
    Am Platz des Videos steht zunächst nur das Vorschaubild mit einem
@@ -11,12 +10,12 @@
    Browser ohne JavaScript sehen das Vorschaubild und den Link auf die
    Datei. */ -}}
 {{- $src := strings.TrimPrefix "/" (.Get "src") -}}
-{{- $poster := strings.TrimPrefix "/" (.Get "poster") -}}
+{{- $poster := .Get "poster" | default (index site.Data.videobilder (path.BaseName $src)) -}}
 <figure class="video">
   <button class="video__knopf" type="button" data-video-src="{{ $src | relURL }}"
           aria-label="Video abspielen: {{ .Get "alt" | default "GHSE-Video" }}">
-    {{- with .Get "poster" }}
-    <img src="{{ $poster | relURL }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+    {{- with $poster }}
+    <img src="{{ . | strings.TrimPrefix "/" | relURL }}" alt="" width="640" height="360" loading="lazy" decoding="async">
     {{- end }}
     <span class="video__zeichen" aria-hidden="true"></span>
     <span class="verborgen">Video abspielen</span>

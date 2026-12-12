@@ -2268,12 +2268,6 @@ h2[id^="dl-"] {
   max-width: 26rem;
 }
 
-/* Markdown-Bilder stehen in einem Absatz; der Absatz selbst soll keinen
-   zusätzlichen Abstand beisteuern. */
-.fliesstext > p:has(> .bild) {
-  margin: 0;
-}
-
 .bild img {
   /* Nicht hochskalieren: kleine Originale (Porträts, Logos) blieben sonst
      unscharf. Große Bilder füllen die Spalte, kleine bleiben in ihrer

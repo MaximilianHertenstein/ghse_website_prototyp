@@ -1928,15 +1928,9 @@
   margin: 0 0 1em;
 }
 
-:root[data-design="design-06"] .fliesstext > p:has(> .bild) {
-  margin: 0;
-}
-
-/* In Aufzählungen stand das Bild früher als eigener Block zwischen zwei
-   leeren Absätzen. Der untere Abstand bleibt so erhalten, obwohl das
-   Markdown-Bild jetzt im selben Absatz wie der Text steht. */
-:root[data-design="design-06"] .fliesstext ul:has(> li .bild) > li > p:has(> .bild) {
-  padding-bottom: 1em;
+/* Abstand vor Bildern mit nachfolgender Beschriftung im Listenabsatz. */
+:root[data-design="design-06"] .fliesstext li > p:has(> .bild:first-child) {
+  padding-top: 1em;
 }
 
 :root[data-design="design-06"] .fliesstext h2 {

@@ -6,17 +6,16 @@
        Der Titel „voll“ setzt das Bild über die ganze Lesespalte. Er wird
        nicht als Tooltip ausgegeben, sondern nur als Breitenangabe gelesen.
 
-       Das umschließende span ist absichtlich kein figure: Markdown-Bilder
-       stehen meist in einem Absatz, und ein Block-Element im p wäre
-       ungültig. Über display:block erfüllt das span denselben Zweck. */ -}}
+       Neben Text bleibt das Bild im Absatz, allein steht es als figure. */ -}}
 {{- $quelle := .Destination -}}
 {{- if hasPrefix $quelle "/bilder/" -}}
   {{- $pfad := strings.TrimPrefix "/" $quelle -}}
   {{- $breit := eq .Title "voll" -}}
   {{- with imageConfig (printf "static/%s" $pfad) -}}
-<span class="bild{{ if $breit }} bild--breit{{ end }}">
-  <img src="{{ $pfad | relURL }}" alt="{{ $.PlainText }}" width="{{ .Width }}" height="{{ .Height }}" style="--breite: {{ .Width }}px" loading="lazy" decoding="async">
-</span>
+{{- $klasse := cond $breit "bild bild--breit" "bild" -}}
+{{ if $.IsBlock }}<figure class="{{ $klasse }}">{{ else }}<span class="{{ $klasse }}">{{ end }}
+  <img src="{{ $pfad | relURL }}" alt="{{ $.PlainText }}"{{ if and $.Title (not $breit) }} title="{{ $.Title }}"{{ end }} width="{{ .Width }}" height="{{ .Height }}" style="--breite: {{ .Width }}px" loading="lazy" decoding="async">
+{{ if $.IsBlock }}</figure>{{ else }}</span>{{ end }}
   {{- else -}}
     {{- warnf "Bild nicht gefunden: %s auf %s" $pfad $.Page.RelPermalink -}}
   {{- end -}}

@@ -105,7 +105,7 @@ GitHub-Pages-Bau aus.
 | Bilder | `static/bilder` | `/bilder/...` |
 | Dokumente | `assets/downloads` | `/downloads/...` |
 
-Bilder werden als WebP hochgeladen. Dokumente liegen flach in der Mediathek,
+Für Bilder sind WebP, JPG, JPEG und PNG bis 10 MB möglich. Dokumente liegen flach in der Mediathek,
 damit die Download-Links stabil bleiben.
 
 ### Bilder ändern
@@ -115,9 +115,16 @@ damit die Download-Links stabil bleiben.
 - **Im Fließtext:** Bilder stehen als Markdown-Bild im Inhalt und werden in
   Pages CMS als Bild angezeigt. Anklicken, im Dialog ersetzen und den
   Alternativtext dort anpassen.
-- **Vorhandene Datei austauschen:** in der Mediathek «Bilder» die Datei
-  öffnen und «Replace» wählen. Der Dateiname und damit alle Verweise bleiben
-  gleich; das neue Bild erscheint überall, wo das alte verwendet wurde.
+- **Bildergalerie:** unter «Seiten» oder «Schularten» Bilder hinzufügen,
+  beschriften und sortieren. Ohne vorhandenen `{{< bilder >}}`-Baustein
+  erscheint die Galerie automatisch am Textende.
+- **Unsere Schule und Leitbild:** Das Feld «Organigramm» aktualisiert auch
+  den Link zur Vergrößerung. Die Porträts stehen direkt darunter.
+- **Video-Vorschaubilder:** für jedes der drei Videos ein Motiv auswählen.
+- **Überall austauschen:** in «Bilder» eine gleichnamige Datei im selben
+  Ordner hochladen und bei der Rückfrage «Replace» wählen, sofern erlaubt.
+  Für eine einzelne Seite stattdessen einen neuen Dateinamen wählen.
+  Bei der SMV-Folie und dem SSD-Flyer prüft der Text-Guard die Originaldatei.
 - **Bild über die volle Lesespalte:** Im Markdown trägt es den Titel `voll`,
   zum Beispiel `![Beschreibung](/bilder/datei.webp "voll")`. Beim Ersetzen
   bleibt dieser Titel erhalten.

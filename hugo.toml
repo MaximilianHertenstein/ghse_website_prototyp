@@ -31,5 +31,8 @@ disableKinds = ["taxonomy", "term"]
 [markup.goldmark.extensions]
   linkify = false
 
+[markup.goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
 # Website-Einstellungen: config/_default/params.toml
 # Hauptmenü und Schnellzugriff: config/_default/menus.yaml

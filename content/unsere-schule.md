@@ -1,6 +1,9 @@
 ---
 title: "Unsere Schule"
 description: "Organisation der GHSE Emmendingen: Schulleitung und fünf Abteilungen, 24 Fachschaften, das Leitbild und die Ansprechpartnerinnen und Ansprechpartner im Sekretariat."
+organigramm:
+  bild: "/bilder/organigramm.webp"
+  alt: "Organigramm der Gewerblichen und Hauswirtschaftlich-Sozialpflegerischen Schulen Emmendingen mit Schulleitung, Hauptabteilungen und Fachschaften"
 bilder:
   - bild: "/bilder/schulleiter-kruse.webp"
     funktion: "Schulleiter"
@@ -31,11 +34,11 @@ Die GHSE hat mit mehr als 180 Mitarbeitern (Lehrerinnen und Lehrern, Hausmeister
 
 An der GHSE gibt es 24 Fachschaften, die die Schule organisatorisch gliedern. Jede Fachschaft besitzt einen eigenen Haushalt, über den sie verfügen kann. Die Größe des Haushalts richtet sich unter anderem nach der Anzahl an Schülerinnen und Schülern. Die Fachschaften sind den 5 Abteilungen zugeordnet.
 
-![Organigramm der Gewerblichen und Hauswirtschaftlich-Sozialpflegerischen Schulen Emmendingen mit Schulleitung, Hauptabteilungen und Fachschaften](/bilder/organigramm.webp "voll")
+{{< bild feld="organigramm" breite="voll" >}}
 
 Die Beschriftung liest sich erst in der vollen Größe.
 
-{{< mehr ziel="/bilder/organigramm.webp" extern="1" label="Organigramm vergrößern" >}}
+{{< mehr bildfeld="organigramm" extern="1" label="Organigramm vergrößern" >}}
 
 ## Schulleitung
 

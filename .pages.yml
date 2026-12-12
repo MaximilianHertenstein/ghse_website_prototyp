@@ -66,15 +66,15 @@ components:
       media: images
   bildraster:
     type: object
-    label: Bilder im Raster
+    label: Bildergalerie
     description: >-
-      Der Hugo-Baustein «bilder» im Seitentext bestimmt, wo das Raster
-      erscheint. Jedes Bild lässt sich hier austauschen; im Raster werden
-      Querformat-Bilder im Verhältnis 4:3 beschnitten.
+      Bilder hinzufügen oder zum Sortieren verschieben. Neue Galerien erscheinen
+      unter dem Text. Der Baustein «bilder» im Text legt bei bestehenden
+      Galerien die Position fest. Motive können auf 4:3 zugeschnitten werden.
     list:
       collapsible:
         collapsed: true
-        summary: "{bild}"
+        summary: "{name} {alt} ({bild})"
     fields:
       - name: bild
         component: bilddatei
@@ -210,7 +210,7 @@ content:
     type: file
     path: config/_default/params.toml
     operations: false
-    description: Kontaktdaten und Schulname für Kopf, Fuß, Telefon- und E-Mail-Links.
+    description: Schullogo, Schulname und Kontaktdaten.
     fields:
       - name: schulname
         label: Vollständiger Schulname
@@ -228,7 +228,7 @@ content:
       - name: logo
         label: Logo im Kopfbereich
         component: bilddatei
-        description: Erscheint oben links und dient als Standard-Vorschaubild beim Teilen. Am besten ein freigestelltes Logo mit transparentem Hintergrund.
+        description: Erscheint oben links und beim Teilen. Die Variante «Wegweiser» hat ein eigenes Logo.
         required: true
       - name: logoAlt
         label: Bildbeschreibung des Logos
@@ -330,7 +330,7 @@ content:
             options: { maxlength: 45 }
       - name: schularten_karten
         label: Karten auf der Startseite
-        description: Wähle ein bis vier Schularten für den Abschnitt „Unsere Schularten“. Die Reihenfolge entspricht der Anzeige.
+        description: Wähle ein bis vier Schularten in der gewünschten Reihenfolge. Das Bild änderst du unter «Schularten» beim jeweiligen Bildungsgang.
         type: select
         options:
           multiple: true
@@ -508,6 +508,17 @@ content:
             label: Bildbeschreibung (Alt-Text)
             type: string
 
+  - name: videobilder
+    label: Video-Vorschaubilder
+    type: file
+    path: data/videobilder.yaml
+    operations: false
+    description: Wähle ein Querformat (16:9). Der Abspielknopf liegt in der Bildmitte.
+    fields:
+      - { name: tg-informationstechnik, label: "TG – Informationstechnik", component: bilddatei, required: true }
+      - { name: tg-technik-und-management, label: "TG – Technik und Management", component: bilddatei, required: true }
+      - { name: werbefilm-ghse, label: "Werbefilm der GHSE", component: bilddatei, required: true }
+
   - name: instagram_ersatz
     label: Instagram-Ersatzkarten
     type: file
@@ -565,7 +576,7 @@ content:
       rename: false
     view:
       primary: title
-      fields: [title, date, publishDate, expiryDate, featured, quelle, draft]
+      fields: [bild, title, date, publishDate, expiryDate, featured, quelle, draft]
       search: [title, quelle, teaser]
       sort: [date, title]
       default: { sort: date, order: desc }
@@ -618,7 +629,7 @@ content:
       - name: bild
         label: Bild oder Artikelabbildung
         component: bilddatei
-        description: Zeitungsausschnitt oder Foto; erscheint auf der Meldungsseite und als Kartenmotiv. Querformat verwenden.
+        description: Auf der Meldungsseite lässt sich das Bild vergrößern. Die Übersicht zeigt die Schlagzeile.
       - name: bildAlt
         label: Bildbeschreibung (Alt-Text)
         type: string
@@ -651,8 +662,8 @@ content:
       rename: false
     view:
       primary: title
-      fields: [title, kategorie, weight]
-      search: [title, kurz, abschluss]
+      fields: [bild, title, karteBild, kategorie, weight]
+      search: [title, kurz, abschluss, bildAlt, karteBildAlt]
       sort: [title, kategorie, weight]
       default: { sort: title, order: asc }
       foldersFirst: true
@@ -825,7 +836,15 @@ content:
     fields:
       - { name: title, component: seitentitel }
       - { name: description, component: metabeschreibung }
-      - { name: bilder, component: bildraster }
+      - name: organigramm
+        label: Organigramm
+        description: Die gewählte Datei erscheint auf der Seite und öffnet sich auch über «Organigramm vergrößern».
+        type: object
+        required: true
+        fields:
+          - { name: bild, component: bilddatei, required: true }
+          - { name: alt, label: Alternativtext, type: string, required: true }
+      - { name: bilder, component: bildraster, label: "Schulleitung – Porträts" }
       - name: leitbild_punkte
         label: Leitbildpunkte
         type: object

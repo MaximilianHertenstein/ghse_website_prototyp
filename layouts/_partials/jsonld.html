@@ -5,7 +5,7 @@
 {{- $home := site.Home.Permalink -}}
 {{- $orgID := printf "%s#school" $home -}}
 {{- $websiteID := printf "%s#website" $home -}}
-{{- $logo := site.Params.logo | default "/bilder/logo-zeichen.webp" | absURL -}}
+{{- $logo := site.Params.logo | default "/bilder/logo-zeichen.webp" | strings.TrimPrefix "/" | absURL -}}
 
 {{- $adresse := dict
       "@type" "PostalAddress"

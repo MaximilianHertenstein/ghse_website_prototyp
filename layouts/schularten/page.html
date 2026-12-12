@@ -31,7 +31,7 @@
 
   <div class="fliesstext">
 
-    {{ .Content }}
+    {{ partial "seitentext.html" . }}
 
     {{ with .Params.downloads }}
       <section class="kasten" aria-labelledby="unterlagen-{{ $.File.UniqueID }}">

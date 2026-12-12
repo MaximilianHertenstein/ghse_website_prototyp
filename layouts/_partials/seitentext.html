@@ -1,0 +1,4 @@
+{{ .Content }}
+{{- if not (.HasShortcode "bilder") }}
+  {{ partial "bildraster.html" . }}
+{{- end }}

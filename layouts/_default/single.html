@@ -10,7 +10,7 @@
       <h1>{{ .Title }}</h1>
       {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
     </header>
-    {{ with .Content }}<div class="fliesstext">{{ . }}</div>{{ end }}
+    {{ if or .Content .Params.bilder }}<div class="fliesstext">{{ partial "seitentext.html" . }}</div>{{ end }}
   </div>
 </article>
 {{ end }}
