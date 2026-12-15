@@ -59,8 +59,8 @@ jobs:
 
           status=0
           python tools/instagram-feed.py --vorher "$arbeit/vorher.json" --ausgabe "$arbeit/neu.json" || status=$?
-          if [ "$status" -eq 2 ]; then
-            echo "::warning title=Instagram-Feed::Instagram blockiert den öffentlichen Abruf. Der zuletzt veröffentlichte Feed bleibt unverändert."
+          if [ "$status" -eq 2 ] && [ -s "$arbeit/vorher.json" ]; then
+            echo "::warning title=Instagram-Feed::Abruf nicht möglich. Der bisherige Feed bleibt online. Der nächste geplante Lauf versucht es erneut."
             exit 0
           fi
           if [ "$status" -ne 0 ]; then

@@ -42,8 +42,8 @@ ERLAUBTE_HOSTS = ("instagram.com", "cdninstagram.com", "fbcdn.net",
                   "facebook.com")
 
 
-class InstagramBlockiert(Exception):
-    """Instagram liefert keine öffentlichen Profildaten mehr."""
+class AbrufNichtMoeglich(Exception):
+    """Profildaten oder Vorschaubilder sind vorübergehend nicht verfügbar."""
 
 
 class Umleitung(HTTPRedirectHandler):
@@ -60,11 +60,10 @@ HTTP = build_opener(Umleitung())
 
 
 def laden(url, max_bytes, extra_headers=None):
-    letzter = None
+    kopf = dict(KOPFZEILEN)
+    kopf.update(extra_headers or {})
     for versuch in range(3):
         try:
-            kopf = dict(KOPFZEILEN)
-            kopf.update(extra_headers or {})
             req = Request(url, headers=kopf)
             with HTTP.open(req, timeout=20) as antwort:
                 daten = antwort.read(max_bytes + 1)
@@ -72,18 +71,17 @@ def laden(url, max_bytes, extra_headers=None):
                 raise ValueError("Instagram-Antwort ist zu groß.")
             return daten
         except HTTPError as fehler:
-            letzter = fehler
-            if fehler.code in (429, 500, 502, 503, 504) and versuch < 2:
-                time.sleep(2 ** versuch)
-                continue
-            raise
-        except URLError as fehler:
-            letzter = fehler
-            if versuch < 2:
-                time.sleep(2 ** versuch)
-                continue
-            raise
-    raise letzter
+            if fehler.code not in (429, 500, 502, 503, 504) or versuch == 2:
+                raise
+        except (URLError, TimeoutError) as fehler:
+            # open() verpackt Timeouts in URLError, read() wirft sie direkt.
+            if versuch == 2:
+                if isinstance(getattr(fehler, "reason", fehler), TimeoutError):
+                    raise AbrufNichtMoeglich(
+                        f"Zeitüberschreitung bei {urlsplit(url).hostname} nach 3 Versuchen."
+                    ) from fehler
+                raise
+        time.sleep(2 ** versuch)
 
 
 def neueste_medien(html):
@@ -105,8 +103,8 @@ def neueste_medien(html):
                 reverse=True,
             )[:4]
     if "httpErrorPage" in html or "PolarisErrorRoot" in html:
-        raise InstagramBlockiert("Instagram zeigt eine Fehlerseite statt Profildaten.")
-    raise InstagramBlockiert(
+        raise AbrufNichtMoeglich("Instagram zeigt eine Fehlerseite statt Profildaten.")
+    raise AbrufNichtMoeglich(
         f"Keine öffentlichen Beiträge für @{KONTO} im Profil gefunden.")
 
 
@@ -125,9 +123,9 @@ def hole_medien():
             html = laden(url, 2 * 1024 * 1024, extra).decode("utf-8", "ignore")
             return neueste_medien(html)
         except (HTTPError, URLError, OSError, ValueError,
-                InstagramBlockiert) as fehler_obj:
+                AbrufNichtMoeglich) as fehler_obj:
             fehler.append(f"{url}: {fehler_obj}")
-    raise InstagramBlockiert("; ".join(fehler))
+    raise AbrufNichtMoeglich("; ".join(fehler))
 
 
 def vorschaubild(url):
@@ -178,8 +176,8 @@ def main():
         else:
             feed = {"stand": datetime.now(timezone.utc).isoformat(timespec="seconds"), "beitraege": posts}
             args.ausgabe.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    except InstagramBlockiert as fehler:
-        print(f"Instagram blockiert den öffentlichen Abruf: {fehler}", file=sys.stderr)
+    except AbrufNichtMoeglich as fehler:
+        print(f"Instagram-Abruf nicht möglich: {fehler}", file=sys.stderr)
         return 2
     except (URLError, OSError, ValueError, KeyError, TypeError) as fehler:
         print(f"Instagram-Feed konnte nicht aktualisiert werden: {fehler}", file=sys.stderr)
