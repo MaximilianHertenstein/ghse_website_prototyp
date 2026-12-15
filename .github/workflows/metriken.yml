@@ -42,7 +42,10 @@ jobs:
       - name: MDN Observatory (CLI, mit Unterpfad)
         run: |
           HOSTPFAD="${SEITE#https://}"
-          npx --yes @mdn/mdn-http-observatory "$HOSTPFAD" > observatory.json
+          # http-cookie-agent 8.0.1 liefert die von MDN benötigten benannten Exporte nicht.
+          npx --yes --package=@mdn/mdn-http-observatory@1.7.2 \
+            --package=http-cookie-agent@8.0.0 \
+            mdn-http-observatory-scan "$HOSTPFAD" > observatory.json
 
       - name: Metriken erheben und METRIKEN.md schreiben
         run: |
